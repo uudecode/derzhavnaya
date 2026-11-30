@@ -36,7 +36,7 @@ func dictionaryFromMigrations(t *testing.T) *interfaceDictionary {
 	t.Helper()
 	d := &interfaceDictionary{values: map[string]string{}}
 	tuple := regexp.MustCompile(`\('([^']+)',\s*'(ru|en|fr)',\s*'((?:[^']|'')*)'\)`)
-	for _, name := range []string{"00010_common_translations.sql", "00011_menu_translations.sql", "00012_more_translations.sql", "00014_interface_localization.sql", "00015_gallery.sql"} {
+	for _, name := range []string{"00010_common_translations.sql", "00011_menu_translations.sql", "00012_more_translations.sql", "00014_interface_localization.sql", "00015_gallery.sql", "00016_gallery_lightbox.sql"} {
 		content, err := schema.MigrationsFS.ReadFile("migrations/" + name)
 		if err != nil {
 			t.Fatal(err)

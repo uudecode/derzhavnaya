@@ -33,7 +33,7 @@
             <section aria-label="{{T . "gallery.photos"}}" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
                 {{range .Page.Photos}}
                 <figure class="bg-white/40 rounded-2xl border border-church-gold/20 overflow-hidden">
-                    <a href="{{.URL}}" target="_blank" rel="noopener" title="{{T $ "gallery.open"}}" {{if not .Alt}}aria-label="{{T $ "gallery.open"}}"{{end}} class="block">
+                    <a href="{{.URL}}" data-gallery-photo title="{{T $ "gallery.lightbox.view"}}" {{if not .Alt}}aria-label="{{T $ "gallery.lightbox.view"}}"{{end}} class="block">
                         <img src="{{.ThumbnailURL}}" alt="{{.Alt}}" lang="{{.AltLang}}" loading="lazy" decoding="async" {{if .Width}}width="{{.Width}}" height="{{.Height}}"{{end}} class="w-full object-contain bg-white/60" style="aspect-ratio:4/3">
                     </a>
                     {{if .Caption}}<figcaption lang="{{.CaptionLang}}" class="p-4 text-sm text-gray-700 leading-relaxed">{{.Caption}}</figcaption>{{end}}
@@ -50,4 +50,26 @@
         </div>
     </div>
 </main>
+{{if .Page.Photos}}
+<link rel="stylesheet" href="/static/css/gallery-lightbox.css">
+<dialog id="gallery-lightbox" class="gallery-lightbox" aria-label="{{T . "gallery.photos"}}" data-loading="{{T . "gallery.lightbox.loading"}}" data-error="{{T . "gallery.lightbox.error"}}">
+    <div class="gallery-lightbox__toolbar">
+        <span data-lightbox-counter aria-live="polite" aria-atomic="true"></span>
+        <button type="button" data-lightbox-close autofocus aria-label="{{T . "gallery.lightbox.close"}}" title="{{T . "gallery.lightbox.close"}}">×</button>
+    </div>
+    <div class="gallery-lightbox__stage" data-lightbox-stage>
+        <img data-lightbox-image alt="" decoding="async" draggable="false">
+        <p data-lightbox-status role="status"></p>
+    </div>
+    <div class="gallery-lightbox__footer">
+        <button type="button" data-lightbox-previous aria-label="{{T . "gallery.lightbox.previous"}}" title="{{T . "gallery.lightbox.previous"}}">←</button>
+        <div class="gallery-lightbox__description">
+            <p data-lightbox-caption></p>
+            <a data-lightbox-original>{{T . "gallery.open"}}</a>
+        </div>
+        <button type="button" data-lightbox-next aria-label="{{T . "gallery.lightbox.next"}}" title="{{T . "gallery.lightbox.next"}}">→</button>
+    </div>
+</dialog>
+<script src="/static/js/gallery-lightbox.js" defer></script>
+{{end}}
 {{end}}
