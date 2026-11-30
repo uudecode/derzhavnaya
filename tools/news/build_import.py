@@ -7,7 +7,9 @@ from pathlib import Path
 def literal(value):
     if value is None:
         return 'NULL'
-    return "'" + str(value).replace("'", "''") + "'"
+    # Explicit escapes survive text-mode CRLF normalization in import clients.
+    escaped = str(value).replace('\\', '\\\\').replace("'", "''").replace('\r', '\\r').replace('\n', '\\n')
+    return "E'" + escaped + "'"
 
 
 def build(catalogue):
