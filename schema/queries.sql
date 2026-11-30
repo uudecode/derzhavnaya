@@ -130,29 +130,57 @@ LEFT JOIN web.gallery_category_translation ru ON ru.category_id=a.id AND ru.loca
 ORDER BY a.depth DESC;
 
 -- name: ListLibrarySections :many
-SELECT s.id,s.title,s.url, (SELECT count(*) FROM web.library_entry e JOIN web.library_subsection c ON c.id=e.subsection_id WHERE c.section_id=s.id)::integer AS item_count
-FROM web.library_section s ORDER BY s.sort_order DESC,lower(s.title),s.id;
+SELECT s.id,coalesce(t.title,s.title)::text AS title,s.url,
+       CASE WHEN t.section_id IS NOT NULL THEN @locale::text ELSE 'ru' END::text AS title_lang,
+       (SELECT count(*) FROM web.library_entry e JOIN web.library_subsection c ON c.id=e.subsection_id WHERE c.section_id=s.id)::integer AS item_count
+FROM web.library_section s
+LEFT JOIN web.library_section_translation t ON t.section_id=s.id AND t.locale= @locale
+ORDER BY s.sort_order DESC,lower(coalesce(t.title,s.title)),s.id;
 
 -- name: ListLibrarySubsections :many
-SELECT s.id,s.section_id,s.title,s.header,s.footer, (SELECT count(*) FROM web.library_entry e WHERE e.subsection_id=s.id)::integer AS item_count
-FROM web.library_subsection s WHERE s.section_id= @section_id ORDER BY s.sort_order DESC,lower(s.title),s.id;
+SELECT s.id,s.section_id,coalesce(t.title,s.title)::text AS title,coalesce(t.header,s.header)::text AS header,coalesce(t.footer,s.footer)::text AS footer,
+       CASE WHEN t.subsection_id IS NOT NULL THEN @locale::text ELSE 'ru' END::text AS title_lang,
+       (SELECT count(*) FROM web.library_entry e WHERE e.subsection_id=s.id)::integer AS item_count
+FROM web.library_subsection s
+LEFT JOIN web.library_subsection_translation t ON t.subsection_id=s.id AND t.locale= @locale
+WHERE s.section_id= @section_id ORDER BY s.sort_order DESC,lower(coalesce(t.title,s.title)),s.id;
 
 -- name: ListLibraryEntries :many
-SELECT e.id,e.title,e.kind,e.url,e.format,e.size,s.title AS subsection_title,s.id AS subsection_id,s.section_id,
-       left(e.search_text,240)::text AS excerpt
+SELECT e.id,coalesce(t.title,e.title)::text AS title,e.kind,e.url,e.format,e.size,
+       coalesce(st.title,s.title)::text AS subsection_title,s.id AS subsection_id,s.section_id,
+       left(coalesce(t.search_text,e.search_text),240)::text AS excerpt,
+       CASE WHEN t.entry_id IS NOT NULL THEN @locale::text ELSE 'ru' END::text AS content_lang,
+       CASE WHEN st.subsection_id IS NOT NULL THEN @locale::text ELSE 'ru' END::text AS subsection_lang
 FROM web.library_entry e JOIN web.library_subsection s ON s.id=e.subsection_id
+LEFT JOIN web.library_entry_translation t ON t.entry_id=e.id AND t.locale= @locale
+LEFT JOIN web.library_subsection_translation st ON st.subsection_id=s.id AND st.locale= @locale
 WHERE (@section_id::integer=0 OR s.section_id= @section_id)
   AND (@subsection_id::integer=0 OR s.id= @subsection_id)
-  AND (@search::text='' OR to_tsvector('russian',e.title || ' ' || e.search_text) @@ websearch_to_tsquery('russian', @search::text) OR strpos(lower(e.title),lower(@search::text))>0)
-ORDER BY lower(e.title),e.id
+  AND (@search::text=''
+       OR to_tsvector('russian',e.title || ' ' || e.search_text) @@ websearch_to_tsquery('russian', @search::text)
+       OR strpos(lower(e.title),lower(@search::text))>0
+       OR to_tsvector('simple',t.title || ' ' || t.search_text) @@ websearch_to_tsquery('simple', @search::text)
+       OR strpos(lower(t.title),lower(@search::text))>0)
+ORDER BY lower(coalesce(t.title,e.title)),e.id
 LIMIT @page_limit::integer OFFSET @page_offset::integer;
 
 -- name: GetLibraryDocument :one
-SELECT * FROM web.library_document WHERE code= @code;
+SELECT d.code,d.source_path,d.source_sha256,coalesce(t.title,d.title)::text AS title,
+       coalesce(t.body,d.body)::text AS body,coalesce(t.search_text,d.search_text)::text AS search_text,
+       coalesce(t.note,'')::text AS translation_note,
+       CASE WHEN t.document_code IS NOT NULL THEN @locale::text ELSE 'ru' END::text AS content_lang
+FROM web.library_document d
+LEFT JOIN web.library_document_translation t ON t.document_code=d.code AND t.locale= @locale
+WHERE d.code= @code;
 
 -- name: GetLibraryDocumentTrail :many
-SELECT DISTINCT s.id AS section_id,s.title AS section_title,c.id AS subsection_id,c.title AS subsection_title
+SELECT DISTINCT s.id AS section_id,coalesce(st.title,s.title)::text AS section_title,
+       c.id AS subsection_id,coalesce(ct.title,c.title)::text AS subsection_title,
+       CASE WHEN st.section_id IS NOT NULL THEN @locale::text ELSE 'ru' END::text AS section_lang,
+       CASE WHEN ct.subsection_id IS NOT NULL THEN @locale::text ELSE 'ru' END::text AS subsection_lang
 FROM web.library_entry e JOIN web.library_subsection c ON c.id=e.subsection_id JOIN web.library_section s ON s.id=c.section_id
+LEFT JOIN web.library_section_translation st ON st.section_id=s.id AND st.locale= @locale
+LEFT JOIN web.library_subsection_translation ct ON ct.subsection_id=c.id AND ct.locale= @locale
 WHERE e.document_code= @code ORDER BY s.id,c.id;
 
 -- name: GetPublishedQuestion :one

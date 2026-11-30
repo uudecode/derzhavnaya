@@ -331,12 +331,34 @@ func (q *Queries) GetGalleryCategory(ctx context.Context, arg GetGalleryCategory
 }
 
 const getLibraryDocument = `-- name: GetLibraryDocument :one
-SELECT code, source_path, source_sha256, title, body, search_text FROM web.library_document WHERE code= $1
+SELECT d.code,d.source_path,d.source_sha256,coalesce(t.title,d.title)::text AS title,
+       coalesce(t.body,d.body)::text AS body,coalesce(t.search_text,d.search_text)::text AS search_text,
+       coalesce(t.note,'')::text AS translation_note,
+       CASE WHEN t.document_code IS NOT NULL THEN $1::text ELSE 'ru' END::text AS content_lang
+FROM web.library_document d
+LEFT JOIN web.library_document_translation t ON t.document_code=d.code AND t.locale= $1
+WHERE d.code= $2
 `
 
-func (q *Queries) GetLibraryDocument(ctx context.Context, code string) (WebLibraryDocument, error) {
-	row := q.db.QueryRow(ctx, getLibraryDocument, code)
-	var i WebLibraryDocument
+type GetLibraryDocumentParams struct {
+	Locale string
+	Code   string
+}
+
+type GetLibraryDocumentRow struct {
+	Code            string
+	SourcePath      string
+	SourceSha256    string
+	Title           string
+	Body            string
+	SearchText      string
+	TranslationNote string
+	ContentLang     string
+}
+
+func (q *Queries) GetLibraryDocument(ctx context.Context, arg GetLibraryDocumentParams) (GetLibraryDocumentRow, error) {
+	row := q.db.QueryRow(ctx, getLibraryDocument, arg.Locale, arg.Code)
+	var i GetLibraryDocumentRow
 	err := row.Scan(
 		&i.Code,
 		&i.SourcePath,
@@ -344,25 +366,39 @@ func (q *Queries) GetLibraryDocument(ctx context.Context, code string) (WebLibra
 		&i.Title,
 		&i.Body,
 		&i.SearchText,
+		&i.TranslationNote,
+		&i.ContentLang,
 	)
 	return i, err
 }
 
 const getLibraryDocumentTrail = `-- name: GetLibraryDocumentTrail :many
-SELECT DISTINCT s.id AS section_id,s.title AS section_title,c.id AS subsection_id,c.title AS subsection_title
+SELECT DISTINCT s.id AS section_id,coalesce(st.title,s.title)::text AS section_title,
+       c.id AS subsection_id,coalesce(ct.title,c.title)::text AS subsection_title,
+       CASE WHEN st.section_id IS NOT NULL THEN $1::text ELSE 'ru' END::text AS section_lang,
+       CASE WHEN ct.subsection_id IS NOT NULL THEN $1::text ELSE 'ru' END::text AS subsection_lang
 FROM web.library_entry e JOIN web.library_subsection c ON c.id=e.subsection_id JOIN web.library_section s ON s.id=c.section_id
-WHERE e.document_code= $1 ORDER BY s.id,c.id
+LEFT JOIN web.library_section_translation st ON st.section_id=s.id AND st.locale= $1
+LEFT JOIN web.library_subsection_translation ct ON ct.subsection_id=c.id AND ct.locale= $1
+WHERE e.document_code= $2 ORDER BY s.id,c.id
 `
+
+type GetLibraryDocumentTrailParams struct {
+	Locale string
+	Code   pgtype.Text
+}
 
 type GetLibraryDocumentTrailRow struct {
 	SectionID       int32
 	SectionTitle    string
 	SubsectionID    int32
 	SubsectionTitle string
+	SectionLang     string
+	SubsectionLang  string
 }
 
-func (q *Queries) GetLibraryDocumentTrail(ctx context.Context, code pgtype.Text) ([]GetLibraryDocumentTrailRow, error) {
-	rows, err := q.db.Query(ctx, getLibraryDocumentTrail, code)
+func (q *Queries) GetLibraryDocumentTrail(ctx context.Context, arg GetLibraryDocumentTrailParams) ([]GetLibraryDocumentTrailRow, error) {
+	rows, err := q.db.Query(ctx, getLibraryDocumentTrail, arg.Locale, arg.Code)
 	if err != nil {
 		return nil, err
 	}
@@ -375,6 +411,8 @@ func (q *Queries) GetLibraryDocumentTrail(ctx context.Context, code pgtype.Text)
 			&i.SectionTitle,
 			&i.SubsectionID,
 			&i.SubsectionTitle,
+			&i.SectionLang,
+			&i.SubsectionLang,
 		); err != nil {
 			return nil, err
 		}
@@ -626,17 +664,27 @@ func (q *Queries) ListGalleryPhotos(ctx context.Context, arg ListGalleryPhotosPa
 }
 
 const listLibraryEntries = `-- name: ListLibraryEntries :many
-SELECT e.id,e.title,e.kind,e.url,e.format,e.size,s.title AS subsection_title,s.id AS subsection_id,s.section_id,
-       left(e.search_text,240)::text AS excerpt
+SELECT e.id,coalesce(t.title,e.title)::text AS title,e.kind,e.url,e.format,e.size,
+       coalesce(st.title,s.title)::text AS subsection_title,s.id AS subsection_id,s.section_id,
+       left(coalesce(t.search_text,e.search_text),240)::text AS excerpt,
+       CASE WHEN t.entry_id IS NOT NULL THEN $1::text ELSE 'ru' END::text AS content_lang,
+       CASE WHEN st.subsection_id IS NOT NULL THEN $1::text ELSE 'ru' END::text AS subsection_lang
 FROM web.library_entry e JOIN web.library_subsection s ON s.id=e.subsection_id
-WHERE ($1::integer=0 OR s.section_id= $1)
-  AND ($2::integer=0 OR s.id= $2)
-  AND ($3::text='' OR to_tsvector('russian',e.title || ' ' || e.search_text) @@ websearch_to_tsquery('russian', $3::text) OR strpos(lower(e.title),lower($3::text))>0)
-ORDER BY lower(e.title),e.id
-LIMIT $5::integer OFFSET $4::integer
+LEFT JOIN web.library_entry_translation t ON t.entry_id=e.id AND t.locale= $1
+LEFT JOIN web.library_subsection_translation st ON st.subsection_id=s.id AND st.locale= $1
+WHERE ($2::integer=0 OR s.section_id= $2)
+  AND ($3::integer=0 OR s.id= $3)
+  AND ($4::text=''
+       OR to_tsvector('russian',e.title || ' ' || e.search_text) @@ websearch_to_tsquery('russian', $4::text)
+       OR strpos(lower(e.title),lower($4::text))>0
+       OR to_tsvector('simple',t.title || ' ' || t.search_text) @@ websearch_to_tsquery('simple', $4::text)
+       OR strpos(lower(t.title),lower($4::text))>0)
+ORDER BY lower(coalesce(t.title,e.title)),e.id
+LIMIT $6::integer OFFSET $5::integer
 `
 
 type ListLibraryEntriesParams struct {
+	Locale       string
 	SectionID    int32
 	SubsectionID int32
 	Search       string
@@ -655,10 +703,13 @@ type ListLibraryEntriesRow struct {
 	SubsectionID    int32
 	SectionID       int32
 	Excerpt         string
+	ContentLang     string
+	SubsectionLang  string
 }
 
 func (q *Queries) ListLibraryEntries(ctx context.Context, arg ListLibraryEntriesParams) ([]ListLibraryEntriesRow, error) {
 	rows, err := q.db.Query(ctx, listLibraryEntries,
+		arg.Locale,
 		arg.SectionID,
 		arg.SubsectionID,
 		arg.Search,
@@ -683,6 +734,8 @@ func (q *Queries) ListLibraryEntries(ctx context.Context, arg ListLibraryEntries
 			&i.SubsectionID,
 			&i.SectionID,
 			&i.Excerpt,
+			&i.ContentLang,
+			&i.SubsectionLang,
 		); err != nil {
 			return nil, err
 		}
@@ -695,19 +748,24 @@ func (q *Queries) ListLibraryEntries(ctx context.Context, arg ListLibraryEntries
 }
 
 const listLibrarySections = `-- name: ListLibrarySections :many
-SELECT s.id,s.title,s.url, (SELECT count(*) FROM web.library_entry e JOIN web.library_subsection c ON c.id=e.subsection_id WHERE c.section_id=s.id)::integer AS item_count
-FROM web.library_section s ORDER BY s.sort_order DESC,lower(s.title),s.id
+SELECT s.id,coalesce(t.title,s.title)::text AS title,s.url,
+       CASE WHEN t.section_id IS NOT NULL THEN $1::text ELSE 'ru' END::text AS title_lang,
+       (SELECT count(*) FROM web.library_entry e JOIN web.library_subsection c ON c.id=e.subsection_id WHERE c.section_id=s.id)::integer AS item_count
+FROM web.library_section s
+LEFT JOIN web.library_section_translation t ON t.section_id=s.id AND t.locale= $1
+ORDER BY s.sort_order DESC,lower(coalesce(t.title,s.title)),s.id
 `
 
 type ListLibrarySectionsRow struct {
 	ID        int32
 	Title     string
 	Url       string
+	TitleLang string
 	ItemCount int32
 }
 
-func (q *Queries) ListLibrarySections(ctx context.Context) ([]ListLibrarySectionsRow, error) {
-	rows, err := q.db.Query(ctx, listLibrarySections)
+func (q *Queries) ListLibrarySections(ctx context.Context, locale string) ([]ListLibrarySectionsRow, error) {
+	rows, err := q.db.Query(ctx, listLibrarySections, locale)
 	if err != nil {
 		return nil, err
 	}
@@ -719,6 +777,7 @@ func (q *Queries) ListLibrarySections(ctx context.Context) ([]ListLibrarySection
 			&i.ID,
 			&i.Title,
 			&i.Url,
+			&i.TitleLang,
 			&i.ItemCount,
 		); err != nil {
 			return nil, err
@@ -732,9 +791,18 @@ func (q *Queries) ListLibrarySections(ctx context.Context) ([]ListLibrarySection
 }
 
 const listLibrarySubsections = `-- name: ListLibrarySubsections :many
-SELECT s.id,s.section_id,s.title,s.header,s.footer, (SELECT count(*) FROM web.library_entry e WHERE e.subsection_id=s.id)::integer AS item_count
-FROM web.library_subsection s WHERE s.section_id= $1 ORDER BY s.sort_order DESC,lower(s.title),s.id
+SELECT s.id,s.section_id,coalesce(t.title,s.title)::text AS title,coalesce(t.header,s.header)::text AS header,coalesce(t.footer,s.footer)::text AS footer,
+       CASE WHEN t.subsection_id IS NOT NULL THEN $1::text ELSE 'ru' END::text AS title_lang,
+       (SELECT count(*) FROM web.library_entry e WHERE e.subsection_id=s.id)::integer AS item_count
+FROM web.library_subsection s
+LEFT JOIN web.library_subsection_translation t ON t.subsection_id=s.id AND t.locale= $1
+WHERE s.section_id= $2 ORDER BY s.sort_order DESC,lower(coalesce(t.title,s.title)),s.id
 `
+
+type ListLibrarySubsectionsParams struct {
+	Locale    string
+	SectionID int32
+}
 
 type ListLibrarySubsectionsRow struct {
 	ID        int32
@@ -742,11 +810,12 @@ type ListLibrarySubsectionsRow struct {
 	Title     string
 	Header    string
 	Footer    string
+	TitleLang string
 	ItemCount int32
 }
 
-func (q *Queries) ListLibrarySubsections(ctx context.Context, sectionID int32) ([]ListLibrarySubsectionsRow, error) {
-	rows, err := q.db.Query(ctx, listLibrarySubsections, sectionID)
+func (q *Queries) ListLibrarySubsections(ctx context.Context, arg ListLibrarySubsectionsParams) ([]ListLibrarySubsectionsRow, error) {
+	rows, err := q.db.Query(ctx, listLibrarySubsections, arg.Locale, arg.SectionID)
 	if err != nil {
 		return nil, err
 	}
@@ -760,6 +829,7 @@ func (q *Queries) ListLibrarySubsections(ctx context.Context, sectionID int32) (
 			&i.Title,
 			&i.Header,
 			&i.Footer,
+			&i.TitleLang,
 			&i.ItemCount,
 		); err != nil {
 			return nil, err

@@ -184,6 +184,15 @@ type WebLibraryDocument struct {
 	SearchText   string
 }
 
+type WebLibraryDocumentTranslation struct {
+	DocumentCode string
+	Locale       string
+	Title        string
+	Body         string
+	SearchText   string
+	Note         string
+}
+
 type WebLibraryEntry struct {
 	ID           int32
 	SubsectionID int32
@@ -197,11 +206,24 @@ type WebLibraryEntry struct {
 	SourceUrl    string
 }
 
+type WebLibraryEntryTranslation struct {
+	EntryID    int32
+	Locale     string
+	Title      string
+	SearchText string
+}
+
 type WebLibrarySection struct {
 	ID        int32
 	Title     string
 	SortOrder int32
 	Url       string
+}
+
+type WebLibrarySectionTranslation struct {
+	SectionID int32
+	Locale    string
+	Title     string
 }
 
 type WebLibrarySubsection struct {
@@ -211,6 +233,14 @@ type WebLibrarySubsection struct {
 	SortOrder int32
 	Header    string
 	Footer    string
+}
+
+type WebLibrarySubsectionTranslation struct {
+	SubsectionID int32
+	Locale       string
+	Title        string
+	Header       string
+	Footer       string
 }
 
 type WebMenuItem struct {

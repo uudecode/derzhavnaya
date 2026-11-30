@@ -22,7 +22,6 @@ import (
 	"Derzhavnaya/schema"
 	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/pgtype"
 )
 
 type libraryArchive struct {
@@ -51,7 +50,7 @@ type libraryArchive struct {
 	}
 }
 
-func (a *libraryArchive) ListLibrarySections(context.Context) ([]db.ListLibrarySectionsRow, error) {
+func (a *libraryArchive) ListLibrarySections(context.Context, string) ([]db.ListLibrarySectionsRow, error) {
 	var rows []db.ListLibrarySectionsRow
 	for _, s := range a.Sections {
 		var count int32
@@ -64,41 +63,41 @@ func (a *libraryArchive) ListLibrarySections(context.Context) ([]db.ListLibraryS
 				}
 			}
 		}
-		rows = append(rows, db.ListLibrarySectionsRow{ID: s.ID, Title: s.Title, Url: s.URL, ItemCount: count})
+		rows = append(rows, db.ListLibrarySectionsRow{ID: s.ID, Title: s.Title, TitleLang: "ru", Url: s.URL, ItemCount: count})
 	}
 	return rows, nil
 }
-func (a *libraryArchive) ListLibrarySubsections(_ context.Context, id int32) ([]db.ListLibrarySubsectionsRow, error) {
+func (a *libraryArchive) ListLibrarySubsections(_ context.Context, p db.ListLibrarySubsectionsParams) ([]db.ListLibrarySubsectionsRow, error) {
 	var rows []db.ListLibrarySubsectionsRow
 	for _, s := range a.Subsections {
-		if s.SectionID == id {
+		if s.SectionID == p.SectionID {
 			var count int32
 			for _, e := range a.Entries {
 				if e.SubsectionID == s.ID {
 					count++
 				}
 			}
-			rows = append(rows, db.ListLibrarySubsectionsRow{ID: s.ID, SectionID: id, Title: s.Title, Header: s.Header, Footer: s.Footer, ItemCount: count})
+			rows = append(rows, db.ListLibrarySubsectionsRow{ID: s.ID, SectionID: p.SectionID, Title: s.Title, TitleLang: "ru", Header: s.Header, Footer: s.Footer, ItemCount: count})
 		}
 	}
 	return rows, nil
 }
-func (a *libraryArchive) GetLibraryDocument(_ context.Context, code string) (db.WebLibraryDocument, error) {
+func (a *libraryArchive) GetLibraryDocument(_ context.Context, p db.GetLibraryDocumentParams) (db.GetLibraryDocumentRow, error) {
 	for _, d := range a.Documents {
-		if d.Code == code {
-			return db.WebLibraryDocument{Code: code, Title: d.Title, Body: d.Body, SourcePath: d.SourcePath}, nil
+		if d.Code == p.Code {
+			return db.GetLibraryDocumentRow{Code: p.Code, ContentLang: "ru", Title: d.Title, Body: d.Body, SourcePath: d.SourcePath}, nil
 		}
 	}
-	return db.WebLibraryDocument{}, pgx.ErrNoRows
+	return db.GetLibraryDocumentRow{}, pgx.ErrNoRows
 }
-func (a *libraryArchive) GetLibraryDocumentTrail(_ context.Context, code pgtype.Text) ([]db.GetLibraryDocumentTrailRow, error) {
+func (a *libraryArchive) GetLibraryDocumentTrail(_ context.Context, p db.GetLibraryDocumentTrailParams) ([]db.GetLibraryDocumentTrailRow, error) {
 	for _, e := range a.Entries {
-		if e.DocumentCode == code.String {
+		if e.DocumentCode == p.Code.String {
 			for _, c := range a.Subsections {
 				if c.ID == e.SubsectionID {
 					for _, s := range a.Sections {
 						if s.ID == c.SectionID {
-							return []db.GetLibraryDocumentTrailRow{{SectionID: s.ID, SectionTitle: s.Title, SubsectionID: c.ID, SubsectionTitle: c.Title}}, nil
+							return []db.GetLibraryDocumentTrailRow{{SectionID: s.ID, SectionLang: "ru", SubsectionLang: "ru", SectionTitle: s.Title, SubsectionID: c.ID, SubsectionTitle: c.Title}}, nil
 						}
 					}
 				}
@@ -117,7 +116,7 @@ func (a *libraryArchive) ListLibraryEntries(_ context.Context, p db.ListLibraryE
 			if p.Search != "" && !strings.Contains(strings.ToLower(e.Title+" "+e.SearchText), strings.ToLower(p.Search)) {
 				continue
 			}
-			rows = append(rows, db.ListLibraryEntriesRow{ID: e.ID, Title: e.Title, Kind: e.Kind, Url: e.URL, Format: e.Format, Size: e.Size, SubsectionID: c.ID, SubsectionTitle: c.Title, SectionID: c.SectionID})
+			rows = append(rows, db.ListLibraryEntriesRow{ID: e.ID, ContentLang: "ru", SubsectionLang: "ru", Title: e.Title, Kind: e.Kind, Url: e.URL, Format: e.Format, Size: e.Size, SubsectionID: c.ID, SubsectionTitle: c.Title, SectionID: c.SectionID})
 		}
 	}
 	sort.Slice(rows, func(i, j int) bool { return strings.ToLower(rows[i].Title) < strings.ToLower(rows[j].Title) })
@@ -241,6 +240,65 @@ func TestThoughtsAliases(t *testing.T) {
 		r.ServeHTTP(w, httptest.NewRequest("GET", path, nil))
 		if w.Code != http.StatusPermanentRedirect || w.Header().Get("Location") != "/lib/section/13" {
 			t.Fatalf("thoughts alias %s: %d", path, w.Code)
+		}
+	}
+}
+
+type localizedLibrary struct {
+	*libraryArchive
+	seen []string
+}
+
+func (a *localizedLibrary) GetLibraryDocument(ctx context.Context, p db.GetLibraryDocumentParams) (db.GetLibraryDocumentRow, error) {
+	a.seen = append(a.seen, p.Locale)
+	if p.Locale == "ru" || p.Code != "text-7e7aec7c08a13cde" {
+		return a.libraryArchive.GetLibraryDocument(ctx, p)
+	}
+	return db.GetLibraryDocumentRow{Code: p.Code, Title: "Translated title", Body: `<h2 id="topic-1">Prayer</h2><p>Translated quotation</p><h2 id="topic-2">Love</h2><script>bad()</script>`, ContentLang: p.Locale, SourcePath: "thought/index.html", TranslationNote: "Translated from the parish archive."}, nil
+}
+
+func (a *localizedLibrary) GetLibraryDocumentTrail(ctx context.Context, p db.GetLibraryDocumentTrailParams) ([]db.GetLibraryDocumentTrailRow, error) {
+	a.seen = append(a.seen, p.Locale)
+	if p.Locale == "ru" {
+		return a.libraryArchive.GetLibraryDocumentTrail(ctx, p)
+	}
+	return []db.GetLibraryDocumentTrailRow{{SectionID: 13, SubsectionID: -13, SectionTitle: "Wisdom", SubsectionTitle: "Topics", SectionLang: p.Locale, SubsectionLang: p.Locale}}, nil
+}
+
+func TestLibraryTranslatedReaderAndRussianFallback(t *testing.T) {
+	_, archive := libraryTestRouter(t)
+	store := &localizedLibrary{libraryArchive: archive}
+	trans := translator.NewTranslator(nil)
+	trans.DB = galleryStrings{}
+	h := &LibraryHandler{BaseHandler: BaseHandler{Renderer: render.NewEngine(trans), Translator: trans}, Store: store}
+	r := chi.NewRouter()
+	r.Use(LanguageMiddleware)
+	h.Register(r)
+	for _, lang := range []string{"en", "fr", "ru"} {
+		for _, code := range []string{"text-7e7aec7c08a13cde", "text-eb0bb86a4f0b2b51"} {
+			store.seen = nil
+			req := httptest.NewRequest("GET", "/lib/read/"+code, nil)
+			req.Header.Set("Cookie", "lang="+lang)
+			w := httptest.NewRecorder()
+			r.ServeHTTP(w, req)
+			body := w.Body.String()
+			contentLang := "ru"
+			if lang != "ru" && code == "text-7e7aec7c08a13cde" {
+				contentLang = lang
+				for _, want := range []string{"Translated quotation", "Translated from the parish archive.", `href="#topic-1" lang="` + lang + `"`, `lang="` + lang + `">Wisdom`} {
+					if !strings.Contains(body, want) {
+						t.Error("Missing " + want)
+					}
+				}
+			} else if !strings.Contains(body, "Церковь") && code == "text-eb0bb86a4f0b2b51" {
+				t.Error("Lost Russian fallback")
+			}
+			if w.Code != 200 || !strings.Contains(body, `<article class="library-body" lang="`+contentLang+`">`) || strings.Contains(body, "bad()") || strings.Contains(body, "ZgotmplZ") {
+				t.Fatalf("Invalid translated reader: %s/%s status %d", lang, code, w.Code)
+			}
+			if strings.Join(store.seen, ",") != lang+","+lang {
+				t.Fatalf("Locale not passed to queries: %v", store.seen)
+			}
 		}
 	}
 }

@@ -1,0 +1,527 @@
+{
+  "version": 1,
+  "source_path": "thought/index.html",
+  "source_sha256": "fa048eefa80c1909acd69df0d3bf1768a7e2e9d501cdcbea57666add5844314e",
+  "translation_note": {
+    "en": "Translated from the Russian text on the parish website; these are not verified published translations. Author attributions follow the original compilation.",
+    "fr": "Traduit du texte russe du site paroissial ; il ne s’agit pas de traductions publiées vérifiées. Les attributions aux auteurs sont celles du recueil original."
+  },
+  "title": {
+    "ru": "Мудрые мысли",
+    "en": "Words of wisdom",
+    "fr": "Paroles de sagesse"
+  },
+  "subsection": {
+    "ru": "Цитаты по темам",
+    "en": "Quotations by topic",
+    "fr": "Citations par thème"
+  },
+  "intro": {
+    "ru": "Изречения Святых Отцов, подвижников благочестия и веры, мыслителей на разные темы.",
+    "en": "Sayings of the Holy Fathers, ascetics devoted to faith and piety, and thinkers on various subjects.",
+    "fr": "Paroles des saints Pères, d’ascètes voués à la foi et à la piété, et de penseurs sur différents sujets."
+  },
+  "topics": [
+    {
+      "anchor": "topic-1",
+      "ru": "Новые поступления.",
+      "en": "New additions",
+      "fr": "Nouveaux ajouts"
+    },
+    {
+      "anchor": "topic-2",
+      "ru": "О ГНЕВЕ",
+      "en": "On anger",
+      "fr": "De la colère"
+    },
+    {
+      "anchor": "topic-3",
+      "ru": "О ЛЮБВИ",
+      "en": "On love",
+      "fr": "De l’amour"
+    },
+    {
+      "anchor": "topic-4",
+      "ru": "О МОЛИТВЕ",
+      "en": "On prayer",
+      "fr": "De la prière"
+    },
+    {
+      "anchor": "topic-5",
+      "ru": "О МУЗЫКЕ",
+      "en": "On music",
+      "fr": "De la musique"
+    },
+    {
+      "anchor": "topic-6",
+      "ru": "О ПОКАЯНИИ",
+      "en": "On repentance",
+      "fr": "Du repentir"
+    },
+    {
+      "anchor": "topic-7",
+      "ru": "О ПРИЧАЩЕНИИ, О ЕВХАРИСТИИ, ЛИТУРГИИ",
+      "en": "On Communion, the Eucharist and the Liturgy",
+      "fr": "De la communion, de l’Eucharistie et de la Liturgie"
+    },
+    {
+      "anchor": "topic-8",
+      "ru": "О ПРМЫСЛЕ БОЖИЕМ",
+      "en": "On God’s providence",
+      "fr": "De la providence divine"
+    },
+    {
+      "anchor": "topic-9",
+      "ru": "О СКОРБЯХ",
+      "en": "On afflictions",
+      "fr": "Des afflictions"
+    },
+    {
+      "anchor": "topic-10",
+      "ru": "О СМЕРТНЫХ ГРЕХАХ",
+      "en": "On mortal sins",
+      "fr": "Des péchés mortels"
+    },
+    {
+      "anchor": "topic-11",
+      "ru": "О СМИРЕНИИ",
+      "en": "On humility",
+      "fr": "De l’humilité"
+    },
+    {
+      "anchor": "topic-12",
+      "ru": "О СНАХ",
+      "en": "On dreams",
+      "fr": "Des songes"
+    },
+    {
+      "anchor": "topic-13",
+      "ru": "О СПАСЕНИИ",
+      "en": "On salvation",
+      "fr": "Du salut"
+    },
+    {
+      "anchor": "topic-14",
+      "ru": "О СПОРАХ",
+      "en": "On arguments",
+      "fr": "Des disputes"
+    },
+    {
+      "anchor": "topic-15",
+      "ru": "О ТЕРПЕНИИ",
+      "en": "On patience",
+      "fr": "De la patience"
+    },
+    {
+      "anchor": "topic-16",
+      "ru": "РАЗНОЕ",
+      "en": "Miscellaneous",
+      "fr": "Pensées diverses"
+    }
+  ],
+  "authors": [
+    {
+      "ru": "прп. Иосиф Оптинский",
+      "en": "St Joseph of Optina",
+      "fr": "Saint Joseph d’Optina"
+    },
+    {
+      "ru": "прп. Макарий Оптинский",
+      "en": "St Macarius of Optina",
+      "fr": "Saint Macaire d’Optina"
+    },
+    {
+      "ru": "прп. Никон Оптинский",
+      "en": "St Nikon of Optina",
+      "fr": "Saint Nikon d’Optina"
+    },
+    {
+      "ru": "схииг. Иоанн Валаамский",
+      "en": "Schema-Abbot John of Valaam",
+      "fr": "Higoumène du grand schème Jean de Valaam"
+    },
+    {
+      "ru": "прп. Ефрем Сирин",
+      "en": "St Ephrem the Syrian",
+      "fr": "Saint Éphrem le Syrien"
+    },
+    {
+      "ru": "прп. Нил Сорский",
+      "en": "St Nilus of Sora",
+      "fr": "Saint Nil de la Sora"
+    },
+    {
+      "ru": "митр. Антоний Сурожский",
+      "en": "Metropolitan Anthony of Sourozh",
+      "fr": "Métropolite Antoine de Souroge"
+    },
+    {
+      "ru": "свт. Иоанн Златоуст",
+      "en": "St John Chrysostom",
+      "fr": "Saint Jean Chrysostome"
+    },
+    {
+      "ru": "прп. Исаак Сирин",
+      "en": "St Isaac the Syrian",
+      "fr": "Saint Isaac le Syrien"
+    },
+    {
+      "ru": "прп. Паисий Величковский",
+      "en": "St Paisius Velichkovsky",
+      "fr": "Saint Païssy Vélitchkovsky"
+    },
+    {
+      "ru": "прп. Феодор Санаксарский",
+      "en": "St Theodore of Sanaxar",
+      "fr": "Saint Théodore de Sanaxar"
+    },
+    {
+      "ru": "старец Феофан (Соколов)",
+      "en": "Elder Theophan (Sokolov)",
+      "fr": "Starets Théophane (Sokolov)"
+    },
+    {
+      "ru": "свт. Григорий Палама",
+      "en": "St Gregory Palamas",
+      "fr": "Saint Grégoire Palamas"
+    },
+    {
+      "ru": "философ Алексей Степанович Хомяков",
+      "en": "The philosopher Alexei Stepanovich Khomyakov",
+      "fr": "Le philosophe Alexis Stepanovitch Khomiakov"
+    },
+    {
+      "ru": "иг. Никон Оптинский",
+      "en": "Abbot Nikon of Optina",
+      "fr": "Higoumène Nikon d’Optina"
+    }
+  ],
+  "quotes": [
+    {
+      "id": "506a3f1ac69a3958",
+      "ru": "Покаяние тогда истинно, когда после него все усиленно будешь стараться уже жить как должно, а без этого оно мало действительно, если каешься лишь бы проговорить о грехах, а жить по старому.",
+      "en": "Repentance is true when, after it, you make every effort to live as you ought. Without this it has little effect, if you repent merely to speak of your sins while continuing to live as before.",
+      "fr": "Le repentir est véritable lorsque, après s’être repenti, on s’efforce de tout son cœur de vivre comme on le doit. Sans cela, il a peu d’effet, si l’on se repent seulement pour parler de ses péchés tout en continuant à vivre comme auparavant."
+    },
+    {
+      "id": "85805c19f2e077f2",
+      "ru": "Молитва с самопонуждением состоит в нашей воле, а молитва с умилением зависит от Бога.",
+      "en": "To compel ourselves to pray lies within our will; prayer with compunction depends on God.",
+      "fr": "Il dépend de notre volonté de nous contraindre à prier ; la prière dans la componction dépend de Dieu."
+    },
+    {
+      "id": "bc91537d212055c9",
+      "ru": "Пишешь, что от лености и от устали не исполняешь иногда молитвенного правила, так и засыпаешь, и просыпаешь, - должно лень от устали отличать. Если устала и заснула от безсилия, то укоряй себя больше пред Богом, и кайся, и смиряйся. Если же ты не устала, а просто не хочется молиться, то это уже лень, тут должно понуждать себя к молитве, хотя бы она была и рассеянная.",
+      "en": "You write that, through laziness or exhaustion, you sometimes fail to keep your rule of prayer, falling asleep and sleeping through the time for it. You must distinguish laziness from exhaustion. If you are worn out and fall asleep for lack of strength, acknowledge your fault more deeply before God, repent and humble yourself. But if you are not tired and simply do not feel like praying, that is laziness: then you must compel yourself to pray, even if your prayer is distracted.",
+      "fr": "Tu écris que, par paresse ou par fatigue, tu omets parfois ta règle de prière, que tu t’endors ainsi et dors au-delà de l’heure de la prière. Il faut distinguer la paresse de la fatigue. Si tu es épuisée et t’endors à bout de forces, reconnais davantage ta faute devant Dieu, repens-toi et humilie-toi. Mais si tu n’es pas fatiguée et n’as simplement pas envie de prier, c’est de la paresse : il faut alors te contraindre à la prière, même si elle est distraite."
+    },
+    {
+      "id": "f505200b5b288026",
+      "ru": "Скорбей нигде не избежишь, ибо оные суть порождения собственных наших страстей, ко обличению их, дабы мы, с помощью Божиею, попеклись об исцелении их.",
+      "en": "Nowhere can you escape afflictions, for they arise from our own passions and expose them, so that, with God’s help, we may take care to heal them.",
+      "fr": "Nulle part tu n’échapperas aux afflictions, car elles naissent de nos propres passions et les mettent au jour, afin qu’avec l’aide de Dieu nous prenions soin de les guérir."
+    },
+    {
+      "id": "dd25d667c678cf19",
+      "ru": "Не верь ни хорошим снам, ни дурным, если хочешь избежать многих неприятностей.",
+      "en": "Believe neither good dreams nor bad ones if you wish to avoid many troubles.",
+      "fr": "Ne crois ni aux bons rêves ni aux mauvais si tu veux éviter bien des ennuis."
+    },
+    {
+      "id": "58253a7a71b83638",
+      "ru": "Без смирения нельзя спастись. Какое бы здание добродетели вы ни возвели, оно рухнет без смирения.",
+      "en": "Without humility, salvation is impossible. Whatever edifice of virtue you may build, without humility it will collapse.",
+      "fr": "Sans humilité, on ne peut être sauvé. Quel que soit l’édifice de vertu que vous ayez bâti, il s’écroulera sans l’humilité."
+    },
+    {
+      "id": "8db55cd0e427e71b",
+      "ru": "Премудрый Сирах пишет: \"Пустые и ложные надежды у человека безрассудного, и сонные грезы окрыляют глупых. Как обнимающий тень или гонящийся за ветром, так верящий сновидениям. Гадания и приметы и сновидения - суета\". \"Сновидения ввели многих в заблуждение и надеющиеся на них подверглись падению\". Есть много примеров в отеческих сказаниях, когда веровавшие снам погибали.",
+      "en": "The wise Sirach writes: “The hopes of a foolish person are empty and deceptive, and dreams lend wings to fools. Whoever trusts in dreams is like someone embracing a shadow or pursuing the wind. Divination, omens and dreams are vanity.” “Dreams have misled many, and those who placed their hopes in them have come to ruin.” The accounts of the Fathers contain many examples of people who perished because they trusted in dreams.",
+      "fr": "Le sage Siracide écrit : « Les espoirs de l’insensé sont vains et trompeurs, et les songes donnent des ailes aux sots. Celui qui croit aux songes ressemble à quelqu’un qui étreint une ombre ou poursuit le vent. Divinations, présages et songes sont vanité. » « Les songes en ont égaré beaucoup, et ceux qui y ont mis leur espérance sont tombés. » Les récits des Pères offrent bien des exemples de personnes qui se sont perdues pour avoir cru aux songes."
+    },
+    {
+      "id": "a8552a143ecb22a4",
+      "ru": "Не место спасет человека, а произволение. Адам, праотец наш, в раю пал, а Лот праведный и в Содоме себя сохранил.",
+      "en": "It is not the place that saves a person, but the disposition of the will. Adam, our forefather, fell in paradise, while righteous Lot kept himself uncorrupted even in Sodom.",
+      "fr": "Ce n’est pas le lieu qui sauve l’homme, mais la disposition de sa volonté. Adam, notre ancêtre, est tombé au paradis, tandis que le juste Loth s’est préservé même à Sodome."
+    },
+    {
+      "id": "167c70da8d93a99f",
+      "ru": "Сказано отцами: \"Гневливый, хотя бы воскресил мертвеца, - молитва его все же не угодна Богу\". Впрочем, это сказано отцами только для сравнения и для указания на мерзость молитвы гневного, который, конечно, не может воскресить мертвеца.",
+      "en": "The Fathers have said: “Even if an angry person were to raise someone from the dead, his prayer would still be displeasing to God.” The Fathers said this only by way of comparison, to show how abhorrent is the prayer of an angry person, who, of course, cannot raise the dead.",
+      "fr": "Les Pères ont dit : « Quand bien même un homme en colère ressusciterait un mort, sa prière ne serait pas pour autant agréable à Dieu. » Les Pères ne l’ont dit qu’à titre de comparaison, pour montrer combien la prière de l’homme en colère est abominable ; celui-ci, bien sûr, ne peut pas ressusciter un mort."
+    },
+    {
+      "id": "11d542d1991052d5",
+      "ru": "мера любви Божией к каждому из нас, к последнему грешнику и к самому святому праведнику — это жизнь и смерть Сына Божия, ставшего Сыном Человеческим…",
+      "en": "The measure of God’s love for each of us, for the lowest sinner and the holiest of the righteous, is the life and death of the Son of God, who became the Son of Man…",
+      "fr": "La mesure de l’amour de Dieu pour chacun de nous, pour le dernier des pécheurs comme pour le plus saint des justes, c’est la vie et la mort du Fils de Dieu devenu Fils de l’homme…"
+    },
+    {
+      "id": "deba6f1f722e3c51",
+      "ru": "Весь смысл жизни только в том, чтобы любить Бога, любить ближнего и чтобы все творилось только во имя этой любви.",
+      "en": "The whole meaning of life lies in loving God, loving our neighbour, and doing everything solely in the name of that love.",
+      "fr": "Tout le sens de la vie est d’aimer Dieu, d’aimer son prochain et de tout accomplir au seul nom de cet amour."
+    },
+    {
+      "id": "b340619988c778bb",
+      "ru": "Никто большей любви не имеет, как тот, кто свою жизнь отдаст; а отдать жизнь — это не обязательно умереть, это каждое мгновение жизни посвятить любви, творческой, зрячей, умной, смелой любви; любви, которая дает; любви, которая не защищает своего; любви, которая себя не защищает, не замыкается…",
+      "en": "No one has greater love than the one who lays down his life; yet to lay down one’s life does not necessarily mean to die. It means dedicating every moment of life to love: creative, clear-sighted, thoughtful, courageous love; love that gives; love that does not defend what is its own; love that does not defend itself or shut itself away…",
+      "fr": "Nul n’a de plus grand amour que celui qui donne sa vie ; mais donner sa vie ne signifie pas nécessairement mourir. C’est consacrer chaque instant de sa vie à l’amour : un amour créateur, lucide, intelligent, courageux ; un amour qui donne, qui ne défend pas ce qui lui appartient, qui ne se défend pas lui-même et ne se referme pas sur lui-même…"
+    },
+    {
+      "id": "020f0f4afc2e1b58",
+      "ru": "Богу в молитве мы не можем говорить вежливых слов, слов пустой благовоспитанности. То, что мы Ему говорим, должно быть правдой, и каждая наша молитва должна быть пробным камнем правдивости и нашей совести, и нашей жизни.",
+      "en": "In prayer we cannot offer God polite words, the empty phrases of good manners. What we say to Him must be true, and every prayer must be a touchstone of the truthfulness of both our conscience and our life.",
+      "fr": "Dans la prière, nous ne pouvons adresser à Dieu des paroles de politesse, les formules creuses du savoir-vivre. Ce que nous Lui disons doit être vrai, et chacune de nos prières doit être la pierre de touche de la véracité de notre conscience comme de notre vie."
+    },
+    {
+      "id": "8882dee05f27c4f8",
+      "ru": "когда мы заступаемся молитвенно за человека, мы должны быть готовы стать образом Христовым и понести то, что Христово заступление повлекло за собой для Него. Тогда наша вера будет соединяющей силой, потому что она будет покоиться на той любви, которая делает человека способным забыть себя до конца ради того, кто ему дорог.",
+      "en": "When we intercede for someone in prayer, we must be ready to become an image of Christ and to bear what Christ’s intercession brought upon Him. Then our faith will be a uniting force, because it will rest upon the love that enables a person to forget himself entirely for the sake of someone dear to him.",
+      "fr": "Lorsque nous intercédons pour quelqu’un dans la prière, nous devons être prêts à devenir une image du Christ et à porter ce que son intercession Lui a coûté. Alors notre foi sera une force d’union, car elle reposera sur cet amour qui rend l’homme capable de s’oublier entièrement pour celui qui lui est cher."
+    },
+    {
+      "id": "091047997360fc5a",
+      "ru": "будем молить Бога о силе, и о помощи, и о благодати, но будем помнить, что она дается, но жить должны мы сами.",
+      "en": "Let us ask God for strength, help and grace; but let us remember that grace is given to us, while the living is ours to do.",
+      "fr": "Demandons à Dieu la force, l’aide et la grâce ; mais souvenons-nous que la grâce nous est donnée, tandis que c’est à nous-mêmes de vivre."
+    },
+    {
+      "id": "47b84dfd9ec5c640",
+      "ru": "Не проси ни о чем, что недостойно Божией крестной любви, смерти, распятия Спасителя Христа…",
+      "en": "Ask for nothing unworthy of God’s love on the Cross, of the death and crucifixion of Christ the Saviour…",
+      "fr": "Ne demande rien qui soit indigne de l’amour de Dieu manifesté sur la Croix, de la mort et de la crucifixion du Christ Sauveur…"
+    },
+    {
+      "id": "7f9079dd6bbdb59f",
+      "ru": "Не находит время для молитвы только тот, кто не хочет молиться.",
+      "en": "Only those who do not wish to pray cannot find time for prayer.",
+      "fr": "Seul celui qui ne veut pas prier ne trouve pas le temps de le faire."
+    },
+    {
+      "id": "d2dd7f45d7d27fe7",
+      "ru": "Молитвы святых очень великую имеют силу, но когда и сами мы каемся и исправную являем жизнь. Если же сами не стараемся, то через других ничего не получим и не будем спасены. Бог более готов даровать нам потребное ради нашей молитвы, чем ради молитв других.",
+      "en": "The prayers of the saints have very great power, but only when we too repent and lead an upright life. If we make no effort ourselves, we shall receive nothing through others and shall not be saved. God is more ready to grant us what we need in response to our own prayer than to the prayers of others.",
+      "fr": "Les prières des saints ont une très grande force, mais à condition que nous nous repentions nous aussi et menions une vie droite. Si nous ne faisons nous-mêmes aucun effort, nous n’obtiendrons rien par les autres et ne serons pas sauvés. Dieu est plus disposé à nous accorder ce dont nous avons besoin en réponse à notre propre prière qu’à celle des autres."
+    },
+    {
+      "id": "0a9847893b88b70c",
+      "ru": "Если молишься Богу о чем либо, и Он медлит услышать Тебя, не скорби об этом. Ты не умнее Бога.",
+      "en": "If you pray to God for something and He is slow to answer, do not grieve over it. You are not wiser than God.",
+      "fr": "Si tu demandes quelque chose à Dieu dans la prière et qu’Il tarde à t’exaucer, ne t’en afflige pas. Tu n’es pas plus sage que Dieu."
+    },
+    {
+      "id": "f52cb34a1a27b123",
+      "ru": "Не множества молитв хочет от нас Бог, но чтобы со страхом Божиим и умилением становились на молитву",
+      "en": "God does not ask us for a multitude of prayers, but that we stand before Him in prayer with the fear of God and compunction.",
+      "fr": "Dieu ne nous demande pas une multitude de prières, mais de nous mettre en prière dans la crainte de Dieu et la componction."
+    },
+    {
+      "id": "3d3f99664f4c1988",
+      "ru": "Молитва не в одних поклонах состоит, но ей споспешствуют добрые дела.",
+      "en": "Prayer does not consist in prostrations alone; good deeds also help it.",
+      "fr": "La prière ne consiste pas seulement en prosternations ; les bonnes œuvres lui viennent aussi en aide."
+    },
+    {
+      "id": "6c87765861ce292f",
+      "ru": "Молитва ваша будет бесполезна, когда не будете жить хорошо; молиться молитесь, а сами не стараетесь о своей жизни, живете в лености, так и молитва ваша ничто.",
+      "en": "Your prayer will be of no use if you do not live rightly. You may pray, but if you make no effort to amend your life and live in idleness, your prayer too comes to nothing.",
+      "fr": "Votre prière sera inutile si vous ne vivez pas comme il faut. Vous avez beau prier, si vous ne vous souciez pas de votre conduite et vivez dans la paresse, votre prière ne vaut rien."
+    },
+    {
+      "id": "65c2033b9ccc9726",
+      "ru": "В церковной жизни бывает, так часто и так разрушительно, когда люди в храм приходят ради пения, ради тех эмоций, которые вызываются стройностью или таинственностью богослужения, когда уже не Бог в центре всего, а переживание, являющееся плодом Его присутствия.",
+      "en": "It happens so often, and so destructively, in church life: people come to church for the singing, for the emotions aroused by the harmony or mystery of worship, until it is no longer God who stands at the centre, but the experience that His presence brings forth.",
+      "fr": "Cela se produit si souvent, et de façon si destructrice, dans la vie de l’Église : on vient à l’église pour le chant, pour les émotions que suscitent l’harmonie ou le mystère de l’office, et ce n’est plus Dieu qui est au centre de tout, mais l’émotion née de sa présence."
+    },
+    {
+      "id": "0e9388659515598f",
+      "ru": "во всякой вещи — будь то классическая музыка, будь то рок, есть риск, что ты не слушаешь музыку, а пользуешься ею для того, чтобы как бы опьянеть, одурманить себя. И в этом смысле не только музыка, а все, что извне на нас влияет, может нас как бы вывести из себя, опьянить. Этого не надо допускать. Надо сохранять в себе трезвость, так как если потеряешь себя — в музыке или в чем бы то ни было — потом себя не найдешь, может быть.",
+      "en": "With anything, whether classical music or rock, there is a risk that you are not listening to the music but using it to become, as it were, intoxicated, to drug yourself. In this sense, not only music but anything that acts on us from outside can carry us out of ourselves and intoxicate us. We must not allow this. We must preserve inner sobriety, because if you lose yourself, in music or in anything else, you may never find yourself again.",
+      "fr": "En toute chose, qu’il s’agisse de musique classique ou de rock, il y a le risque de ne pas écouter la musique, mais de s’en servir pour s’enivrer en quelque sorte, pour s’étourdir. En ce sens, ce n’est pas seulement la musique : tout ce qui agit sur nous de l’extérieur peut nous faire sortir de nous-mêmes et nous griser. Il ne faut pas le permettre. Il faut garder en soi la sobriété intérieure, car si l’on se perd, dans la musique ou dans quoi que ce soit d’autre, peut-être ne se retrouvera-t-on plus."
+    },
+    {
+      "id": "64b4d8defc9f5f53",
+      "ru": "Нужно непрестанно каяться и молиться об избавлении от всякой страсти. Будущей же муке подлежат не за брань врага, а за свою нераскаянность.",
+      "en": "We must repent without ceasing and pray to be delivered from every passion. It is not the enemy’s assaults that make us liable to the torments to come, but our own failure to repent.",
+      "fr": "Il faut sans cesse se repentir et prier pour être délivré de toute passion. Ce ne sont pas les assauts de l’ennemi qui nous exposent aux tourments à venir, mais notre propre absence de repentir."
+    },
+    {
+      "id": "55ef5ab96ece6520",
+      "ru": "покаяться, с намерением опять приняться за грехи - это смертный грех.",
+      "en": "To repent with the intention of returning to one’s sins is a mortal sin.",
+      "fr": "Se repentir avec l’intention de recommencer à pécher est un péché mortel."
+    },
+    {
+      "id": "739008669694ad18",
+      "ru": "Кто принимает достойно Тело Христа, Сына Божия, тот выше чудотворца.",
+      "en": "Whoever worthily receives the Body of Christ, the Son of God, is greater than a wonderworker.",
+      "fr": "Celui qui reçoit dignement le Corps du Christ, Fils de Dieu, est plus grand qu’un thaumaturge."
+    },
+    {
+      "id": "053be222a858f8f3",
+      "ru": "Недостойно приобщаются те, которые приступают к сей Святыне без примирения.",
+      "en": "Those who approach this holy Mystery without first being reconciled receive Communion unworthily.",
+      "fr": "Ceux qui s’approchent de ce saint Mystère sans s’être réconciliés communient indignement."
+    },
+    {
+      "id": "6893ee9b2c2aa73f",
+      "ru": "Не думайте, что, попостившись неделю, вы уже достойны причащения. Нет; сколько бы ни постились, один пост не делает достойными принятия страшных и Пречистых Таин. Не в том состоит приготовление, чтобы не опускать ни одной службы, да чтобы масло не попало на ложку, чтобы от пищи воздержаться: надобно внутреннее очищение - чтобы тщеславия не было, гордости, непокорности, чтобы худой мысли не удержать в душе ни на минуту. Кто остается в ожесточении, не хочет испросить прощения у других в тайных и явных оскорблениях или прощает не от сердца, - на таковых Господь гневается, и приобщение иаковых бывает в осуждение. Приобщаться же без злобы, исповедавшись от чистого сердца, чем чаще, тем лучше.",
+      "en": "Do not think that fasting for a week makes you worthy of Communion. No: however long you fast, fasting alone does not make you worthy to receive the awe-inspiring and most pure Mysteries. Preparation does not consist merely in missing no service, keeping oil off your spoon, or abstaining from food. Inner cleansing is needed: there must be no vainglory, pride or disobedience, and no evil thought must be harboured in the soul even for a moment. The Lord is angry with those who remain hardened, refuse to ask others’ forgiveness for offences committed in secret or openly, or do not forgive from the heart; they receive Communion to their condemnation. But when one is free of malice and has confessed with a pure heart, the more often one receives Communion, the better.",
+      "fr": "Ne pensez pas qu’après avoir jeûné une semaine vous êtes déjà dignes de communier. Non : quelle que soit la durée du jeûne, le jeûne seul ne rend pas digne de recevoir les redoutables et très purs Mystères. Se préparer ne consiste pas seulement à ne manquer aucun office, à veiller à ce que l’huile ne touche pas la cuillère ou à s’abstenir de nourriture. Il faut une purification intérieure : n’avoir ni vaine gloire, ni orgueil, ni désobéissance, ne pas garder dans l’âme une pensée mauvaise, ne serait-ce qu’un instant. Le Seigneur s’irrite contre ceux qui demeurent endurcis, refusent de demander pardon aux autres pour les offenses secrètes ou manifestes, ou ne pardonnent pas du fond du cœur ; leur communion tourne à leur condamnation. Mais lorsqu’on est sans malice et que l’on s’est confessé d’un cœur pur, plus on communie souvent, mieux c’est."
+    },
+    {
+      "id": "90d50f9467c882f4",
+      "ru": "Ничто не случится с нами помимо промысла Божия и устроения Его",
+      "en": "Nothing happens to us apart from God’s providence and His ordering of all things.",
+      "fr": "Rien ne nous arrive en dehors de la providence de Dieu et de ce qu’Il dispose."
+    },
+    {
+      "id": "004b0811c5613c3d",
+      "ru": "Если кто привыкнет убегать или избавляться от скорбей, или переходить с места на место, или выбирать время, и когда начинать подвизаться, таковой во все дни своей жизни не найдет места и времени для получения пользы.",
+      "en": "If someone becomes accustomed to fleeing afflictions or seeking to be rid of them, moving from place to place, or choosing the right time to begin the spiritual struggle, then throughout his life he will find neither place nor time to gain spiritual benefit.",
+      "fr": "Celui qui prend l’habitude de fuir les afflictions ou de chercher à s’en débarrasser, de passer d’un lieu à l’autre ou de choisir le moment de commencer le combat spirituel ne trouvera, de toute sa vie, ni lieu ni moment pour en tirer profit."
+    },
+    {
+      "id": "5a6f6ce839b2f7c8",
+      "ru": "малая скорбь ради Бога лучше великого дела без скорби.",
+      "en": "A little affliction endured for God’s sake is better than a great deed accomplished without affliction.",
+      "fr": "Une petite affliction endurée pour Dieu vaut mieux qu’une grande œuvre accomplie sans affliction."
+    },
+    {
+      "id": "9fd0ccf618da0f1e",
+      "ru": "Бог нарочно посылает нам огорчения, чтобы довести нас до совершенного незлобия.",
+      "en": "God deliberately sends us troubles to bring us to complete freedom from malice.",
+      "fr": "Dieu nous envoie à dessein des contrariétés pour nous conduire à une entière absence de malice."
+    },
+    {
+      "id": "6cf126049581ac79",
+      "ru": "Смертных грехов должно бояться, и убегать, и остерегаться, как-то: гордости, непокорства, тщеславия, сребролюбия. Они называются смертными потому, что ведут во дно адово.",
+      "en": "We must fear mortal sins, flee them and guard against them: pride, disobedience, vainglory and love of money. They are called mortal because they lead to the depths of hell.",
+      "fr": "Il faut craindre les péchés mortels, les fuir et s’en garder : l’orgueil, la désobéissance, la vaine gloire, l’amour de l’argent. On les appelle mortels parce qu’ils mènent au fond de l’enfer."
+    },
+    {
+      "id": "01843c468526e1c1",
+      "ru": "покаяться, с намерением опять приняться за грехи - это смертный грех. Излишнее упование на Бога без добрых дел - смертный грех.",
+      "en": "To repent with the intention of returning to one’s sins is a mortal sin. Presuming upon God while doing no good works is a mortal sin.",
+      "fr": "Se repentir avec l’intention de recommencer à pécher est un péché mortel. Compter présomptueusement sur Dieu sans accomplir de bonnes œuvres est un péché mortel."
+    },
+    {
+      "id": "22425b72fdbd37f8",
+      "ru": "Покуда не достигнешь смирения, в спокойствии быть не можешь никак",
+      "en": "Until you have attained humility, you cannot be at peace.",
+      "fr": "Tant que tu n’auras pas atteint l’humilité, tu ne pourras être en paix."
+    },
+    {
+      "id": "09f7153a500431db",
+      "ru": "В смирении все добродетели заключаются: смиренный - гордиться, тщеславиться, завидовать, враждовать, осуждать, гневаться, противоречить, отчаиваться, беспокоиться не может.",
+      "en": "Humility contains all the virtues: a humble person cannot be proud or vain, envy, bear enmity, judge others, become angry, contradict, despair or be anxious.",
+      "fr": "L’humilité renferme toutes les vertus : l’homme humble ne peut s’enorgueillir, se glorifier de lui-même, envier, nourrir de l’hostilité, juger, se mettre en colère, contredire, désespérer ni s’inquiéter."
+    },
+    {
+      "id": "9cd5b5d269056372",
+      "ru": "Многие желают видеть что-нибудь во сне, но от этого с ума сходят, и не надобно желать потому, что это иногда приводит в гордость, говорят: вот я удостаиваюсь видения какого; а это от врага.",
+      "en": "Many wish to see something in a dream, but this can drive them mad. One should not desire it, for it sometimes leads to pride: people say, “See what a vision I have been granted!” Yet it comes from the enemy.",
+      "fr": "Beaucoup souhaitent voir quelque chose en songe, mais cela peut leur faire perdre la raison. Il ne faut pas le désirer, car cela mène parfois à l’orgueil : on dit alors : « Voyez de quelle vision je suis jugé digne ! » Or cela vient de l’ennemi."
+    },
+    {
+      "id": "b539f408f55b6687",
+      "ru": "Если кто, желающий спастись, видя и слыша всякое досадительное слово, не сделает око свое слепым, ухо глухим и язык немым, не может быть без смущения и в душевной тишине.",
+      "en": "If someone who desires salvation, on seeing or hearing any offensive word, does not make his eye blind, his ear deaf and his tongue mute, he cannot be free from disturbance or enjoy stillness of soul.",
+      "fr": "Si celui qui désire être sauvé, lorsqu’il voit ou entend une parole blessante, ne rend pas son œil aveugle, son oreille sourde et sa langue muette, il ne peut être à l’abri du trouble ni demeurer dans la paix de l’âme."
+    },
+    {
+      "id": "8b251b5c5bef4894",
+      "ru": "Пусть не подумает кто из нас: мы ходим в церковь Божию, молимся, творя многие поклоны, за это и получим Царствие Небесное. Нет; получит его тот, кто заповеди Божии соблюдает.",
+      "en": "Let none of us think: we go to God’s church, pray and make many prostrations, and for this we shall receive the Kingdom of Heaven. No: it will be received by those who keep God’s commandments.",
+      "fr": "Que nul d’entre nous ne pense : nous allons à l’église de Dieu, nous prions en faisant de nombreuses prosternations, et pour cela nous recevrons le Royaume des cieux. Non : le recevra celui qui garde les commandements de Dieu."
+    },
+    {
+      "id": "4fb45ffc8c3fcc17",
+      "ru": "Спор, хотя и о добром деле, есть противоречие.",
+      "en": "An argument, even about a good cause, is still contentiousness.",
+      "fr": "Une dispute, même à propos d’une bonne œuvre, reste un esprit de contradiction."
+    },
+    {
+      "id": "c0fcefb153815043",
+      "ru": "Терпение в том состоит, чтобы во всех прискорбных и трудных обстоятельствах не унывать и не печалиться",
+      "en": "Patience consists in not losing heart or giving way to sadness in any sorrowful or difficult circumstances.",
+      "fr": "La patience consiste à ne pas se décourager ni se laisser abattre dans toutes les circonstances douloureuses et difficiles."
+    },
+    {
+      "id": "9d204fd74b5c6a52",
+      "ru": "Единственное, что невозможно для Бога — это соединиться с нечистым прежде, чем оно очистится.",
+      "en": "The only thing impossible for God is to unite Himself with what is impure before it has been purified.",
+      "fr": "La seule chose impossible à Dieu est de s’unir à ce qui est impur avant que cela ne soit purifié."
+    },
+    {
+      "id": "b5dfa3f2ca8f8f88",
+      "ru": "Должно нам быть осмотрительным и прежде времени не устремляться к совершению великих подвигов, дабы чрез неисполнение их не погубить душу, но в надлежащее время и путем средним должно приходить к совершенству.",
+      "en": "We must be circumspect and not rush prematurely into great ascetic feats, lest we destroy our soul by failing to fulfil them. Rather, we should advance towards perfection at the proper time and by the middle way.",
+      "fr": "Il nous faut être prudents et ne pas nous élancer avant l’heure dans de grands exploits ascétiques, de peur de perdre notre âme en ne les accomplissant pas ; c’est au temps voulu et par la voie moyenne qu’il faut parvenir à la perfection."
+    },
+    {
+      "id": "b453c110c23b8e66",
+      "ru": "Пользующийся хорошим здоровьем должен устремлять свое тело постом, бдением, трудами, поклонами, трудным рукоделием, чтобы поработить тело душе и избавить от страстей, по благодати Христовой. Если же тело немощно, должно поддерживать его, сообразно силам. А о молитве не должен никто не радеть, низдоровый, ни немощный.",
+      "en": "Those in good health should discipline the body through fasting, vigils, labour, prostrations and demanding manual work, so as to subject the body to the soul and, by Christ’s grace, free it from the passions. But if the body is weak, it should be sustained according to its strength. No one, however, whether healthy or weak, should neglect prayer.",
+      "fr": "Celui qui jouit d’une bonne santé doit discipliner son corps par le jeûne, les veilles, les travaux, les prosternations et un travail manuel pénible, afin de soumettre le corps à l’âme et de le délivrer des passions par la grâce du Christ. Mais si le corps est faible, il faut le soutenir à la mesure de ses forces. Quant à la prière, nul ne doit la négliger, ni le bien-portant ni le faible."
+    },
+    {
+      "id": "57045bac157b17bb",
+      "ru": "Воздержание есть умеренность во всем, кроме необходимого, и удержание излишних похотений",
+      "en": "Self-restraint means moderation in everything beyond what is necessary, and curbing excessive desires.",
+      "fr": "La tempérance consiste à user avec modération de tout ce qui dépasse le nécessaire et à réfréner les désirs excessifs."
+    },
+    {
+      "id": "d2258441602a656d",
+      "ru": "Тот внимает себе, кто не вникает в чужие дела безвременно, безстыдно и любопытно.",
+      "en": "Those who attend to themselves do not pry into other people’s affairs in an untimely, shameless and inquisitive way.",
+      "fr": "Celui qui veille sur lui-même ne s’immisce pas dans les affaires d’autrui à contretemps, sans pudeur et par curiosité."
+    },
+    {
+      "id": "cefc2daa4359185a",
+      "ru": "Одни слезы от огорчения - эти не полезны, эти вредны",
+      "en": "Tears that come merely from vexation are not beneficial; they are harmful.",
+      "fr": "Les larmes qui ne viennent que du dépit ne sont pas utiles ; elles sont nuisibles."
+    },
+    {
+      "id": "9080e395c5d0976c",
+      "ru": "Есть какая-то глубокая фальшь в союзе религии с социальными треволнениями; стыдно становится за Церковь, до того низко упавшую, что она уже не совестится рекомендовать себя правительствам или народам, словно наемная дружина, выторговывающая себе за усердную службу денежную плату, покровительство или почет. Что богач требует себе обеспечение для своих устриц и трюфелей, что бедняку хотелось бы, вместо черствого хлеба, несколько лучшей пищи — все это естественно и даже, может быть, вполне справедливо в обоих случаях, особенно в последнем; но разрешение этого рода задач дело человеческого разума, а не веры. Когда Церковь вмешивается в толки о булках и устрицах и начинает выставлять напоказ большую или меньшую свою способность разрешать этого рода вопросы, думая этим засвидетельствовать присутствие Духа Божьего в своем лоне, она теряет всякое право на доверие людей. Немало христианских держав исчезло с лица земли, а Китай насчитывает тысячелетия Существования, и в том числе целые века высокого благоденствия. В восьмом и девятом столетиях царство Оммиадов и Аббасидов цветущим состоянием и просвещением превосходило христианские народы; но принимать ли в соображение подобного рода факты, когда дело идет об истине религиозной?",
+      "en": "There is something profoundly false in the alliance of religion with social turmoil. One feels ashamed for a Church that has sunk so low that it no longer blushes to commend itself to governments or peoples, like a band of mercenaries bargaining for pay, protection or honour in return for zealous service. That a rich man demands security for his oysters and truffles, or that a poor man would like something a little better to eat than stale bread, is natural and perhaps entirely just in both cases, especially the latter. But solving such problems is a matter for human reason, not faith. When the Church enters into discussions about bread rolls and oysters and begins to parade its greater or lesser ability to solve such questions, thinking thereby to attest the presence of the Spirit of God within it, it forfeits all claim to people’s trust. Many Christian states have vanished from the face of the earth, while China counts millennia of existence, including whole centuries of great prosperity. In the eighth and ninth centuries, the realm of the Umayyads and Abbasids surpassed Christian peoples in prosperity and learning. But should facts of this kind be taken into account when religious truth is at issue?",
+      "fr": "Il y a quelque chose de profondément faux dans l’alliance de la religion avec les agitations sociales. On éprouve de la honte pour une Église tombée si bas qu’elle ne rougit plus de se recommander aux gouvernements ou aux peuples, telle une troupe de mercenaires qui négocie, en échange de services zélés, une solde, une protection ou des honneurs. Que le riche réclame des garanties pour ses huîtres et ses truffes, que le pauvre souhaite une nourriture un peu meilleure que du pain rassis, tout cela est naturel et peut-être même parfaitement juste dans les deux cas, surtout dans le dernier ; mais résoudre ce genre de problèmes relève de la raison humaine, non de la foi. Quand l’Église se mêle aux discussions sur les petits pains et les huîtres, puis fait étalage de sa plus ou moins grande aptitude à résoudre ces questions, croyant ainsi attester la présence de l’Esprit de Dieu en son sein, elle perd tout droit à la confiance des hommes. Bien des États chrétiens ont disparu de la surface de la terre, tandis que la Chine compte des millénaires d’existence, dont des siècles entiers de grande prospérité. Aux VIIIe et IXe siècles, le royaume des Omeyyades et des Abbassides surpassait les peuples chrétiens par sa prospérité et sa culture. Mais faut-il prendre en considération des faits de cet ordre lorsqu’il s’agit de vérité religieuse ?"
+    }
+  ],
+  "review": {
+    "method": "Direct translation and a separate comparison with the Russian source; no external translation API. Repeated quotations reuse one translation.",
+    "scripture": [
+      {
+        "quote": 7,
+        "passage": "Sirach 34:1–2,5,7",
+        "checked_against": [
+          "https://bible.usccb.org/bible/sirach/34",
+          "https://www.aelf.org/bible/Si/34"
+        ],
+        "note": "Own rendering of the quotation as excerpted in the Russian source; no omitted biblical verses added."
+      },
+      {
+        "quote": 12,
+        "passage": "John 15:13 (allusion)",
+        "checked_against": [
+          "https://www.aelf.org/bible/jn/15"
+        ],
+        "note": "Preserves the author’s paraphrase; does not expand it to the full verse."
+      }
+    ],
+    "decisions": [
+      "умиление: compunction / componction, rather than sentimentality.",
+      "произволение: disposition of the will / disposition de la volonté.",
+      "трезвость: inner sobriety / sobriété intérieure.",
+      "страшные Тайны: awe-inspiring Mysteries / redoutables Mystères.",
+      "Брань врага means the enemy’s assaults, not abusive speech.",
+      "Russian stress-marking italics inside words are not carried into translations.",
+      "Obvious spelling errors in the Russian archive are not reproduced in the target languages; Russian source remains unchanged.",
+      "Original author attributions are preserved, not independently authenticated."
+    ]
+  }
+}

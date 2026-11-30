@@ -7,15 +7,16 @@
     <div class="flex flex-col md:flex-row gap-12 items-start">
         <aside class="library-site-menu relative md:sticky md:top-24 w-full md:w-64 shrink-0 z-20">{{template "menu" .}}</aside>
         <div class="library-main flex-1 min-w-0 space-y-8">
-            {{if not .Page.Root}}<nav class="library-trail" aria-label="{{T . "menu.item.lib"}}"><a href="/lib">{{T . "menu.item.lib"}}</a>{{range .Page.Trail}}<span aria-hidden="true"> / </span><a href="{{.URL}}" lang="ru">{{.Title}}</a>{{end}}</nav>{{end}}
-            <header><h1 class="text-3xl font-serif text-church-wine" {{if or .Page.Reader .Page.SectionID}}lang="ru"{{end}}>{{.Page.Title}}</h1>
+            {{if not .Page.Root}}<nav class="library-trail" aria-label="{{T . "menu.item.lib"}}"><a href="/lib">{{T . "menu.item.lib"}}</a>{{range .Page.Trail}}<span aria-hidden="true"> / </span><a href="{{.URL}}" lang="{{.Lang}}">{{.Title}}</a>{{end}}</nav>{{end}}
+            <header><h1 class="text-3xl font-serif text-church-wine" lang="{{.Page.TitleLang}}">{{.Page.Title}}</h1>
                 {{if .Page.Root}}<p class="library-intro">{{T . "library.intro"}}</p>{{end}}
-                {{if .Page.RussianNotice}}<p class="library-language">{{T . "library.russian"}}</p>{{end}}
+                {{if .Page.RussianNotice}}<p class="library-language">{{if .Page.Reader}}{{T . "library.russian"}}{{else}}{{T . "library.russian_archive"}}{{end}}</p>{{end}}
             </header>
             {{if .Page.Reader}}
+                {{if .Page.TranslationNote}}<p class="library-language" lang="{{.Page.ContentLang}}">{{.Page.TranslationNote}}</p>{{end}}
                 <div class="library-reader-tools"><button type="button" data-library-print>{{T . "library.print"}}</button><a href="{{.Page.SourceURL}}">{{T . "library.original"}} ↗</a></div>
-                {{if .Page.Contents}}<details class="library-contents"><summary>{{T . "library.contents"}}</summary><ol>{{range .Page.Contents}}<li><a href="{{.URL}}" lang="ru">{{.Title}}</a></li>{{end}}</ol></details>{{end}}
-                <article class="library-body" lang="ru">{{.Page.Body}}</article>
+                {{if .Page.Contents}}<details class="library-contents"><summary>{{T . "library.contents"}}</summary><ol>{{range .Page.Contents}}<li><a href="{{.URL}}" lang="{{$.Page.ContentLang}}">{{.Title}}</a></li>{{end}}</ol></details>{{end}}
+                <article class="library-body" lang="{{.Page.ContentLang}}">{{.Page.Body}}</article>
                 <a class="library-back" href="/lib">← {{T . "library.back"}}</a>
             {{else}}
                 <form class="library-search" action="{{.Page.SearchAction}}" method="get" role="search">
@@ -24,18 +25,18 @@
                     {{if .Page.SubsectionID}}<input type="hidden" name="sub" value="{{.Page.SubsectionID}}">{{end}}
                 </form>
                 {{if .Page.Root}}
-                    <div class="library-sections">{{range .Page.Sections}}<a class="library-section" href="{{.URL}}"><h2 lang="ru">{{.Title}}</h2>{{if .Count}}<span class="library-count">{{.Count}}</span>{{end}}</a>{{end}}</div>
+                    <div class="library-sections">{{range .Page.Sections}}<a class="library-section" href="{{.URL}}"><h2 lang="{{.Lang}}">{{.Title}}</h2>{{if .Count}}<span class="library-count">{{.Count}}</span>{{end}}</a>{{end}}</div>
                 {{else}}
-                    {{if .Page.Subsections}}<details class="library-subsections" {{if not .Page.SubsectionID}}open{{end}}><summary>{{T . "library.subsections"}}</summary><ul>{{range .Page.Subsections}}<li><a href="{{.URL}}" lang="ru">{{.Title}}</a> <span class="library-count">{{.Count}}</span></li>{{end}}</ul></details>{{end}}
-                    {{if .Page.Header}}<div class="library-body" lang="ru">{{.Page.Header}}</div>{{end}}
+                    {{if .Page.Subsections}}<details class="library-subsections" {{if not .Page.SubsectionID}}open{{end}}><summary>{{T . "library.subsections"}}</summary><ul>{{range .Page.Subsections}}<li><a href="{{.URL}}" lang="{{.Lang}}">{{.Title}}</a> <span class="library-count">{{.Count}}</span></li>{{end}}</ul></details>{{end}}
+                    {{if .Page.Header}}<div class="library-body" lang="{{.Page.ContentLang}}">{{.Page.Header}}</div>{{end}}
                     <div class="library-items">{{range .Page.Items}}<article class="library-item">
                         <div class="library-item-meta"><span>{{T $ (printf "library.%s" .Kind)}}</span>{{if .Format}}<span>{{.Format}}{{if .Size}} · {{.Size}}{{end}}</span>{{end}}</div>
-                        <h2 lang="ru">{{if .URL}}<a href="{{.URL}}">{{.Title}}{{if eq .Kind "external"}} ↗{{end}}</a>{{else}}{{.Title}}{{end}}</h2>
-                        <a class="library-subtitle" href="{{.SubsectionURL}}" lang="ru">{{.SubsectionTitle}}</a>
-                        {{if .Excerpt}}<p class="library-excerpt" lang="ru">{{.Excerpt}}…</p>{{end}}
+                        <h2 lang="{{.Lang}}">{{if .URL}}<a href="{{.URL}}">{{.Title}}{{if eq .Kind "external"}} ↗{{end}}</a>{{else}}{{.Title}}{{end}}</h2>
+                        <a class="library-subtitle" href="{{.SubsectionURL}}" lang="{{.SubsectionLang}}">{{.SubsectionTitle}}</a>
+                        {{if .Excerpt}}<p class="library-excerpt" lang="{{.Lang}}">{{.Excerpt}}…</p>{{end}}
                         {{if and (eq .Kind "audio") (ne .Format "WMA")}}<audio controls preload="none" src="{{.URL}}"><a href="{{.URL}}">{{T $ "library.download"}}</a></audio>{{end}}
                     </article>{{else}}<p>{{T . "library.empty"}}</p>{{end}}</div>
-                    {{if .Page.Footer}}<div class="library-body" lang="ru">{{.Page.Footer}}</div>{{end}}
+                    {{if .Page.Footer}}<div class="library-body" lang="{{.Page.ContentLang}}">{{.Page.Footer}}</div>{{end}}
                     {{if or .Page.PreviousURL .Page.NextURL}}<nav class="library-pagination" aria-label="{{T . "menu.item.lib"}}">{{if .Page.PreviousURL}}<a href="{{.Page.PreviousURL}}" rel="prev">← {{T . "library.previous"}}</a>{{end}}{{if .Page.NextURL}}<a href="{{.Page.NextURL}}" rel="next">{{T . "library.next"}} →</a>{{end}}</nav>{{end}}
                 {{end}}
             {{end}}

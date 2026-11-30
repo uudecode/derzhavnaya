@@ -24,11 +24,11 @@ import (
 )
 
 type libraryStore interface {
-	ListLibrarySections(context.Context) ([]db.ListLibrarySectionsRow, error)
-	ListLibrarySubsections(context.Context, int32) ([]db.ListLibrarySubsectionsRow, error)
+	ListLibrarySections(context.Context, string) ([]db.ListLibrarySectionsRow, error)
+	ListLibrarySubsections(context.Context, db.ListLibrarySubsectionsParams) ([]db.ListLibrarySubsectionsRow, error)
 	ListLibraryEntries(context.Context, db.ListLibraryEntriesParams) ([]db.ListLibraryEntriesRow, error)
-	GetLibraryDocument(context.Context, string) (db.WebLibraryDocument, error)
-	GetLibraryDocumentTrail(context.Context, pgtype.Text) ([]db.GetLibraryDocumentTrailRow, error)
+	GetLibraryDocument(context.Context, db.GetLibraryDocumentParams) (db.GetLibraryDocumentRow, error)
+	GetLibraryDocumentTrail(context.Context, db.GetLibraryDocumentTrailParams) ([]db.GetLibraryDocumentTrailRow, error)
 }
 type LibraryHandler struct {
 	BaseHandler
@@ -56,12 +56,13 @@ func librarySubsectionURL(section, sub int32) string {
 
 func (h *LibraryHandler) Catalogue(w http.ResponseWriter, r *http.Request) {
 	const pageSize = 30
-	v := viewmodel.LibraryView{Title: h.T(r, "menu.item.lib"), Search: strings.TrimSpace(r.URL.Query().Get("q")), SearchAction: "/lib", RussianNotice: GetLangFromCtx(r).String() != "ru"}
+	lang := GetLangFromCtx(r).String()
+	v := viewmodel.LibraryView{Title: h.T(r, "menu.item.lib"), TitleLang: lang, ContentLang: "ru", Search: strings.TrimSpace(r.URL.Query().Get("q")), SearchAction: "/lib", RussianNotice: lang != "ru" && r.URL.Query().Get("q") == ""}
 	if !utf8.ValidString(v.Search) || utf8.RuneCountInString(v.Search) > 200 {
 		http.Error(w, "Search too long", 400)
 		return
 	}
-	p := db.ListLibraryEntriesParams{Search: v.Search, PageLimit: pageSize + 1}
+	p := db.ListLibraryEntriesParams{Locale: lang, Search: v.Search, PageLimit: pageSize + 1}
 	page := int32(1)
 	for key, target := range map[string]*int32{"page": &page, "sub": &p.SubsectionID} {
 		if raw := r.URL.Query().Get(key); raw != "" {
@@ -85,7 +86,7 @@ func (h *LibraryHandler) Catalogue(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Subsection requires section", 400)
 		return
 	}
-	sections, err := h.Store.ListLibrarySections(r.Context())
+	sections, err := h.Store.ListLibrarySections(r.Context(), lang)
 	if err != nil {
 		h.libraryError(w, err)
 		return
@@ -97,12 +98,13 @@ func (h *LibraryHandler) Catalogue(w http.ResponseWriter, r *http.Request) {
 			target = s.Url
 		}
 		if s.ItemCount > 0 || s.Url != "" {
-			v.Sections = append(v.Sections, viewmodel.LibraryLink{Title: s.Title, URL: target, Count: s.ItemCount})
+			v.Sections = append(v.Sections, viewmodel.LibraryLink{Title: s.Title, Lang: s.TitleLang, URL: target, Count: s.ItemCount})
 		}
 		if s.ID == p.SectionID {
 			found = true
-			v.Title = s.Title
+			v.Title, v.TitleLang = s.Title, s.TitleLang
 			v.SearchAction = librarySectionURL(s.ID)
+			v.RussianNotice = lang != "ru" && s.TitleLang == "ru"
 		}
 	}
 	if !found {
@@ -116,18 +118,20 @@ func (h *LibraryHandler) Catalogue(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if p.SectionID != 0 {
-		subs, err := h.Store.ListLibrarySubsections(r.Context(), p.SectionID)
+		subs, err := h.Store.ListLibrarySubsections(r.Context(), db.ListLibrarySubsectionsParams{Locale: lang, SectionID: p.SectionID})
 		if err != nil {
 			h.libraryError(w, err)
 			return
 		}
 		found = p.SubsectionID == 0
 		for _, s := range subs {
-			v.Subsections = append(v.Subsections, viewmodel.LibraryLink{Title: s.Title, URL: librarySubsectionURL(p.SectionID, s.ID), Count: s.ItemCount})
+			v.Subsections = append(v.Subsections, viewmodel.LibraryLink{Title: s.Title, Lang: s.TitleLang, URL: librarySubsectionURL(p.SectionID, s.ID), Count: s.ItemCount})
 			if s.ID == p.SubsectionID {
 				found = true
-				v.Trail = append(v.Trail, viewmodel.LibraryLink{Title: v.Title, URL: librarySectionURL(p.SectionID)})
-				v.Title = s.Title
+				v.Trail = append(v.Trail, viewmodel.LibraryLink{Title: v.Title, Lang: v.TitleLang, URL: librarySectionURL(p.SectionID)})
+				v.Title, v.TitleLang = s.Title, s.TitleLang
+				v.ContentLang = s.TitleLang
+				v.RussianNotice = lang != "ru" && s.TitleLang == "ru"
 				v.Header = template.HTML(render.LibraryPolicy.Sanitize(s.Header))
 				v.Footer = template.HTML(render.LibraryPolicy.Sanitize(s.Footer))
 			}
@@ -166,7 +170,7 @@ func (h *LibraryHandler) Catalogue(w http.ResponseWriter, r *http.Request) {
 			v.PreviousURL = pageURL(page - 1)
 		}
 		for _, row := range rows {
-			item := viewmodel.LibraryItem{Title: row.Title, URL: row.Url, Kind: row.Kind, Format: row.Format, SubsectionTitle: row.SubsectionTitle, SubsectionURL: librarySubsectionURL(row.SectionID, row.SubsectionID)}
+			item := viewmodel.LibraryItem{Title: row.Title, Lang: row.ContentLang, SubsectionLang: row.SubsectionLang, URL: row.Url, Kind: row.Kind, Format: row.Format, SubsectionTitle: row.SubsectionTitle, SubsectionURL: librarySubsectionURL(row.SectionID, row.SubsectionID)}
 			if row.Size > 0 {
 				item.Size = fmt.Sprintf("%.1f MB", float64(row.Size)/(1024*1024))
 				if row.Size < 1024*1024 {
@@ -177,6 +181,9 @@ func (h *LibraryHandler) Catalogue(w http.ResponseWriter, r *http.Request) {
 				item.Excerpt = row.Excerpt
 			}
 			v.Items = append(v.Items, item)
+			if lang != "ru" && row.ContentLang == "ru" {
+				v.RussianNotice = true
+			}
 		}
 		if p.SectionID == 0 {
 			v.Title = h.T(r, "library.results")
@@ -187,7 +194,8 @@ func (h *LibraryHandler) Catalogue(w http.ResponseWriter, r *http.Request) {
 
 func (h *LibraryHandler) Article(w http.ResponseWriter, r *http.Request) {
 	code := chi.URLParam(r, "code")
-	doc, err := h.Store.GetLibraryDocument(r.Context(), code)
+	lang := GetLangFromCtx(r).String()
+	doc, err := h.Store.GetLibraryDocument(r.Context(), db.GetLibraryDocumentParams{Code: code, Locale: lang})
 	if errors.Is(err, pgx.ErrNoRows) {
 		http.NotFound(w, r)
 		return
@@ -196,16 +204,16 @@ func (h *LibraryHandler) Article(w http.ResponseWriter, r *http.Request) {
 		h.libraryError(w, err)
 		return
 	}
-	v := viewmodel.LibraryView{Title: doc.Title, Reader: true, RussianNotice: GetLangFromCtx(r).String() != "ru", SourceURL: newsLink("/"+doc.SourcePath, nil)}
+	v := viewmodel.LibraryView{Title: doc.Title, TitleLang: doc.ContentLang, ContentLang: doc.ContentLang, TranslationNote: doc.TranslationNote, Reader: true, RussianNotice: lang != "ru" && doc.ContentLang == "ru", SourceURL: newsLink("/"+doc.SourcePath, nil)}
 	v.Body, v.Contents = libraryArticle(doc.Body)
-	trail, err := h.Store.GetLibraryDocumentTrail(r.Context(), pgtype.Text{String: code, Valid: true})
+	trail, err := h.Store.GetLibraryDocumentTrail(r.Context(), db.GetLibraryDocumentTrailParams{Code: pgtype.Text{String: code, Valid: true}, Locale: lang})
 	if err != nil {
 		h.libraryError(w, err)
 		return
 	}
 	if len(trail) > 0 {
 		t := trail[0]
-		v.Trail = []viewmodel.LibraryLink{{Title: t.SectionTitle, URL: librarySectionURL(t.SectionID)}, {Title: t.SubsectionTitle, URL: librarySubsectionURL(t.SectionID, t.SubsectionID)}}
+		v.Trail = []viewmodel.LibraryLink{{Title: t.SectionTitle, Lang: t.SectionLang, URL: librarySectionURL(t.SectionID)}, {Title: t.SubsectionTitle, Lang: t.SubsectionLang, URL: librarySubsectionURL(t.SectionID, t.SubsectionID)}}
 	}
 	h.RenderPage(w, r, "library.html", v)
 }
