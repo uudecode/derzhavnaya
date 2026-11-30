@@ -1,0 +1,10 @@
+{
+  "news": 1068,
+  "unique_source_texts": 1046,
+  "batches": 43,
+  "api_responses": 86,
+  "reported_cost_usd": 13.082672500000005,
+  "unresolved_automated_findings": 0,
+  "draft_model": "gpt-6.2-sol",
+  "review_model": "gpt-6.2-astra"
+}

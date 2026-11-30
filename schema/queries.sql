@@ -2,6 +2,26 @@
 SELECT * FROM web.users
 WHERE email = $1 LIMIT 1;
 
+-- name: ListNews :many
+SELECT n.id, n.data, n.url, COALESCE(n.chapter, '')::text AS chapter,
+       COALESCE(NULLIF(t.body, ''), n.news)::text AS body,
+       CASE WHEN NULLIF(t.body, '') IS NOT NULL THEN @locale::text ELSE 'ru' END::text AS body_lang
+FROM public.hram_news n
+LEFT JOIN web.news_translation t ON t.news_id=n.id AND t.locale= @locale AND t.source_news=n.news
+WHERE (@news_id::integer=0 OR n.id= @news_id)
+  AND (@news_year::integer=0 OR EXTRACT(YEAR FROM n.data)::integer= @news_year)
+  AND (@chapter::text='' OR n.chapter= @chapter)
+ORDER BY n.data DESC NULLS LAST, n.id DESC
+LIMIT @page_limit::integer OFFSET @page_offset::integer;
+
+-- name: ListNewsYears :many
+SELECT DISTINCT EXTRACT(YEAR FROM data)::integer AS year
+FROM public.hram_news WHERE data IS NOT NULL
+ORDER BY year DESC;
+
+-- name: ListGalleryLegacyPaths :many
+SELECT source_path, code FROM web.gallery_category WHERE source_path IS NOT NULL;
+
 -- name: CreateSession :one
 INSERT INTO web.sessions (id, user_id, expires_at)
 VALUES ($1, $2, $3)

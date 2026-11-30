@@ -186,6 +186,13 @@ type WebMenuItem struct {
 	Role      pgtype.Text
 }
 
+type WebNewsTranslation struct {
+	NewsID     int32
+	Locale     string
+	SourceNews string
+	Body       string
+}
+
 type WebSession struct {
 	ID        string
 	UserID    pgtype.UUID

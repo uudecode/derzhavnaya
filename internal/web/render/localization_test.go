@@ -36,7 +36,7 @@ func dictionaryFromMigrations(t *testing.T) *interfaceDictionary {
 	t.Helper()
 	d := &interfaceDictionary{values: map[string]string{}}
 	tuple := regexp.MustCompile(`\('([^']+)',\s*'(ru|en|fr)',\s*'((?:[^']|'')*)'\)`)
-	for _, name := range []string{"00010_common_translations.sql", "00011_menu_translations.sql", "00012_more_translations.sql", "00014_interface_localization.sql", "00015_gallery.sql", "00016_gallery_lightbox.sql"} {
+	for _, name := range []string{"00010_common_translations.sql", "00011_menu_translations.sql", "00012_more_translations.sql", "00014_interface_localization.sql", "00015_gallery.sql", "00016_gallery_lightbox.sql", "00017_news.sql"} {
 		content, err := schema.MigrationsFS.ReadFile("migrations/" + name)
 		if err != nil {
 			t.Fatal(err)
@@ -51,7 +51,7 @@ func dictionaryFromMigrations(t *testing.T) *interfaceDictionary {
 
 func TestLocalizedPages(t *testing.T) {
 	for _, lang := range []string{"ru", "en", "fr"} {
-		for _, page := range []string{"index.html", "gallery.html", "talks.html", "login.html"} {
+		for _, page := range []string{"index.html", "gallery.html", "talks.html", "login.html", "news.html"} {
 			t.Run(lang+"/"+page, func(t *testing.T) {
 				dictionary := dictionaryFromMigrations(t)
 				trans := translator.NewTranslator(nil)
@@ -66,6 +66,9 @@ func TestLocalizedPages(t *testing.T) {
 				}
 				if page == "login.html" {
 					pageData = viewmodel.AuthView{BackURL: "/"}
+				}
+				if page == "news.html" {
+					pageData = viewmodel.NewsView{Title: dictionary.values[lang+":menu.item.news"], Section: "all"}
 				}
 				data := viewmodel.PageContainer{
 					Base: viewmodel.BaseData{CurrentLang: lang, CurrentPath: "/", MenuItems: []viewmodel.MenuItemView{{Label: "menu.item.home", Url: "/"}}},

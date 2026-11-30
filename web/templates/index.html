@@ -3,13 +3,14 @@
 {{define "title"}}{{ T . "site.index_title" }}{{end}}
 
 {{define "content"}}
+<link rel="stylesheet" href="/static/css/news.css">
 <main class="max-w-[1440px] mx-auto px-4 py-8">
     <div class="flex flex-col md:flex-row gap-12 items-start">
         
         <aside class="relative md:sticky md:top-24 w-full md:w-64 shrink-0 z-20">
             {{template "menu" .}}
         </aside>
-        <div class="flex-1 space-y-12">
+        <div class="flex-1 min-w-0 space-y-12">
 
             <section
                     class="relative bg-white/40 p-8 md:p-12 rounded-3xl border border-church-gold/10 shadow-sm overflow-hidden flex flex-col items-center">
@@ -50,7 +51,17 @@
             <section>
                 <h2 class="text-2xl text-church-wine uppercase tracking-widest border-l-4 border-church-wine pl-4 mb-8 font-sans">
                     {{ T . "index.events_title" }}</h2>
-                <p class="text-gray-700 font-serif">{{ T . "index.events_placeholder" }}</p>
+                <div class="news-list">
+                    {{range .Page.LatestNews}}
+                    <article class="news-card">
+                        <header class="news-meta"><a href="{{.URL}}" aria-label="{{T $ "news.permalink"}} — {{.Date}}"><time datetime="{{.DateISO}}">{{.Date}}</time></a></header>
+                        {{if .Original}}<p class="news-original">{{T $ "news.original"}}</p>{{end}}
+                        <div class="news-body" lang="{{.BodyLang}}">{{.Body}}</div>
+                        {{if .MoreURL}}<a class="news-link" href="{{.MoreURL}}">{{T $ "news.more"}} →</a>{{end}}
+                    </article>
+                    {{else}}<p>{{if .Page.NewsUnavailable}}{{T . "news.unavailable"}}{{else}}{{T . "news.empty"}}{{end}}</p>{{end}}
+                </div>
+                <a class="news-link inline-block mt-4" href="/news">{{T . "news.all"}} →</a>
             </section>
 
             {{template "wisdom_quote" .}}

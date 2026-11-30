@@ -447,6 +447,35 @@ func (q *Queries) ListGalleryCategories(ctx context.Context, arg ListGalleryCate
 	return items, nil
 }
 
+const listGalleryLegacyPaths = `-- name: ListGalleryLegacyPaths :many
+SELECT source_path, code FROM web.gallery_category WHERE source_path IS NOT NULL
+`
+
+type ListGalleryLegacyPathsRow struct {
+	SourcePath pgtype.Text
+	Code       string
+}
+
+func (q *Queries) ListGalleryLegacyPaths(ctx context.Context) ([]ListGalleryLegacyPathsRow, error) {
+	rows, err := q.db.Query(ctx, listGalleryLegacyPaths)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListGalleryLegacyPathsRow
+	for rows.Next() {
+		var i ListGalleryLegacyPathsRow
+		if err := rows.Scan(&i.SourcePath, &i.Code); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listGalleryPhotos = `-- name: ListGalleryPhotos :many
 SELECT p.id, p.object_key, p.thumbnail_object_key, p.width, p.height,
        COALESCE(NULLIF(t.caption,''),ru.caption,'')::text AS caption,
@@ -508,6 +537,97 @@ func (q *Queries) ListGalleryPhotos(ctx context.Context, arg ListGalleryPhotosPa
 			return nil, err
 		}
 		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listNews = `-- name: ListNews :many
+SELECT n.id, n.data, n.url, COALESCE(n.chapter, '')::text AS chapter,
+       COALESCE(NULLIF(t.body, ''), n.news)::text AS body,
+       CASE WHEN NULLIF(t.body, '') IS NOT NULL THEN $1::text ELSE 'ru' END::text AS body_lang
+FROM public.hram_news n
+LEFT JOIN web.news_translation t ON t.news_id=n.id AND t.locale= $1 AND t.source_news=n.news
+WHERE ($2::integer=0 OR n.id= $2)
+  AND ($3::integer=0 OR EXTRACT(YEAR FROM n.data)::integer= $3)
+  AND ($4::text='' OR n.chapter= $4)
+ORDER BY n.data DESC NULLS LAST, n.id DESC
+LIMIT $6::integer OFFSET $5::integer
+`
+
+type ListNewsParams struct {
+	Locale     string
+	NewsID     int32
+	NewsYear   int32
+	Chapter    string
+	PageOffset int32
+	PageLimit  int32
+}
+
+type ListNewsRow struct {
+	ID       int32
+	Data     pgtype.Date
+	Url      string
+	Chapter  string
+	Body     string
+	BodyLang string
+}
+
+func (q *Queries) ListNews(ctx context.Context, arg ListNewsParams) ([]ListNewsRow, error) {
+	rows, err := q.db.Query(ctx, listNews,
+		arg.Locale,
+		arg.NewsID,
+		arg.NewsYear,
+		arg.Chapter,
+		arg.PageOffset,
+		arg.PageLimit,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListNewsRow
+	for rows.Next() {
+		var i ListNewsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Data,
+			&i.Url,
+			&i.Chapter,
+			&i.Body,
+			&i.BodyLang,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listNewsYears = `-- name: ListNewsYears :many
+SELECT DISTINCT EXTRACT(YEAR FROM data)::integer AS year
+FROM public.hram_news WHERE data IS NOT NULL
+ORDER BY year DESC
+`
+
+func (q *Queries) ListNewsYears(ctx context.Context) ([]int32, error) {
+	rows, err := q.db.Query(ctx, listNewsYears)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []int32
+	for rows.Next() {
+		var year int32
+		if err := rows.Scan(&year); err != nil {
+			return nil, err
+		}
+		items = append(items, year)
 	}
 	if err := rows.Err(); err != nil {
 		return nil, err
