@@ -1201,8 +1201,8 @@
       "fr": "Sainte Onction / onction communautaire"
     },
     "сорокоуст": {
-      "en": "Sorokoust (forty-day commemoration)",
-      "fr": "Sorokoust (commémoration de quarante jours)"
+      "en": "Sorokoust",
+      "fr": "Sorokoust"
     },
     "стихира": {
       "en": "sticheron",
@@ -1357,8 +1357,8 @@
       "fr": "au Père / pour le Père"
     },
     "беда": {
-      "en": "affliction / trial",
-      "fr": "épreuve / affliction"
+      "en": "trouble / misfortune",
+      "fr": "malheur / problème"
     },
     "благоговение": {
       "en": "reverence",
@@ -1389,8 +1389,8 @@
       "fr": "recevoir une bénédiction"
     },
     "виновата перед Господом": {
-      "en": "I have sinned before the Lord",
-      "fr": "j'ai péché devant le Seigneur"
+      "en": "guilty before the Lord",
+      "fr": "coupable devant le Seigneur"
     },
     "воцерковиться": {
       "en": "to become integrated into church life",
@@ -1539,6 +1539,10 @@
     "причащаться": {
       "en": "to receive Holy Communion",
       "fr": "communier"
+    },
+    "причащаемся": {
+      "en": "we receive Holy Communion",
+      "fr": "nous communions"
     },
     "промысл Божий": {
       "en": "God's providence",
@@ -1801,8 +1805,12 @@
       "fr": "astrologie"
     },
     "бабка": {
-      "en": "folk healer / sorceress (in superstitious context)",
-      "fr": "guérisseuse traditionnelle / sorcière (contexte superstitieux)"
+      "en": "folk healer (in a folk-healing context); old woman (otherwise)",
+      "fr": "guérisseuse (dans un contexte de guérison populaire) ; vieille femme (sinon)"
+    },
+    "к бабке": {
+      "en": "to a folk healer (when seeking folk healing); to an old woman or grandmother (otherwise)",
+      "fr": "chez une guérisseuse (pour une guérison populaire) ; chez une vieille femme ou une grand-mère (sinon)"
     },
     "бабушка лечит": {
       "en": "an old woman 'heals' using folk / occult methods",

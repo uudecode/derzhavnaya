@@ -134,9 +134,11 @@ type User struct {
 }
 
 type WebGalleryCategory struct {
-	ID       int32
-	ParentID pgtype.Int4
-	Code     string
+	ID         int32
+	ParentID   pgtype.Int4
+	Code       string
+	SourcePath pgtype.Text
+	SortOrder  int32
 }
 
 type WebGalleryCategoryTranslation struct {
@@ -148,16 +150,21 @@ type WebGalleryCategoryTranslation struct {
 }
 
 type WebGalleryPhoto struct {
-	ID         int32
-	CategoryID int32
-	ObjectKey  string
-	SortOrder  int32
+	ID                 int32
+	CategoryID         int32
+	ObjectKey          string
+	SortOrder          int32
+	ThumbnailObjectKey string
+	Width              int32
+	Height             int32
+	SourceIndex        pgtype.Int4
 }
 
 type WebGalleryPhotoTranslation struct {
 	PhotoID int32
 	Locale  string
 	Caption pgtype.Text
+	Alt     string
 }
 
 type WebGlossary struct {

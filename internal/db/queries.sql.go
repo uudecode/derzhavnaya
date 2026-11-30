@@ -239,6 +239,97 @@ func (q *Queries) GetFrenchGlossary(ctx context.Context) ([]GetFrenchGlossaryRow
 	return items, nil
 }
 
+const getGalleryAncestors = `-- name: GetGalleryAncestors :many
+WITH RECURSIVE ancestors AS (
+    SELECT c.id,c.parent_id,c.code,0 AS depth,ARRAY[c.id] AS visited
+    FROM web.gallery_category c WHERE c.id= $2
+    UNION ALL
+    SELECT c.id,c.parent_id,c.code,a.depth+1,a.visited||c.id
+    FROM web.gallery_category c JOIN ancestors a ON c.id=a.parent_id
+    WHERE NOT c.id=ANY(a.visited) AND a.depth < 30
+)
+SELECT a.code,
+       COALESCE(NULLIF(t.title,''),ru.title,a.code)::text AS title,
+       CASE WHEN NULLIF(t.title,'') IS NOT NULL THEN $1::text ELSE 'ru' END::text AS title_lang
+FROM ancestors a
+LEFT JOIN web.gallery_category_translation t ON t.category_id=a.id AND t.locale= $1
+LEFT JOIN web.gallery_category_translation ru ON ru.category_id=a.id AND ru.locale='ru'
+ORDER BY a.depth DESC
+`
+
+type GetGalleryAncestorsParams struct {
+	Locale     string
+	CategoryID int32
+}
+
+type GetGalleryAncestorsRow struct {
+	Code      string
+	Title     string
+	TitleLang string
+}
+
+func (q *Queries) GetGalleryAncestors(ctx context.Context, arg GetGalleryAncestorsParams) ([]GetGalleryAncestorsRow, error) {
+	rows, err := q.db.Query(ctx, getGalleryAncestors, arg.Locale, arg.CategoryID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []GetGalleryAncestorsRow
+	for rows.Next() {
+		var i GetGalleryAncestorsRow
+		if err := rows.Scan(&i.Code, &i.Title, &i.TitleLang); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const getGalleryCategory = `-- name: GetGalleryCategory :one
+SELECT c.id, c.parent_id, c.code,
+       COALESCE(NULLIF(t.title, ''), ru.title, c.code)::text AS title,
+       COALESCE(NULLIF(t.description, ''), ru.description, '')::text AS description,
+       CASE WHEN NULLIF(t.title, '') IS NOT NULL THEN $1::text ELSE 'ru' END::text AS title_lang,
+       CASE WHEN NULLIF(t.description, '') IS NOT NULL THEN $1::text ELSE 'ru' END::text AS description_lang
+FROM web.gallery_category c
+LEFT JOIN web.gallery_category_translation t ON t.category_id=c.id AND t.locale= $1
+LEFT JOIN web.gallery_category_translation ru ON ru.category_id=c.id AND ru.locale='ru'
+WHERE c.code= $2
+`
+
+type GetGalleryCategoryParams struct {
+	Locale string
+	Code   string
+}
+
+type GetGalleryCategoryRow struct {
+	ID              int32
+	ParentID        pgtype.Int4
+	Code            string
+	Title           string
+	Description     string
+	TitleLang       string
+	DescriptionLang string
+}
+
+func (q *Queries) GetGalleryCategory(ctx context.Context, arg GetGalleryCategoryParams) (GetGalleryCategoryRow, error) {
+	row := q.db.QueryRow(ctx, getGalleryCategory, arg.Locale, arg.Code)
+	var i GetGalleryCategoryRow
+	err := row.Scan(
+		&i.ID,
+		&i.ParentID,
+		&i.Code,
+		&i.Title,
+		&i.Description,
+		&i.TitleLang,
+		&i.DescriptionLang,
+	)
+	return i, err
+}
+
 const getTranslation = `-- name: GetTranslation :one
 SELECT id, key, lang, value
   FROM web.translation
@@ -302,4 +393,124 @@ func (q *Queries) GetUserBySessionID(ctx context.Context, id string) (WebUser, e
 		&i.CreatedAt,
 	)
 	return i, err
+}
+
+const listGalleryCategories = `-- name: ListGalleryCategories :many
+SELECT c.id, c.code,
+       COALESCE(NULLIF(t.title, ''), ru.title, c.code)::text AS title,
+       CASE WHEN NULLIF(t.title, '') IS NOT NULL THEN $1::text ELSE 'ru' END::text AS title_lang,
+       COALESCE((SELECT COALESCE(NULLIF(p.thumbnail_object_key,''),p.object_key)
+                 FROM web.gallery_photo p WHERE p.category_id=c.id ORDER BY p.sort_order,p.id LIMIT 1),'')::text AS cover_key
+FROM web.gallery_category c
+LEFT JOIN web.gallery_category_translation t ON t.category_id=c.id AND t.locale= $1
+LEFT JOIN web.gallery_category_translation ru ON ru.category_id=c.id AND ru.locale='ru'
+WHERE c.parent_id IS NOT DISTINCT FROM $2::integer
+ORDER BY c.sort_order, c.id
+`
+
+type ListGalleryCategoriesParams struct {
+	Locale   string
+	ParentID pgtype.Int4
+}
+
+type ListGalleryCategoriesRow struct {
+	ID        int32
+	Code      string
+	Title     string
+	TitleLang string
+	CoverKey  string
+}
+
+func (q *Queries) ListGalleryCategories(ctx context.Context, arg ListGalleryCategoriesParams) ([]ListGalleryCategoriesRow, error) {
+	rows, err := q.db.Query(ctx, listGalleryCategories, arg.Locale, arg.ParentID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListGalleryCategoriesRow
+	for rows.Next() {
+		var i ListGalleryCategoriesRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Code,
+			&i.Title,
+			&i.TitleLang,
+			&i.CoverKey,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listGalleryPhotos = `-- name: ListGalleryPhotos :many
+SELECT p.id, p.object_key, p.thumbnail_object_key, p.width, p.height,
+       COALESCE(NULLIF(t.caption,''),ru.caption,'')::text AS caption,
+       COALESCE(NULLIF(t.alt,''),NULLIF(t.caption,''),NULLIF(ru.alt,''),ru.caption,'')::text AS alt,
+       CASE WHEN NULLIF(t.caption,'') IS NOT NULL THEN $1::text ELSE 'ru' END::text AS caption_lang,
+       CASE WHEN NULLIF(t.alt,'') IS NOT NULL OR NULLIF(t.caption,'') IS NOT NULL THEN $1::text ELSE 'ru' END::text AS alt_lang
+FROM web.gallery_photo p
+LEFT JOIN web.gallery_photo_translation t ON t.photo_id=p.id AND t.locale= $1
+LEFT JOIN web.gallery_photo_translation ru ON ru.photo_id=p.id AND ru.locale='ru'
+WHERE p.category_id= $2
+ORDER BY p.sort_order,p.id
+LIMIT $4::integer OFFSET $3::integer
+`
+
+type ListGalleryPhotosParams struct {
+	Locale     string
+	CategoryID int32
+	PageOffset int32
+	PageLimit  int32
+}
+
+type ListGalleryPhotosRow struct {
+	ID                 int32
+	ObjectKey          string
+	ThumbnailObjectKey string
+	Width              int32
+	Height             int32
+	Caption            string
+	Alt                string
+	CaptionLang        string
+	AltLang            string
+}
+
+func (q *Queries) ListGalleryPhotos(ctx context.Context, arg ListGalleryPhotosParams) ([]ListGalleryPhotosRow, error) {
+	rows, err := q.db.Query(ctx, listGalleryPhotos,
+		arg.Locale,
+		arg.CategoryID,
+		arg.PageOffset,
+		arg.PageLimit,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListGalleryPhotosRow
+	for rows.Next() {
+		var i ListGalleryPhotosRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.ObjectKey,
+			&i.ThumbnailObjectKey,
+			&i.Width,
+			&i.Height,
+			&i.Caption,
+			&i.Alt,
+			&i.CaptionLang,
+			&i.AltLang,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }

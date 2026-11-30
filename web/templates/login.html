@@ -1,6 +1,7 @@
+{{define "title"}}{{ T . "auth.login_title" }}{{end}}
 {{define "content"}}
 <div class="max-w-md mx-auto p-8 bg-white/60 rounded-3xl border border-church-gold/20 shadow-xl relative">
-    <a href="{{.Page.BackURL}}" class="absolute top-4 right-6 text-gray-400 hover:text-church-wine transition-colors text-2xl font-sans" title="Закрыть">
+    <a href="{{.Page.BackURL}}" class="absolute top-4 right-6 text-gray-400 hover:text-church-wine transition-colors text-2xl font-sans" title="{{ T . "common.close" }}">
         &times;
     </a>
     <h2 class="text-2xl font-serif text-church-wine text-center mb-8">{{ T . "auth.login_title" }}</h2>

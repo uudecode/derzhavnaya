@@ -120,6 +120,8 @@ func Load() (*Config, error) {
 		"translation.litellm_key":    "TRANSLATION_LITELLM_KEY",
 		"translation.model_name":     "TRANSLATION_MODEL_NAME",
 		"translation.timeout_sec":    "TRANSLATION_TIMEOUT_SEC",
+		"translation.prompts.en":     "TRANSLATION_PROMPTS_EN",
+		"translation.prompts.fr":     "TRANSLATION_PROMPTS_FR",
 	}
 
 	for key, env := range bindings {

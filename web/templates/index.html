@@ -49,22 +49,8 @@
             </section>
             <section>
                 <h2 class="text-2xl text-church-wine uppercase tracking-widest border-l-4 border-church-wine pl-4 mb-8 font-sans">
-                    События прихода</h2>
-                <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
-                    <div class="bg-white/40 p-7 rounded-3xl border border-church-gold/20 shadow-sm transition hover:shadow-md hover:bg-white/60 group">
-                        <span class="text-church-wine/60 text-sm font-sans block mb-2">15 апреля 2026</span>
-                        <h3 class="text-xl font-bold text-church-wine mt-2 mb-4 group-hover:text-red-900 transition-colors">
-                            Сретение Господне
-                        </h3>
-                        <p class="text-gray-800 text-base leading-relaxed mb-6 font-serif opacity-90">
-                            Праздничное богослужение и встреча с прихожанами в честь великого двунадесятого праздника...
-                        </p>
-                        <a href="#"
-                           class="inline-block text-church-wine font-bold text-xs uppercase tracking-widest border-b border-church-wine/30 hover:border-church-wine transition-all">
-                            Подробнее →
-                        </a>
-                    </div>
-                </div>
+                    {{ T . "index.events_title" }}</h2>
+                <p class="text-gray-700 font-serif">{{ T . "index.events_placeholder" }}</p>
             </section>
 
             {{template "wisdom_quote" .}}

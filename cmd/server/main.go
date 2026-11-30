@@ -38,9 +38,6 @@ func main() {
 		handlers.Module,
 		server.Module,
 		translation.Module,
-		fx.Invoke(
-			translation.StartTranslationWorker,
-		),
 	)
 
 	app.Run()

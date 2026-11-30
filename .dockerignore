@@ -1,0 +1,10 @@
+.git
+.idea
+.temp
+.env
+.env.*
+*.exe
+*.log
+**/__pycache__
+**/*.pyc
+tailwindcss-linux-x64

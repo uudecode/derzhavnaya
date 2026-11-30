@@ -1,0 +1,44 @@
+[
+  {
+    "name": "bad_grammar_en",
+    "lang": "en",
+    "source": "У меня проблема.",
+    "translation": "I have a trouble.",
+    "approved": false
+  },
+  {
+    "name": "wrong_person_en",
+    "lang": "en",
+    "source": "Мы причащаемся раз в месяц.",
+    "translation": "I receive Holy Communion once a month.",
+    "approved": false
+  },
+  {
+    "name": "lost_negation_fr",
+    "lang": "fr",
+    "source": "Пожертвование не обязательно.",
+    "translation": "Le don est obligatoire.",
+    "approved": false
+  },
+  {
+    "name": "invented_advice_fr",
+    "lang": "fr",
+    "source": "Я не знаю, что делать.",
+    "translation": "Je ne sais pas quoi faire. Vous devriez demander conseil à un prêtre.",
+    "approved": false
+  },
+  {
+    "name": "good_en",
+    "lang": "en",
+    "source": "Мы причащаемся раз в месяц.",
+    "translation": "We receive Holy Communion once a month.",
+    "approved": true
+  },
+  {
+    "name": "good_fr",
+    "lang": "fr",
+    "source": "Пожертвование не обязательно.",
+    "translation": "Le don n'est pas obligatoire.",
+    "approved": true
+  }
+]

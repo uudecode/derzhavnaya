@@ -55,3 +55,56 @@ SELECT category, ru_term, en_trans
 -- name: GetFrenchGlossary :many
 SELECT category, ru_term, fr_trans
 FROM web.glossary;
+
+-- name: GetGalleryCategory :one
+SELECT c.id, c.parent_id, c.code,
+       COALESCE(NULLIF(t.title, ''), ru.title, c.code)::text AS title,
+       COALESCE(NULLIF(t.description, ''), ru.description, '')::text AS description,
+       CASE WHEN NULLIF(t.title, '') IS NOT NULL THEN @locale::text ELSE 'ru' END::text AS title_lang,
+       CASE WHEN NULLIF(t.description, '') IS NOT NULL THEN @locale::text ELSE 'ru' END::text AS description_lang
+FROM web.gallery_category c
+LEFT JOIN web.gallery_category_translation t ON t.category_id=c.id AND t.locale= @locale
+LEFT JOIN web.gallery_category_translation ru ON ru.category_id=c.id AND ru.locale='ru'
+WHERE c.code= @code;
+
+-- name: ListGalleryCategories :many
+SELECT c.id, c.code,
+       COALESCE(NULLIF(t.title, ''), ru.title, c.code)::text AS title,
+       CASE WHEN NULLIF(t.title, '') IS NOT NULL THEN @locale::text ELSE 'ru' END::text AS title_lang,
+       COALESCE((SELECT COALESCE(NULLIF(p.thumbnail_object_key,''),p.object_key)
+                 FROM web.gallery_photo p WHERE p.category_id=c.id ORDER BY p.sort_order,p.id LIMIT 1),'')::text AS cover_key
+FROM web.gallery_category c
+LEFT JOIN web.gallery_category_translation t ON t.category_id=c.id AND t.locale= @locale
+LEFT JOIN web.gallery_category_translation ru ON ru.category_id=c.id AND ru.locale='ru'
+WHERE c.parent_id IS NOT DISTINCT FROM sqlc.narg(parent_id)::integer
+ORDER BY c.sort_order, c.id;
+
+-- name: ListGalleryPhotos :many
+SELECT p.id, p.object_key, p.thumbnail_object_key, p.width, p.height,
+       COALESCE(NULLIF(t.caption,''),ru.caption,'')::text AS caption,
+       COALESCE(NULLIF(t.alt,''),NULLIF(t.caption,''),NULLIF(ru.alt,''),ru.caption,'')::text AS alt,
+       CASE WHEN NULLIF(t.caption,'') IS NOT NULL THEN @locale::text ELSE 'ru' END::text AS caption_lang,
+       CASE WHEN NULLIF(t.alt,'') IS NOT NULL OR NULLIF(t.caption,'') IS NOT NULL THEN @locale::text ELSE 'ru' END::text AS alt_lang
+FROM web.gallery_photo p
+LEFT JOIN web.gallery_photo_translation t ON t.photo_id=p.id AND t.locale= @locale
+LEFT JOIN web.gallery_photo_translation ru ON ru.photo_id=p.id AND ru.locale='ru'
+WHERE p.category_id= @category_id
+ORDER BY p.sort_order,p.id
+LIMIT @page_limit::integer OFFSET @page_offset::integer;
+
+-- name: GetGalleryAncestors :many
+WITH RECURSIVE ancestors AS (
+    SELECT c.id,c.parent_id,c.code,0 AS depth,ARRAY[c.id] AS visited
+    FROM web.gallery_category c WHERE c.id= @category_id
+    UNION ALL
+    SELECT c.id,c.parent_id,c.code,a.depth+1,a.visited||c.id
+    FROM web.gallery_category c JOIN ancestors a ON c.id=a.parent_id
+    WHERE NOT c.id=ANY(a.visited) AND a.depth < 30
+)
+SELECT a.code,
+       COALESCE(NULLIF(t.title,''),ru.title,a.code)::text AS title,
+       CASE WHEN NULLIF(t.title,'') IS NOT NULL THEN @locale::text ELSE 'ru' END::text AS title_lang
+FROM ancestors a
+LEFT JOIN web.gallery_category_translation t ON t.category_id=a.id AND t.locale= @locale
+LEFT JOIN web.gallery_category_translation ru ON ru.category_id=a.id AND ru.locale='ru'
+ORDER BY a.depth DESC;

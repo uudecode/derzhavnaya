@@ -1,10 +1,10 @@
 {{define "header"}}
-<header class="h-16 border-b border-church-gold/20 flex items-center justify-between px-4 md:px-8 bg-church-wine backdrop-blur-sm sticky top-0 z-50 font-sans text-white">
+<header class="min-h-16 py-3 gap-4 border-b border-church-gold/20 flex items-center justify-between px-4 md:px-8 bg-church-wine backdrop-blur-sm sticky top-0 z-50 font-sans text-white">
     <div class="text-xs sm:text-sm font-bold uppercase tracking-[0.3em] text-white">
         {{ T . "header.title" }}
     </div>
 
-    <div class="flex items-center gap-6">
+    <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-6 shrink-0">
         {{if ne .Base.CurrentPath "/login"}}
         <div class="text-xs uppercase tracking-wider border-x border-white/10 px-4 py-1">
                 {{if .Base.User}}
@@ -27,11 +27,11 @@
         </div>
         {{end}}
 
-        <div class="hidden sm:flex gap-4 text-sm uppercase tracking-tighter">
+        <div class="flex gap-3 sm:gap-4 text-xs sm:text-sm uppercase tracking-tighter">
             {{$lang := .Base.CurrentLang}}
-            <a href="/set-lang/ru" class="{{if eq $lang "ru"}}font-bold border-b-2 border-church-gold text-church-gold{{else}}opacity-50 text-church-beige/50{{end}}">RU</a>
-            <a href="/set-lang/en" class="{{if eq $lang "en"}}font-bold border-b-2 border-church-gold text-church-gold{{else}}opacity-50 text-church-beige/50{{end}}">EN</a>
-            <a href="/set-lang/fr" class="{{if eq $lang "fr"}}font-bold border-b-2 border-church-gold text-church-gold{{else}}opacity-50 text-church-beige/50{{end}}">FR</a>
+            <a href="/set-lang/ru" class="{{if eq $lang "ru"}}font-bold border-b-2 border-church-gold text-church-gold{{else}}text-church-beige hover:text-church-gold{{end}}">RU</a>
+            <a href="/set-lang/en" class="{{if eq $lang "en"}}font-bold border-b-2 border-church-gold text-church-gold{{else}}text-church-beige hover:text-church-gold{{end}}">EN</a>
+            <a href="/set-lang/fr" class="{{if eq $lang "fr"}}font-bold border-b-2 border-church-gold text-church-gold{{else}}text-church-beige hover:text-church-gold{{end}}">FR</a>
         </div>
     </div>
 </header>
@@ -55,7 +55,7 @@
         </a>
     </li>
     {{else}}
-    <p>Меню временно пусто</p>
+    <p>{{ T . "menu.empty" }}</p>
     {{end}}
 </ul>
 {{end}}
@@ -63,9 +63,8 @@
 {{define "wisdom_quote"}}
 <section
         class="bg-white/40 border-2 border-dashed border-church-gold/30 p-8 rounded-3xl italic text-center text-lg text-gray-700 font-serif">
-    <p class="mb-4 text-xl md:text-2xl leading-snug">«Покаяние тогда истинно, когда человек твердо решит не возвращаться
-        к греху»</p>
-    <cite class="text-church-wine not-italic font-bold text-sm uppercase font-sans">— прп. Иосиф Оптинский</cite>
+    <p class="mb-4 text-xl md:text-2xl leading-snug">{{ T . "wisdom.quote" }}</p>
+    <cite class="text-church-wine not-italic font-bold text-sm uppercase font-sans">{{ T . "wisdom.author" }}</cite>
 </section>
 {{end}}
 
@@ -78,7 +77,7 @@
     <div class="flex items-center w-full bg-church-beige">
         <div class="ornament-border flex-1 ornament-left"></div>
         <div class="px-3 shrink-0 bg-transparent">
-            <img src="/static/images/nika.svg" alt="Ника" class="h-[80px] w-auto border-0 block">
+            <img src="/static/images/nika.svg" alt="{{ T . "footer.nika" }}" class="h-[80px] w-auto border-0 block">
         </div>
         <div class="ornament-border flex-1"></div>
     </div>

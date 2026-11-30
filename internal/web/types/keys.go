@@ -20,3 +20,7 @@ const (
 func (l Locale) String() string {
 	return string(l)
 }
+
+func (l Locale) Valid() bool {
+	return l == RU || l == EN || l == FR
+}

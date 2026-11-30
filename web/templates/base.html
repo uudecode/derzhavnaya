@@ -1,10 +1,10 @@
 {{define "base"}}
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="{{.Base.CurrentLang}}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{block "title" .}}Храм «Державная»{{end}}</title>
+    <title>{{block "title" .}}{{ T . "site.title" }}{{end}}</title>
     <link href="/static/css/style.css" rel="stylesheet">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
 </head>

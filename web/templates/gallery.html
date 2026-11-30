@@ -1,6 +1,6 @@
 {{template "base" .}}
 
-{{define "title"}}Фотогалерея{{end}}
+{{define "title"}}{{.Page.Title}}{{end}}
 
 {{define "content"}}
 <main class="max-w-[1440px] mx-auto px-4 py-8">
@@ -10,8 +10,44 @@
             {{template "menu" .}}
         </aside>
 
+        <div class="flex-1 min-w-0 space-y-8">
+            <nav aria-label="{{T . "gallery.navigation"}}" class="text-sm text-church-wine">
+                <a href="/gallery" class="underline">{{T . "menu.item.gallery"}}</a>
+                {{range .Page.Trail}}<span aria-hidden="true"> / </span><a href="{{.URL}}" lang="{{.Lang}}" class="underline">{{.Title}}</a>{{end}}
+            </nav>
+            <header>
+                <h1 lang="{{.Page.TitleLang}}" class="text-3xl font-serif text-church-wine mb-4">{{.Page.Title}}</h1>
+                {{if .Page.Description}}<div lang="{{.Page.DescriptionLang}}" class="text-gray-700 leading-relaxed space-y-4">{{.Page.Description}}</div>{{end}}
+            </header>
+            {{if .Page.Albums}}
+            <section aria-label="{{T . "gallery.albums"}}" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                {{range .Page.Albums}}
+                <a href="{{.URL}}" class="block bg-white/40 rounded-2xl border border-church-gold/20 overflow-hidden hover:bg-white/60">
+                    {{if .CoverURL}}<img src="{{.CoverURL}}" alt="" loading="lazy" decoding="async" class="w-full object-cover" style="aspect-ratio:4/3">{{end}}
+                    <h2 lang="{{.Lang}}" class="p-5 text-lg font-serif text-church-wine">{{.Title}}</h2>
+                </a>
+                {{end}}
+            </section>
+            {{end}}
+            {{if .Page.Photos}}
+            <section aria-label="{{T . "gallery.photos"}}" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                {{range .Page.Photos}}
+                <figure class="bg-white/40 rounded-2xl border border-church-gold/20 overflow-hidden">
+                    <a href="{{.URL}}" target="_blank" rel="noopener" title="{{T $ "gallery.open"}}" {{if not .Alt}}aria-label="{{T $ "gallery.open"}}"{{end}} class="block">
+                        <img src="{{.ThumbnailURL}}" alt="{{.Alt}}" lang="{{.AltLang}}" loading="lazy" decoding="async" {{if .Width}}width="{{.Width}}" height="{{.Height}}"{{end}} class="w-full object-contain bg-white/60" style="aspect-ratio:4/3">
+                    </a>
+                    {{if .Caption}}<figcaption lang="{{.CaptionLang}}" class="p-4 text-sm text-gray-700 leading-relaxed">{{.Caption}}</figcaption>{{end}}
+                </figure>
+                {{end}}
+            </section>
+            {{else}}{{if not .Page.Albums}}<p class="text-gray-700">{{T . "gallery.empty"}}</p>{{end}}{{end}}
+            {{if or .Page.PreviousURL .Page.NextURL}}
+            <nav aria-label="{{T . "gallery.navigation"}}" class="flex flex-wrap gap-4 justify-between">
+                {{if .Page.PreviousURL}}<a href="{{.Page.PreviousURL}}" rel="prev" class="px-6 py-3 bg-church-wine text-white rounded-full">{{T . "gallery.previous"}}</a>{{end}}
+                {{if .Page.NextURL}}<a href="{{.Page.NextURL}}" rel="next" class="px-6 py-3 bg-church-wine text-white rounded-full">{{T . "gallery.next"}}</a>{{end}}
+            </nav>
+            {{end}}
+        </div>
     </div>
-
-
 </main>
 {{end}}

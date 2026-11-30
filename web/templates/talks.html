@@ -1,6 +1,6 @@
 {{template "base" .}}
 
-{{define "title"}}Разговор со священником (вопросы и ответы){{end}}
+{{define "title"}}{{ T . "talks.title" }}{{end}}
 
 {{define "content"}}
 <main class="max-w-[1440px] mx-auto px-4 py-8">
@@ -34,7 +34,7 @@
                     </div>
 
                     <div class="mb-8 px-2"> <p class="text-gray-800 leading-relaxed italic font-serif text-lg border-l-2 border-church-gold/30 pl-6">
-                        «{{.Question}}»
+                        <span lang="ru">«{{.Question}}»</span>
                     </p>
                     </div>
 
@@ -45,7 +45,7 @@
                             </div>
                             <div>
                                 <h4 class="text-church-wine font-bold text-xs uppercase tracking-widest mb-2 font-sans">{{ T $ "talks.priest_answer"}}</h4>
-                                <div class="text-gray-800 leading-relaxed font-serif whitespace-pre-wrap text-[17px]">{{.Answer}}</div>
+                                <div lang="ru" class="text-gray-800 leading-relaxed font-serif whitespace-pre-wrap text-[17px]">{{.Answer}}</div>
                             </div>
                         </div>
                     </div>

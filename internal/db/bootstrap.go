@@ -19,11 +19,11 @@ import (
 type gooseLogger struct{}
 
 func (l *gooseLogger) Printf(format string, v ...interface{}) {
-	log.Info().Msgf(strings.TrimRight(fmt.Sprintf(format, v...), "\n"))
+	log.Info().Msg(strings.TrimRight(fmt.Sprintf(format, v...), "\n"))
 }
 
 func (l *gooseLogger) Fatalf(format string, v ...any) {
-	log.Fatal().Msgf(strings.TrimRight(fmt.Sprintf(format, v...), "\n"))
+	log.Fatal().Msg(strings.TrimRight(fmt.Sprintf(format, v...), "\n"))
 }
 
 func runMigrations(dsn string) error {

@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-30",
+  "source_catalogue_sha256": "2a80f6ab5a1fc38f9c4cd20786201d4cc4193a3c2e1391004ebcdec099d9484f",
+  "translated_catalogue_sha256": "1715b27c7a5b5d229f26f1ddb19ccd5fa782b50988f8214ae3abbc161c040e19",
+  "source_texts": 2004,
+  "source_characters": 208344,
+  "target_languages": [
+    "en",
+    "fr"
+  ],
+  "batches": 72,
+  "api_responses": 144,
+  "models": {
+    "gpt-6.2-sol": 72,
+    "gpt-6.2-astra": 72
+  },
+  "reported_cost_usd": 14.885573,
+  "responses_without_cost": 0,
+  "prompt_tokens": 669023,
+  "completion_tokens": 402313,
+  "review": "Every new text was translated, then independently edited against its Russian source in a second model call. Longer descriptions and samples of captions were additionally read by the coding assistant.",
+  "automated_checks": [
+    "exact unique IDs",
+    "nonempty output",
+    "HTML structure",
+    "numeric literals",
+    "URLs",
+    "remaining Russian prose",
+    "possible truncation",
+    "unchanged source and existing translations"
+  ],
+  "unresolved_automated_findings": 0,
+  "coverage": {
+    "categories_per_language": 178,
+    "photos_per_language": 1237
+  },
+  "database_readback": {
+    "status": "exact_match",
+    "category_translations": 534,
+    "photo_translations": 3711
+  },
+  "manual_corrections": 2
+}

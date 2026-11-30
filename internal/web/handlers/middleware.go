@@ -35,11 +35,8 @@ func LanguageMiddleware(next http.Handler) http.Handler {
 		if err == nil {
 			parsedLang := types.Locale(langCookie.Value)
 
-			switch parsedLang {
-			case types.EN, types.RU, types.FR:
+			if parsedLang.Valid() {
 				lang = parsedLang
-			default:
-				lang = types.RU
 			}
 		}
 
