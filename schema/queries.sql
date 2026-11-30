@@ -128,3 +128,32 @@ FROM ancestors a
 LEFT JOIN web.gallery_category_translation t ON t.category_id=a.id AND t.locale= @locale
 LEFT JOIN web.gallery_category_translation ru ON ru.category_id=a.id AND ru.locale='ru'
 ORDER BY a.depth DESC;
+
+-- name: ListLibrarySections :many
+SELECT s.id,s.title,s.url, (SELECT count(*) FROM web.library_entry e JOIN web.library_subsection c ON c.id=e.subsection_id WHERE c.section_id=s.id)::integer AS item_count
+FROM web.library_section s ORDER BY s.sort_order DESC,lower(s.title),s.id;
+
+-- name: ListLibrarySubsections :many
+SELECT s.id,s.section_id,s.title,s.header,s.footer, (SELECT count(*) FROM web.library_entry e WHERE e.subsection_id=s.id)::integer AS item_count
+FROM web.library_subsection s WHERE s.section_id= @section_id ORDER BY s.sort_order DESC,lower(s.title),s.id;
+
+-- name: ListLibraryEntries :many
+SELECT e.id,e.title,e.kind,e.url,e.format,e.size,s.title AS subsection_title,s.id AS subsection_id,s.section_id,
+       left(e.search_text,240)::text AS excerpt
+FROM web.library_entry e JOIN web.library_subsection s ON s.id=e.subsection_id
+WHERE (@section_id::integer=0 OR s.section_id= @section_id)
+  AND (@subsection_id::integer=0 OR s.id= @subsection_id)
+  AND (@search::text='' OR to_tsvector('russian',e.title || ' ' || e.search_text) @@ websearch_to_tsquery('russian', @search::text) OR strpos(lower(e.title),lower(@search::text))>0)
+ORDER BY lower(e.title),e.id
+LIMIT @page_limit::integer OFFSET @page_offset::integer;
+
+-- name: GetLibraryDocument :one
+SELECT * FROM web.library_document WHERE code= @code;
+
+-- name: GetLibraryDocumentTrail :many
+SELECT DISTINCT s.id AS section_id,s.title AS section_title,c.id AS subsection_id,c.title AS subsection_title
+FROM web.library_entry e JOIN web.library_subsection c ON c.id=e.subsection_id JOIN web.library_section s ON s.id=c.section_id
+WHERE e.document_code= @code ORDER BY s.id,c.id;
+
+-- name: GetPublishedQuestion :one
+SELECT id,data_q,name,question,answer FROM public.hram_talk WHERE id= @id AND flag=1;

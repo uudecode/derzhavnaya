@@ -14,6 +14,7 @@ type QuestionView struct {
 }
 
 type TalkView struct {
+	Detail         bool
 	Talks          []QuestionView
 	HasNext        bool
 	NextCursorTime string

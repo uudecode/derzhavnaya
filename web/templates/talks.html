@@ -11,6 +11,7 @@
         </aside>
 
         <div class="flex-1 space-y-8">
+            {{if .Page.Detail}}<a class="text-church-wine underline" href="/talks">← {{T . "talks.title"}}</a> · <a class="text-church-wine underline" href="/lib">{{T . "library.back"}}</a>{{end}}
             <header class="mb-12">
                 <h2 class="text-2xl text-church-wine uppercase tracking-widest border-l-4 border-church-wine pl-4 mb-2 font-sans">
                     {{ T . "talks.title"}}

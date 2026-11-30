@@ -6,21 +6,28 @@ import (
 	"Derzhavnaya/internal/web/render"
 	"Derzhavnaya/internal/web/translator"
 	"Derzhavnaya/internal/web/viewmodel"
+	"context"
+	"errors"
 	"html/template"
 	"net/http"
 	"strconv"
 	"time"
 
 	"github.com/go-chi/chi/v5"
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
 type QuestionsHandler struct {
 	BaseHandler
+	Published interface {
+		GetPublishedQuestion(context.Context, int32) (db.GetPublishedQuestionRow, error)
+	}
 }
 
 func NewQuestionsHandler(queries *db.Queries, cfg *config.Config, renderer *render.Engine, trans *translator.Translator) *QuestionsHandler {
 	return &QuestionsHandler{
+		Published: queries,
 		BaseHandler: BaseHandler{
 			DB:         queries,
 			Renderer:   renderer,
@@ -32,6 +39,27 @@ func NewQuestionsHandler(queries *db.Queries, cfg *config.Config, renderer *rend
 
 func (h *QuestionsHandler) Register(r chi.Router) {
 	r.Get("/talks", h.Talks)
+	r.Get("/talks/{id}", h.Question)
+}
+
+func (h *QuestionsHandler) Question(w http.ResponseWriter, r *http.Request) {
+	id, err := strconv.ParseInt(chi.URLParam(r, "id"), 10, 32)
+	if err != nil || id < 1 {
+		http.NotFound(w, r)
+		return
+	}
+	item, err := h.Published.GetPublishedQuestion(r.Context(), int32(id))
+	if errors.Is(err, pgx.ErrNoRows) {
+		http.NotFound(w, r)
+		return
+	}
+	if err != nil {
+		http.Error(w, "Internal Server Error", 500)
+		return
+	}
+	v := viewmodel.NewTalkView([]viewmodel.QuestionView{{ID: item.ID, DataQ: item.DataQ.Time, Name: item.Name, Question: template.HTML(render.UgcPolicy.Sanitize(item.Question)), Answer: template.HTML(render.UgcPolicy.Sanitize(item.Answer))}}, false, "", 0, r.URL.Path)
+	v.Detail = true
+	h.RenderPage(w, r, "talks.html", v)
 }
 
 func (h *QuestionsHandler) Talks(w http.ResponseWriter, r *http.Request) {

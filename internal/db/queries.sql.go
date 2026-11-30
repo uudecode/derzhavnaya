@@ -330,6 +330,87 @@ func (q *Queries) GetGalleryCategory(ctx context.Context, arg GetGalleryCategory
 	return i, err
 }
 
+const getLibraryDocument = `-- name: GetLibraryDocument :one
+SELECT code, source_path, source_sha256, title, body, search_text FROM web.library_document WHERE code= $1
+`
+
+func (q *Queries) GetLibraryDocument(ctx context.Context, code string) (WebLibraryDocument, error) {
+	row := q.db.QueryRow(ctx, getLibraryDocument, code)
+	var i WebLibraryDocument
+	err := row.Scan(
+		&i.Code,
+		&i.SourcePath,
+		&i.SourceSha256,
+		&i.Title,
+		&i.Body,
+		&i.SearchText,
+	)
+	return i, err
+}
+
+const getLibraryDocumentTrail = `-- name: GetLibraryDocumentTrail :many
+SELECT DISTINCT s.id AS section_id,s.title AS section_title,c.id AS subsection_id,c.title AS subsection_title
+FROM web.library_entry e JOIN web.library_subsection c ON c.id=e.subsection_id JOIN web.library_section s ON s.id=c.section_id
+WHERE e.document_code= $1 ORDER BY s.id,c.id
+`
+
+type GetLibraryDocumentTrailRow struct {
+	SectionID       int32
+	SectionTitle    string
+	SubsectionID    int32
+	SubsectionTitle string
+}
+
+func (q *Queries) GetLibraryDocumentTrail(ctx context.Context, code pgtype.Text) ([]GetLibraryDocumentTrailRow, error) {
+	rows, err := q.db.Query(ctx, getLibraryDocumentTrail, code)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []GetLibraryDocumentTrailRow
+	for rows.Next() {
+		var i GetLibraryDocumentTrailRow
+		if err := rows.Scan(
+			&i.SectionID,
+			&i.SectionTitle,
+			&i.SubsectionID,
+			&i.SubsectionTitle,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const getPublishedQuestion = `-- name: GetPublishedQuestion :one
+SELECT id,data_q,name,question,answer FROM public.hram_talk WHERE id= $1 AND flag=1
+`
+
+type GetPublishedQuestionRow struct {
+	ID       int32
+	DataQ    pgtype.Date
+	Name     string
+	Question string
+	Answer   string
+}
+
+func (q *Queries) GetPublishedQuestion(ctx context.Context, id int32) (GetPublishedQuestionRow, error) {
+	row := q.db.QueryRow(ctx, getPublishedQuestion, id)
+	var i GetPublishedQuestionRow
+	err := row.Scan(
+		&i.ID,
+		&i.DataQ,
+		&i.Name,
+		&i.Question,
+		&i.Answer,
+	)
+	return i, err
+}
+
 const getTranslation = `-- name: GetTranslation :one
 SELECT id, key, lang, value
   FROM web.translation
@@ -533,6 +614,153 @@ func (q *Queries) ListGalleryPhotos(ctx context.Context, arg ListGalleryPhotosPa
 			&i.Alt,
 			&i.CaptionLang,
 			&i.AltLang,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listLibraryEntries = `-- name: ListLibraryEntries :many
+SELECT e.id,e.title,e.kind,e.url,e.format,e.size,s.title AS subsection_title,s.id AS subsection_id,s.section_id,
+       left(e.search_text,240)::text AS excerpt
+FROM web.library_entry e JOIN web.library_subsection s ON s.id=e.subsection_id
+WHERE ($1::integer=0 OR s.section_id= $1)
+  AND ($2::integer=0 OR s.id= $2)
+  AND ($3::text='' OR to_tsvector('russian',e.title || ' ' || e.search_text) @@ websearch_to_tsquery('russian', $3::text) OR strpos(lower(e.title),lower($3::text))>0)
+ORDER BY lower(e.title),e.id
+LIMIT $5::integer OFFSET $4::integer
+`
+
+type ListLibraryEntriesParams struct {
+	SectionID    int32
+	SubsectionID int32
+	Search       string
+	PageOffset   int32
+	PageLimit    int32
+}
+
+type ListLibraryEntriesRow struct {
+	ID              int32
+	Title           string
+	Kind            string
+	Url             string
+	Format          string
+	Size            int64
+	SubsectionTitle string
+	SubsectionID    int32
+	SectionID       int32
+	Excerpt         string
+}
+
+func (q *Queries) ListLibraryEntries(ctx context.Context, arg ListLibraryEntriesParams) ([]ListLibraryEntriesRow, error) {
+	rows, err := q.db.Query(ctx, listLibraryEntries,
+		arg.SectionID,
+		arg.SubsectionID,
+		arg.Search,
+		arg.PageOffset,
+		arg.PageLimit,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListLibraryEntriesRow
+	for rows.Next() {
+		var i ListLibraryEntriesRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Title,
+			&i.Kind,
+			&i.Url,
+			&i.Format,
+			&i.Size,
+			&i.SubsectionTitle,
+			&i.SubsectionID,
+			&i.SectionID,
+			&i.Excerpt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listLibrarySections = `-- name: ListLibrarySections :many
+SELECT s.id,s.title,s.url, (SELECT count(*) FROM web.library_entry e JOIN web.library_subsection c ON c.id=e.subsection_id WHERE c.section_id=s.id)::integer AS item_count
+FROM web.library_section s ORDER BY s.sort_order DESC,lower(s.title),s.id
+`
+
+type ListLibrarySectionsRow struct {
+	ID        int32
+	Title     string
+	Url       string
+	ItemCount int32
+}
+
+func (q *Queries) ListLibrarySections(ctx context.Context) ([]ListLibrarySectionsRow, error) {
+	rows, err := q.db.Query(ctx, listLibrarySections)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListLibrarySectionsRow
+	for rows.Next() {
+		var i ListLibrarySectionsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Title,
+			&i.Url,
+			&i.ItemCount,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listLibrarySubsections = `-- name: ListLibrarySubsections :many
+SELECT s.id,s.section_id,s.title,s.header,s.footer, (SELECT count(*) FROM web.library_entry e WHERE e.subsection_id=s.id)::integer AS item_count
+FROM web.library_subsection s WHERE s.section_id= $1 ORDER BY s.sort_order DESC,lower(s.title),s.id
+`
+
+type ListLibrarySubsectionsRow struct {
+	ID        int32
+	SectionID int32
+	Title     string
+	Header    string
+	Footer    string
+	ItemCount int32
+}
+
+func (q *Queries) ListLibrarySubsections(ctx context.Context, sectionID int32) ([]ListLibrarySubsectionsRow, error) {
+	rows, err := q.db.Query(ctx, listLibrarySubsections, sectionID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListLibrarySubsectionsRow
+	for rows.Next() {
+		var i ListLibrarySubsectionsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.SectionID,
+			&i.Title,
+			&i.Header,
+			&i.Footer,
+			&i.ItemCount,
 		); err != nil {
 			return nil, err
 		}

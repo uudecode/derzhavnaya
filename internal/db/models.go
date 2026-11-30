@@ -175,6 +175,44 @@ type WebGlossary struct {
 	FrTrans  pgtype.Text
 }
 
+type WebLibraryDocument struct {
+	Code         string
+	SourcePath   string
+	SourceSha256 string
+	Title        string
+	Body         string
+	SearchText   string
+}
+
+type WebLibraryEntry struct {
+	ID           int32
+	SubsectionID int32
+	Title        string
+	Kind         string
+	Url          string
+	DocumentCode pgtype.Text
+	SearchText   string
+	Format       string
+	Size         int64
+	SourceUrl    string
+}
+
+type WebLibrarySection struct {
+	ID        int32
+	Title     string
+	SortOrder int32
+	Url       string
+}
+
+type WebLibrarySubsection struct {
+	ID        int32
+	SectionID int32
+	Title     string
+	SortOrder int32
+	Header    string
+	Footer    string
+}
+
 type WebMenuItem struct {
 	ID        pgtype.UUID
 	Position  int16

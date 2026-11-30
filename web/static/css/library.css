@@ -1,0 +1,43 @@
+.library-main { color: #374151; }
+.library-intro { margin-top: 1rem; max-width: 65ch; line-height: 1.7; }
+.library-language,.library-item-meta,.library-subtitle,.library-count { color: #705d4c; font-size: .9rem; }
+.library-language { margin-top: .75rem; }
+.library-search { max-width: 48rem; }
+.library-search label { display: block; margin-bottom: .5rem; }
+.library-search > div { display: flex; flex-wrap: wrap; gap: .75rem; }
+.library-search input[type=search] { min-width: 0; flex: 1 1 16rem; border: 1px solid #bfae8e; background: #fffaf2; padding: .75rem 1rem; border-radius: .5rem; }
+.library-search button,.library-pagination a { background: #6a1910; color: white; border-radius: 2rem; padding: .7rem 1.25rem; min-height: 44px; cursor: pointer; }
+.library-main :focus-visible { outline: 3px solid #a58035; outline-offset: 3px; }
+.library-sections { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap: 1rem; }
+.library-section { display: flex; align-items: start; justify-content: space-between; gap: 1rem; padding: 1.5rem; border: 1px solid #d6b86f55; border-radius: 1rem; background: #ffffff80; }
+.library-section h2 { color: #6a1910; font-size: 1.2rem; line-height: 1.5; }
+.library-section:hover,.library-item:hover { border-color: #bfae8e; }
+.library-count { flex-shrink: 0; }
+.library-trail,.library-reader-tools,.library-pagination { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+.library-trail a,.library-reader-tools a,.library-back,.library-subsections a,.library-contents a { color: #6a1910; text-decoration: underline; text-underline-offset: 3px; }
+.library-contents,.library-subsections { border: 1px solid #d6b86f55; padding: 1rem 1.25rem; border-radius: .75rem; background: #ffffff66; }
+.library-main summary { cursor: pointer; color: #6a1910; min-height: 28px; }
+.library-contents ol { padding-left: 1.5rem; list-style: decimal; max-height: 26rem; overflow: auto; margin-top: 1rem; }
+.library-subsections ul { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: .75rem; }
+.library-contents li { margin-bottom: .5rem; }
+.library-items { display: grid; gap: 1rem; }
+.library-item { padding: 1.5rem; border: 1px solid #d6b86f44; border-radius: 1rem; background: #ffffff66; overflow-wrap: anywhere; }
+.library-item-meta { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: .6rem; }
+.library-item h2 { color: #6a1910; font-size: 1.2rem; line-height: 1.55; margin-bottom: .5rem; }
+.library-item h2 a:hover { text-decoration: underline; }
+.library-excerpt { margin-top: .75rem; line-height: 1.65; }
+.library-item audio { display: block; width: 100%; max-width: 30rem; margin-top: 1rem; }
+.library-pagination { justify-content: space-between; }
+.library-reader-tools button { border: 1px solid #bfae8e; padding: .6rem 1rem; border-radius: .5rem; min-height: 44px; cursor: pointer; }
+.library-body { max-width: 76ch; font-size: 1.125rem; line-height: 1.8; overflow-wrap: anywhere; }
+.library-body p { margin: 0 0 1em; }
+.library-body h1,.library-body h2,.library-body h3,.library-body h4,.library-body h5,.library-body h6 { color: #6a1910; font-weight: 600; line-height: 1.45; margin: 1.75em 0 .75em; scroll-margin-top: 6rem; }
+.library-body h1,.library-body h2 { font-size: 1.4em; }.library-body h3 { font-size: 1.2em; }
+.library-body a { color: #6a1910; text-decoration: underline; text-underline-offset: 3px; }
+.library-body ul,.library-body ol { padding-left: 1.5em; margin-bottom: 1em; }.library-body ul { list-style: disc; }.library-body ol { list-style: decimal; }
+.library-body blockquote { border-left: 3px solid #d6b86f; padding-left: 1.25em; margin: 1em 0; }
+.library-body img { max-width: 100%; height: auto; margin: 1rem auto; }
+.library-body table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 1em 0; }
+.library-body th,.library-body td { padding: .5em; border: 1px solid #bfae8e; }
+.library-body pre { white-space: pre-wrap; }.library-body [id] { scroll-margin-top: 6rem; }
+@media print { body > header,body > footer,.library-site-menu,.library-reader-tools,.library-search,.library-back,.library-contents { display: none !important; }.library-layout { max-width: none; padding: 0; }.library-body { max-width: none; color: black; font-size: 11pt; }.library-body img { max-height: 20cm; }.library-body a { color: black; }.library-body h2,.library-body h3 { break-after: avoid; } }
