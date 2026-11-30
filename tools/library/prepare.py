@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.parse import quote, unquote, urljoin, urlsplit, urlunsplit
 
 from bs4 import BeautifulSoup, Comment
+import thoughts
 
 HOSTS = {'derzhavnaya.spb.ru', 'www.derzhavnaya.spb.ru'}
 MEDIA_BASE = 'https://media.derzhavnaya.spb.ru/'
@@ -63,6 +64,7 @@ def prepare(snapshot, gallery):
     talks = {t['id']: t for t in snapshot['talks']}
     mapped = {c['source_path']: '/gallery/' + c['code'] for c in gallery['categories']}
     mapped.update({'foto.html': '/gallery', 'news.html': '/news?section=church', 'cite_news.html': '/news?section=site', 'libary.html': '/lib', 'libary2.html': '/lib'})
+    mapped['thought'] = '/lib/section/13'
     used, issues = {}, []
     for old, new in sorted(aliases.items()):
         issues.append({'kind': 'repaired_link', 'source': old, 'target': new})
@@ -193,6 +195,7 @@ def prepare(snapshot, gallery):
         if title:
             incoming.setdefault(path, title)
     documents = []
+    thought_topics = thoughts.extract(pages['thought/index.html']['html']) if 'thought/index.html' in pages else []
     for path, raw in sorted(pages.items()):
         soup = BeautifulSoup(raw['html'], 'html.parser')
         title = incoming.get(path, '')
@@ -203,7 +206,10 @@ def prepare(snapshot, gallery):
                 title = plain(str(soup.title)).split('::')[-1].strip()
             if not title or 'УКАЖИТЕ ЗДЕСЬ' in title:
                 title = Path(path).stem
-        content = body(path, raw['html'])
+        if path == 'thought/index.html':
+            title, content = 'Мудрые мысли', body(path, thoughts.article(thought_topics))
+        else:
+            content = body(path, raw['html'])
         documents.append({'code': code_for(path), 'source_path': path, 'source_sha256': raw['sha256'], 'title': title, 'body': content, 'search_text': plain(content)})
     by_code = {d['code']: d for d in documents}
     sections = [{'id': r['id'], 'title': plain(r['name']), 'sort_order': r['weight'], 'url': ''} for r in originals['sections']]
@@ -212,7 +218,9 @@ def prepare(snapshot, gallery):
         a = BeautifulSoup(source['name'], 'html.parser').find('a', href=True)
         if a:
             path = local_path('libary.html', a['href'])
-            if path in snapshot['missing']:
+            if aliases.get(path) == 'thought/index.html' and thought_topics:
+                section['url'] = ''  # Show the topic catalogue within the library.
+            elif path in snapshot['missing']:
                 issues.append({'kind': 'missing_section_file', 'section': section['id'], 'source': path})
             else:
                 section['url'] = link('libary.html', a['href'])
@@ -243,7 +251,13 @@ def prepare(snapshot, gallery):
             kind, target = 'missing', ''
             issues.append({'kind': 'missing_catalogue_file', 'entry': r['id'], 'source': r['filename']})
         entries.append({'id': r['id'], 'subsection_id': r['id_subsection'], 'title': title or 'Материал без названия', 'kind': kind, 'url': target, 'document_code': code, 'search_text': search, 'format': format_name, 'size': size, 'source_url': r['filename']})
-    return {'version': 1, 'sections': sections, 'subsections': subsections, 'entries': entries, 'documents': documents, 'assets': sorted(used.values(), key=lambda a: a['object_key']), 'aliases': aliases, 'issues': issues, 'source_catalogue': originals}
+    if thought_topics:
+        # Negative IDs distinguish file-only records from legacy database IDs.
+        subsections.append({'id': -13, 'section_id': 13, 'title': 'Цитаты по темам', 'sort_order': 0, 'header': '', 'footer': ''})
+        code = code_for('thought/index.html')
+        for i, topic in enumerate(thought_topics, 1):
+            entries.append({'id': -13000-i, 'subsection_id': -13, 'title': topic['title'], 'kind': 'article', 'url': '/lib/read/' + code + '#' + topic['anchor'], 'document_code': code, 'search_text': plain(topic['body']), 'format': '', 'size': 0, 'source_url': '/thought/'})
+    return {'version': 1, 'sections': sections, 'subsections': subsections, 'entries': entries, 'documents': documents, 'assets': sorted(used.values(), key=lambda a: a['object_key']), 'aliases': aliases, 'issues': issues, 'source_catalogue': originals, 'thoughts': thought_topics}
 
 
 if __name__ == '__main__':

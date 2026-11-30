@@ -43,6 +43,11 @@ func (h *LibraryHandler) Register(r chi.Router) {
 	r.Get("/lib/", h.Catalogue)
 	r.Get("/lib/section/{id}", h.Catalogue)
 	r.Get("/lib/read/{code}", h.Article)
+	for _, path := range []string{"/thoughts", "/thought", "/thought/", "/mysli.html"} {
+		r.Get(path, func(w http.ResponseWriter, r *http.Request) {
+			http.Redirect(w, r, "/lib/section/13", http.StatusPermanentRedirect)
+		})
+	}
 }
 func librarySectionURL(id int32) string { return fmt.Sprintf("/lib/section/%d", id) }
 func librarySubsectionURL(section, sub int32) string {
@@ -61,7 +66,7 @@ func (h *LibraryHandler) Catalogue(w http.ResponseWriter, r *http.Request) {
 	for key, target := range map[string]*int32{"page": &page, "sub": &p.SubsectionID} {
 		if raw := r.URL.Query().Get(key); raw != "" {
 			n, err := strconv.ParseInt(raw, 10, 32)
-			if err != nil || n < 1 || (key == "page" && n > 1000000) {
+			if err != nil || n == 0 || (key == "page" && (n < 1 || n > 1000000)) {
 				http.Error(w, "Invalid parameter", 400)
 				return
 			}

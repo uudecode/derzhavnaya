@@ -74,7 +74,10 @@ def main():
         if rows != catalogue[key]:
             raise ValueError('MySQL/PostgreSQL catalogue mismatch: ' + table)
     pages, assets, aliases, missing, talks = {}, {}, {}, set(), set()
+    # The catalogue's mysli.html was replaced by this working public page.
+    aliases['mysli.html'] = 'thought/index.html'
     queue = deque(p.relative_to(ROOT).as_posix() for p in (ROOT / 'lib').rglob('*') if p.suffix.lower() in ('.html', '.htm'))
+    queue.append('thought/index.html')
     for section in catalogue['sections']:
         queue.extend(filter(None, (local('libary.html', x) for x in Links(section['name']).links)))
     for item in catalogue['items']:
@@ -92,6 +95,7 @@ def main():
     seen = set()
     while queue:
         name = queue.popleft()
+        name = aliases.get(name, name)
         if name in seen:
             continue
         seen.add(name)

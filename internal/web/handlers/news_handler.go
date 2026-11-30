@@ -39,6 +39,9 @@ func (s *NewsService) List(ctx context.Context, p db.ListNewsParams) ([]viewmode
 		return nil, err
 	}
 	links := map[string]string{"/foto.html": "/gallery", "/news.html": "/news?section=church", "/cite_news.html": "/news?section=site"}
+	for _, path := range []string{"/thought/", "/thought/index.html", "/mysli.html"} {
+		links[path] = "/thoughts"
+	}
 	for _, path := range paths {
 		links["/"+strings.TrimLeft(path.SourcePath.String, "/")] = galleryURL(path.Code)
 	}

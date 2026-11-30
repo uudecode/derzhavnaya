@@ -234,6 +234,17 @@ func TestLibraryArticleSafetyAndFootnotes(t *testing.T) {
 	}
 }
 
+func TestThoughtsAliases(t *testing.T) {
+	r, _ := libraryTestRouter(t)
+	for _, path := range []string{"/thoughts", "/thought", "/thought/", "/mysli.html"} {
+		w := httptest.NewRecorder()
+		r.ServeHTTP(w, httptest.NewRequest("GET", path, nil))
+		if w.Code != http.StatusPermanentRedirect || w.Header().Get("Location") != "/lib/section/13" {
+			t.Fatalf("thoughts alias %s: %d", path, w.Code)
+		}
+	}
+}
+
 type publishedFixture struct{}
 
 func (publishedFixture) GetPublishedQuestion(_ context.Context, id int32) (db.GetPublishedQuestionRow, error) {

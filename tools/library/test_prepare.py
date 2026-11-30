@@ -6,9 +6,17 @@ from urllib.parse import unquote, urlsplit
 from bs4 import BeautifulSoup
 from prepare import restore_symbol_letters
 from build_import import literal
+import thoughts
 
 
 class ArchiveTests(unittest.TestCase):
+    def test_thoughts_omitted_closing_tags_and_inline_emphasis(self):
+        topics = thoughts.extract('<h2>О молитве</h2><dl><dt><b>Автор:</b><dd><li>Первый<li>М<b>о</b>литесь.</dl><h2>О любви</h2><dl><dt>Другой<dd><li>Третий</dl>')
+        self.assertEqual(len(topics), 2)
+        self.assertEqual([q['html'] for q in topics[0]['quotes']], ['Первый', 'М<b>о</b>литесь.'])
+        self.assertEqual(topics[0]['quotes'][1]['author'], 'Автор')
+        self.assertEqual(topics[1]['quotes'][0]['author'], 'Другой')
+
     def test_word_symbol_greek(self):
         soup = BeautifulSoup('<span style="font-family:Symbol">ekklhsia teloV <span style="font-family:Arial">Latin</span></span>', 'html.parser')
         restore_symbol_letters(soup)
