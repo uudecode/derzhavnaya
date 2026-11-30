@@ -1,6 +1,6 @@
 """Build a portable Russian library catalogue from a read-only snapshot.
 
-Requires beautifulsoup4. Does not execute legacy HTML or fetch external content.
+Requires beautifulsoup4 and html5lib. Does not execute legacy HTML or fetch external content.
 """
 import argparse
 import hashlib
@@ -109,8 +109,14 @@ def prepare(snapshot, gallery):
         return urlunsplit(('https', 'derzhavnaya.spb.ru', u.path, u.query, u.fragment))
 
     def body(page, source):
-        soup = BeautifulSoup(source, 'html.parser')
+        soup = BeautifulSoup(source, 'html5lib')
         restore_symbol_letters(soup)
+        # Word comment links have no comment bodies in these exported files.
+        for a in soup.find_all('a', href=re.compile(r'^#_msocom_')):
+            target = a['href'][1:]
+            if not soup.find(id=target) and not soup.find(attrs={'name': target}):
+                del a['href']
+                issues.append({'kind': 'unavailable_word_comment', 'page': page, 'anchor': target})
         for tag in soup.find_all('s_up'):
             tag.name = 'sup'
         if page == 'lib/AntonySurozh-stupeny.html':
@@ -123,7 +129,7 @@ def prepare(snapshot, gallery):
                 if soup.find('a', attrs={'name': 'fn23'}):
                     a['href'] = '#fn23'
             issues.append({'kind': 'repaired_anchor', 'page': page, 'anchor': 'fn23'})
-        if page == 'lib/fl/arp_deform.html' and soup.find('a', href='#top'):
+        if page in ('lib/fl/arp_deform.html', 'lib/sv-ot/makar-opt-predoster.html') and soup.find('a', href='#top'):
             marker = soup.new_tag('span', id='top')
             soup.insert(0, marker)
             issues.append({'kind': 'repaired_anchor', 'page': page, 'anchor': 'top'})
@@ -206,7 +212,18 @@ def prepare(snapshot, gallery):
                 title = plain(str(soup.title)).split('::')[-1].strip()
             if not title or 'УКАЖИТЕ ЗДЕСЬ' in title:
                 title = Path(path).stem
-        if path == 'thought/index.html':
+        if path in ('lib/knigi/vlahos-raj-i-ad/Main-Go.htm', 'lib/sv-ot/feozan-krest/Main-Go.htm'):
+            title = 'Навигация по книге'
+            content = body(path, '<h1>Навигация по книге</h1><ul><li><a href="Main1.htm">О книге</a></li><li><a href="Main-Con.htm">Оглавление</a></li><li><a href="Help.htm">Справка старого издания</a></li></ul>')
+            issues.append({'kind': 'rebuilt_legacy_navigation', 'page': path})
+        elif path == 'lib/sv-ot/feozan-krest/Main-Tit.htm':
+            title = 'Несение Креста — обложка'
+            content = body(path, '<h1>Несение Креста</h1><img src="design/Tit.jpg" alt="Несение Креста"><p><a href="Main1.htm">О книге</a></p>')
+            issues.append({'kind': 'restored_script_cover', 'page': path})
+        elif path == 'lib/knigi/vlahos-raj-i-ad/Main-Tit.htm':
+            title = 'Рай и ад — обложка'
+            content = body(path, '<h1>Рай и ад</h1><img src="design/cover.jpg" alt="Обложка книги Рай и ад"><p><a href="Main1.htm">О книге</a></p>')
+        elif path == 'thought/index.html':
             title, content = 'Мудрые мысли', body(path, thoughts.article(thought_topics))
         else:
             content = body(path, raw['html'])
@@ -266,6 +283,10 @@ if __name__ == '__main__':
     parser.add_argument('output', type=Path)
     args = parser.parse_args()
     result = prepare(json.loads(args.snapshot.read_text(encoding='utf-8-sig')), json.loads(Path('data/gallery/catalogue.json').read_text(encoding='utf-8')))
+    from validate import audit
+    validation = audit(json.loads(args.snapshot.read_text(encoding='utf-8-sig')), result)
+    if validation['failures']:
+        raise ValueError('content preservation failed: ' + ', '.join(f['path'] for f in validation['failures']))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(json.dumps({k: len(result[k]) for k in ('sections', 'subsections', 'entries', 'documents', 'assets', 'issues')}))

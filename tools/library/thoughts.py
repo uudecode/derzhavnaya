@@ -9,6 +9,7 @@ class ThoughtsParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.topics = []
         self.mode, self.parts, self.author = '', [], ''
+        self.group = 0
 
     def finish(self):
         value = ''.join(self.parts).strip()
@@ -19,13 +20,15 @@ class ThoughtsParser(HTMLParser):
         elif self.mode == 'quote' and value:
             if not self.topics or not self.author:
                 raise ValueError('quote without topic/author')
-            self.topics[-1]['quotes'].append({'author': self.author, 'html': value})
+            self.topics[-1]['quotes'].append({'author': self.author, 'html': value, 'group': self.group})
         self.mode, self.parts = '', []
 
     def handle_starttag(self, tag, attrs):
         if tag in ('h2', 'dt', 'li', 'dl'):
             self.finish()
             self.mode = {'h2': 'topic', 'dt': 'author', 'li': 'quote'}.get(tag, '')
+            if tag == 'dt':
+                self.group += 1
         elif self.mode == 'quote' and tag in ('b', 'i', 'strong', 'em', 'br'):
             self.parts.append('<' + tag + '>')
 
@@ -51,11 +54,13 @@ def extract(source):
         topic['anchor'] = 'topic-' + str(i)
         body = []
         author = None
+        group = None
         for quote in topic['quotes']:
-            if author != quote['author']:
+            if group != quote['group']:
                 if author is not None:
                     body.append('</ul>')
                 author = quote['author']
+                group = quote['group']
                 body.append('<p><strong>' + escape(author) + '</strong></p><ul>')
             body.append('<li>' + quote['html'] + '</li>')
         if author is not None:
@@ -65,5 +70,5 @@ def extract(source):
 
 
 def article(topics):
-    return '<p>Изречения Святых Отцов, подвижников благочестия и веры, мыслителей на разные темы.</p>' + ''.join(
+    return '<h1>МУДРЫЕ МЫСЛИ</h1><p>Изречения Святых Отцов, подвижников благочестия и веры, мыслителей на разные темы.</p>' + ''.join(
         '<h2 id="' + t['anchor'] + '">' + escape(t['title']) + '</h2>' + t['body'] for t in topics)

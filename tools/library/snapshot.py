@@ -76,8 +76,12 @@ def main():
     pages, assets, aliases, missing, talks = {}, {}, {}, set(), set()
     # The catalogue's mysli.html was replaced by this working public page.
     aliases['mysli.html'] = 'thought/index.html'
+    for suffix in ('.jpg', '_small.jpg'):
+        aliases['img/putilo/2005-05-06_42' + suffix] = 'img/putilov/2005-05-06_42' + suffix
     queue = deque(p.relative_to(ROOT).as_posix() for p in (ROOT / 'lib').rglob('*') if p.suffix.lower() in ('.html', '.htm'))
     queue.append('thought/index.html')
+    # This cover is inserted by document.writeln, not a literal HTML img tag.
+    queue.append('lib/sv-ot/feozan-krest/design/Tit.jpg')
     for section in catalogue['sections']:
         queue.extend(filter(None, (local('libary.html', x) for x in Links(section['name']).links)))
     for item in catalogue['items']:
