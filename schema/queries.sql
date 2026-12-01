@@ -185,3 +185,14 @@ WHERE e.document_code= @code ORDER BY s.id,c.id;
 
 -- name: GetPublishedQuestion :one
 SELECT id,data_q,name,question,answer FROM public.hram_talk WHERE id= @id AND flag=1;
+
+-- name: ListPrayerLists :many
+SELECT * FROM web.prayer_list ORDER BY CASE kind WHEN 'living' THEN 0 ELSE 1 END;
+
+-- name: ListPrayerEntries :many
+SELECT e.code,e.list_kind,e.source_line,e.entry_type,e.original_text,
+       coalesce(t.text,e.original_text)::text AS text,
+       CASE WHEN t.entry_code IS NOT NULL THEN @locale::text ELSE 'ru' END::text AS text_lang
+FROM web.prayer_entry e
+LEFT JOIN web.prayer_entry_translation t ON t.entry_code=e.code AND t.locale= @locale
+ORDER BY CASE e.list_kind WHEN 'living' THEN 0 ELSE 1 END,e.source_line;

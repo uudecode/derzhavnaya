@@ -1,0 +1,23 @@
+{
+  "source_url": "https://derzhavnaya.spb.ru/pray_for/",
+  "files": [
+    {
+      "path": "pray_for/index.html",
+      "sha256": "e613e5756ce8d6e57781f4742aaac221852ad516c7079b6726795b912ea5f7ab",
+      "encoding": "windows-1251",
+      "text": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Храм во имя Иконы Божией Матери Державная :: Просим ваших молитв</title>\n  <meta name=\"Description\" content=\"Храм во имя Державной иконы Божией Матери, Санкт-Петербург, просим ваших молитв\">\n  <meta name=\"Keywords\" content=\"Россия, Санкт-Петербург, Храм во имя Державной иконы Божьей Матери, Религия, Православие,просим ваших молитв\">\n<!--#include virtual=\"/shablon/top.html?$QUERY_STRING\"-->\n\n<h5>ПРОСИМ ВАШИХ МОЛИТВ</h5>\n<p>На этой страничке мы помещаем имена тех, кто очень нуждается в\nмолитве.\n\n<table  border=\"0\" cellpadding=\"0\" cellspacing=\"0\">\n  <tbody>\n    <tr>\n      <td style=\"width: 50%; vertical-align: top;\"><br>\n      </td>\n      <td style=\"width: 50%; vertical-align: top;\"><br>\n      </td>\n    </tr>\n    <tr>\n      <td style=\"height: 40px; font-weight: bolder; vertical-align: top; text-align: center;\">О здравии<br>\n      </td>\n      <td style=\"height: 40px; font-weight: bolder; vertical-align: top; text-align: center;\">О упокоении<br>\n      </td>\n    </tr>\n    <tr>\n      <td style=\"vertical-align: top;\">\n\t      <!--#exec cmd=\"/bin/cat o_zdravii.txt | /bin/sed s/$/\\<br\\>/g \" -->\n      </td>\n      <td style=\"vertical-align: top;\">\n\t      <!--#exec cmd=\"/bin/cat o_upokoenii.txt | /bin/sed s/$/\\<br\\>/g \" -->\n      </td>\n    </tr>\n  </tbody>\n</table>\n\n\n<!--#include virtual=\"/shablon/bottom.html?$QUERY_STRING\"--> <br>\n\n"
+    },
+    {
+      "path": "pray_for/o_zdravii.txt",
+      "sha256": "250c7538566f52e966785b7ac55c918f5fe2da3f6fe808fd2135b84b34bd6c4c",
+      "encoding": "windows-1251",
+      "text": "\r\nболящей Татианы\r\nболящей Татианы\r\nболящей Любови\r\nболящей Клавдии\r\nболящей Ольги\r\nболящего Валерия\r\nИнны\r\nМаксима\r\nАлевтины\r\nЛюдмилы\r\nГеоргия, Вероники, \r\nМаргариты, отр. Матфея\r\n"
+    },
+    {
+      "path": "pray_for/o_upokoenii.txt",
+      "sha256": "c76a825eebab493b68fde300e01493ccba17084c0a6567f3db249bd91a311b18",
+      "encoding": "windows-1251",
+      "text": "\r\nмитр. Антония (Блума) Сурожского (+04.08)\r\nмитр. Иоанна (Снычева) Санкт-Петербургского (+02.11)\r\nпрот. Николая (Гурьянова) (+24.08)\r\n\r\nпочивших прихожан нашего храма:\r\n\r\nЛидии (+23.12.12)\r\nТаисии (+22.09.11)\r\nГалины (+30.01.06)\r\nФотинии (+27.02.06)\r\nЕлисаветы (+06.04.07)\r\nИнны (+13.04.06)\r\nНиколая (+09.08.07)\r\nТатианы (+26.10.07)\r\nЕлены (+30.10.05)\r\nНиколая (+20.12.04)\r\nАнны"
+    }
+  ]
+}

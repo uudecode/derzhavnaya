@@ -932,3 +932,74 @@ func (q *Queries) ListNewsYears(ctx context.Context) ([]int32, error) {
 	}
 	return items, nil
 }
+
+const listPrayerEntries = `-- name: ListPrayerEntries :many
+SELECT e.code,e.list_kind,e.source_line,e.entry_type,e.original_text,
+       coalesce(t.text,e.original_text)::text AS text,
+       CASE WHEN t.entry_code IS NOT NULL THEN $1::text ELSE 'ru' END::text AS text_lang
+FROM web.prayer_entry e
+LEFT JOIN web.prayer_entry_translation t ON t.entry_code=e.code AND t.locale= $1
+ORDER BY CASE e.list_kind WHEN 'living' THEN 0 ELSE 1 END,e.source_line
+`
+
+type ListPrayerEntriesRow struct {
+	Code         string
+	ListKind     string
+	SourceLine   int32
+	EntryType    string
+	OriginalText string
+	Text         string
+	TextLang     string
+}
+
+func (q *Queries) ListPrayerEntries(ctx context.Context, locale string) ([]ListPrayerEntriesRow, error) {
+	rows, err := q.db.Query(ctx, listPrayerEntries, locale)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListPrayerEntriesRow
+	for rows.Next() {
+		var i ListPrayerEntriesRow
+		if err := rows.Scan(
+			&i.Code,
+			&i.ListKind,
+			&i.SourceLine,
+			&i.EntryType,
+			&i.OriginalText,
+			&i.Text,
+			&i.TextLang,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listPrayerLists = `-- name: ListPrayerLists :many
+SELECT kind, source_path, source_sha256 FROM web.prayer_list ORDER BY CASE kind WHEN 'living' THEN 0 ELSE 1 END
+`
+
+func (q *Queries) ListPrayerLists(ctx context.Context) ([]WebPrayerList, error) {
+	rows, err := q.db.Query(ctx, listPrayerLists)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []WebPrayerList
+	for rows.Next() {
+		var i WebPrayerList
+		if err := rows.Scan(&i.Kind, &i.SourcePath, &i.SourceSha256); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}

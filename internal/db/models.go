@@ -261,6 +261,26 @@ type WebNewsTranslation struct {
 	Body       string
 }
 
+type WebPrayerEntry struct {
+	Code         string
+	ListKind     string
+	SourceLine   int32
+	EntryType    string
+	OriginalText string
+}
+
+type WebPrayerEntryTranslation struct {
+	EntryCode string
+	Locale    string
+	Text      string
+}
+
+type WebPrayerList struct {
+	Kind         string
+	SourcePath   string
+	SourceSha256 string
+}
+
 type WebSession struct {
 	ID        string
 	UserID    pgtype.UUID

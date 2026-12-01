@@ -1,0 +1,31 @@
+{{template "base" .}}
+{{define "title"}}{{.Page.Title}}{{end}}
+{{define "content"}}
+<link rel="stylesheet" href="/static/css/prayers.css">
+<div class="max-w-[1440px] mx-auto px-4 py-8">
+    <div class="flex flex-col md:flex-row gap-12 items-start">
+        <aside class="relative md:sticky md:top-24 w-full md:w-64 shrink-0 z-20">{{template "menu" .}}</aside>
+        <div class="prayers-main flex-1 min-w-0 space-y-8">
+            <header>
+                <h1 class="text-3xl font-serif text-church-wine">{{.Page.Title}}</h1>
+                <p class="prayers-intro">{{T . "prayers.intro"}}</p>
+                {{if .Page.Translated}}<p class="prayers-note">{{T . "prayers.names"}}</p>{{end}}
+            </header>
+            <div class="prayers-columns">
+                {{range .Page.Sections}}
+                <section class="prayers-section" aria-labelledby="prayers-{{.Kind}}">
+                    <h2 id="prayers-{{.Kind}}">{{T $ (printf "prayers.%s" .Kind)}}</h2>
+                    {{range .Groups}}
+                    {{if .Heading}}<h3 lang="{{.Lang}}">{{.Heading}}</h3>{{end}}
+                    <ul class="prayers-names">
+                        {{range .Names}}<li><span lang="{{.Lang}}">{{.Text}}</span>{{if .Original}}<span class="prayers-original" lang="ru">{{.Original}}</span>{{end}}</li>{{end}}
+                    </ul>
+                    {{else}}<p class="prayers-note">{{T $ "prayers.empty"}}</p>{{end}}
+                </section>
+                {{end}}
+            </div>
+            <a class="prayers-source" href="https://derzhavnaya.spb.ru/pray_for/">{{T . "prayers.source"}} ↗</a>
+        </div>
+    </div>
+</div>
+{{end}}

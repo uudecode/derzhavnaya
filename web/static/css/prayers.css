@@ -1,0 +1,12 @@
+.prayers-intro { margin-top: 1rem; line-height: 1.7; max-width: 42rem; }
+.prayers-note { margin-top: .75rem; color: #6b625b; font-size: .9rem; line-height: 1.6; }
+.prayers-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
+.prayers-section { padding: 1.5rem 1.75rem; border: 1px solid #e7ddcf; border-top: 3px solid #bfa064; border-radius: .5rem; background: #fffdf9; }
+.prayers-section h2 { margin: 0 0 1.25rem; font-family: Georgia, serif; color: #6b252c; font-size: 1.5rem; }
+.prayers-section h3 { margin: 1.75rem 0 .75rem; font-size: 1rem; font-weight: 600; line-height: 1.6; }
+.prayers-names { list-style: none; margin: 0; padding: 0; }
+.prayers-names li { padding: .5rem 0; line-height: 1.65; overflow-wrap: anywhere; }
+.prayers-original { display: block; font-size: .85rem; color: #74685f; }
+.prayers-source { display: inline-block; color: #6b252c; text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 700px) { .prayers-columns { grid-template-columns: 1fr; } .prayers-section { padding: 1.25rem; } }
+@media print { aside, nav, .prayers-source { display: none !important; } .prayers-section { break-inside: avoid; border-color: #aaa; } }
