@@ -1,0 +1,170 @@
+{
+  "batch": 10,
+  "method": "Previously paid API draft reused; personally compared with Russian and reviewed in Codex; no new API calls",
+  "record_ids": [
+    680,
+    681,
+    682,
+    683,
+    684
+  ],
+  "translations": {
+    "680": {
+      "en": {
+        "name": "Elena",
+        "question": "<p>Christ is risen, Father Dmitri!<br />\nCould you tell me <b>when (on which feasts) the Liturgy of St. Basil the Great is celebrated?</b><br />\nAnd another thing: a question came up on an Orthodox forum: <b>is it true that someone who dies on Pascha or during Bright Week goes to Paradise?</b><br />\n<nobr>In my opinion</nobr>, that’s a superstition, or am I wrong?</p>",
+        "answer": "<p>Indeed He is risen, Elena!<br />\n1. The Liturgy of St. Basil the Great is celebrated on his feast day, on the eves of the Nativity of Christ and Theophany (the Baptism of the Lord), on the Sundays of Great Lent (except Palm Sunday), on Holy Thursday (the Mystical Supper), and on Holy Saturday. I think that’s all; I don’t think I’ve left anything out. So it’s celebrated <nobr>roughly</nobr> from January through April/May (according to the New Style calendar); during the rest of the year it’s not appointed to be celebrated.<br />\n2. I don’t know what to call the belief that someone who dies then goes to Paradise—superstition or <nobr>something else</nobr>—but there’s no settled position in the Church to that effect. Besides, even if it could be so, it clearly wouldn’t apply to everyone <nobr>after all</nobr>: two thieves were crucified with Christ, but the Lord said to only one of them, “Today you will be with Me in Paradise.” Someone may spend their whole life not living <nobr>according to God’s will</nobr> and die the same way, and then—straight to Paradise? Come now, on what grounds?! Besides, if we recall the common view of what hell is (not some place with “frying pans,” but simply the torment of being with the One whom a person never learned to love and never wanted to love in this life), then such a claim becomes, you might say, quite meaningless: for someone who never wanted to go to God, Paradise won’t be paradise. It’s another matter that for someone who truly believes, it’s an honor to fall asleep in the Lord on Pascha. But to say that it applies to everyone is very doubtful.<br />\nOften people simply don’t want to bear the burden they need to bear, so they look for all sorts of “back doors” or “connections,” so that—<nobr>just like that</nobr>—it’s all taken care of. And they go on living without regard <nobr>for God’s will</nobr>, putting their hopes in the fact that they were born, say, on the Nativity of Christ, or in the hope that they’ll die on Pascha… So it seems to me that this is not just wrong but dangerously tempting.</p>"
+      },
+      "fr": {
+        "name": "Elena",
+        "question": "<p>Le Christ est ressuscité, père Dmitri !<br />\nPourriez-vous me dire <b>quand (à quelles fêtes) on célèbre la liturgie de saint Basile le Grand ?</b><br />\nEt une autre chose : sur un forum orthodoxe, la question a été posée : <b>est-il vrai qu’une personne morte le jour de Pâques ou pendant la Semaine radieuse va au Paradis ?</b><br />\n<nobr>À mon avis</nobr>, c’est une superstition. Ou bien est-ce que je me trompe ?</p>",
+        "answer": "<p>En vérité, Il est ressuscité, Elena !<br />\n1. La liturgie de saint Basile le Grand est célébrée le jour de sa mémoire, la veille de la Nativité du Christ et la veille de la Théophanie (le Baptême du Seigneur), les dimanches du Grand Carême (sauf celui des Rameaux), le Grand Jeudi (la Cène mystique) et le Grand Samedi. Il me semble que c’est tout ; je n’ai rien oublié. Elle est donc célébrée <nobr>à peu près</nobr> de janvier à avril/mai (selon le nouveau calendrier) ; le reste de l’année, il n’est pas prévu de la célébrer.<br />\n2. Je ne sais comment qualifier cette idée selon laquelle celui qui meurt à ce moment-là va au Paradis : superstition ou <nobr>autre chose</nobr>. Mais il n’y a pas de position bien établie de l’Église en ce sens. D’ailleurs, même si c’était possible, ce ne serait <nobr>tout de même</nobr> manifestement pas pour tout le monde : deux larrons ont été crucifiés avec le Christ, mais le Seigneur n’a dit qu’à l’un d’eux : « Aujourd’hui, tu seras avec Moi dans le Paradis. » Quelqu’un peut vivre toute sa vie sans se conformer <nobr>à la volonté de Dieu</nobr> et mourir de la même façon, et alors, hop, directement au Paradis ? Allons donc, pour quelle raison ?! De plus, si l’on se rappelle l’idée répandue de ce qu’est l’enfer (non pas un endroit avec des « poêles à frire », mais simplement le tourment que l’on éprouve à être avec Celui qu’on n’a jamais appris ni voulu aimer dans cette vie), alors une telle affirmation devient, pourrait-on dire, dépourvue de sens : pour celui qui n’a pas voulu aller vers Dieu, le Paradis ne sera pas un paradis. En revanche, pour quelqu’un qui croit vraiment, c’est un honneur de s’endormir dans le Seigneur le jour de Pâques. Mais que cela vaille pour tout le monde, c’est très douteux.<br />\nSouvent, c’est simplement que, ne voulant pas porter le fardeau qu’il faut porter, on cherche toutes sortes de « portes dérobées » et de « passe-droits » pour que, <nobr>hop</nobr>, tout soit réglé. Et l’on continue de vivre sans se conformer <nobr>à la volonté de Dieu</nobr>, en misant sur le fait d’être né, par exemple, le jour de la Nativité du Christ, ou sur l’espoir de mourir le jour de Pâques… Il me semble donc que ce n’est pas seulement faux, mais aussi dangereusement séduisant.</p>"
+      }
+    },
+    "681": {
+      "en": {
+        "name": "Kira",
+        "question": "<p>Your blessing, Father Dimitriy. I would like to ask you some more questions.<br />\n1. What do you think <b>of the new-style passports, taxpayer identification numbers, and social cards?</b><br />\n2. Have you experienced family life, or have you taken vows?</p>",
+        "answer": "<p>God bless you, Kira.<br />\n1. I think the mark of the Antichrist is far more serious than those things. They don’t put you in danger of hell, but without the love of Christ, with hatred and with the urge to look for an enemy, hell is <nobr>all too</nobr> close, with or without them.<br />\n2. You mean, am I married? Yes.</p>"
+      },
+      "fr": {
+        "name": "Kira",
+        "question": "<p>Bénissez-moi, père Dimitriy. J’aimerais vous poser encore quelques questions.<br />\n1. Que pensez-vous <b>des passeports nouveau modèle, des numéros d’identification fiscale et des cartes sociales ?</b><br />\n2. Avez-vous l’expérience de la vie de famille ou avez-vous prononcé des vœux ?</p>",
+        "answer": "<p>Que Dieu vous bénisse, Kira.<br />\n1. Je pense que la marque de l’Antéchrist est bien plus grave que tout cela. Avec ces choses-là, l’enfer ne vous menace pas encore ; mais sans l’amour du Christ, avec de la haine et à force de chercher un ennemi, l’enfer est <nobr>tout près</nobr>, avec ou sans elles.<br />\n2. Vous voulez dire : est-ce que je suis marié ? Oui.</p>"
+      }
+    },
+    "682": {
+      "en": {
+        "name": "Natalya",
+        "question": "<p>Hello, Father Dimitriy!<br />\n<b>What does the term “demonic repentance” mean?</b> When I heard it, I tried to make sense of it myself: what if we repent not in the name of the Lord, not for His sake but for our own, not simply because He gave us life and was crucified for us while we keep offending Him, but so that we won’t go to hell? Though how can I say “simply because” (!)—what could be greater than that? Nothing. After all, if our whole life is not steeped in thoughts of the Lord God and in the longing to love Him, then everything else can be demonic, even repentance. Isn’t the answer to any question about our faith really in the first commandment? Tell me, Father, am I understanding this correctly? Please correct me…<br />\nRespectfully, Natalya</p>",
+        "answer": "<p>Dear Natasha!<br />\nAlthough the phrase “demonic repentance” is not <nobr>all that</nobr> common and is not quite accurate, I think its meaning can indeed be understood along the lines you’ve suggested.</p>"
+      },
+      "fr": {
+        "name": "Natalya",
+        "question": "<p>Bonjour, père Dimitriy !<br />\n<b>Que signifie l’expression « repentir démoniaque » ?</b> Quand je l’ai entendue, j’ai essayé de comprendre par moi-même : si l’on se repent non pas au nom du Seigneur, non pas pour Lui mais pour soi-même, non pas simplement parce qu’Il nous a donné la vie et a été crucifié pour nous alors que nous ne cessons de L’offenser, mais pour ne pas aller en enfer… Mais comment dire « simplement parce que » (!) ? Qu’est-ce qui pourrait être plus grand que cela ? Rien. En effet, si toute notre vie n’est pas imprégnée de pensées tournées vers le Seigneur Dieu et du désir de L’aimer, alors tout le reste peut être démoniaque, y compris le repentir. N’est-ce pas dans le premier commandement que se trouve la réponse à toute question concernant notre foi ? Dites-moi, mon père, est-ce que je comprends bien ? Corrigez-moi…<br />\nRespectueusement, Natalya</p>",
+        "answer": "<p>Chère Natasha !<br />\nMême si l’expression « repentir démoniaque » n’est pas <nobr>très répandue</nobr> et n’est pas tout à fait juste, je pense qu’on peut fort bien la comprendre dans le sens que vous lui donnez.</p>"
+      }
+    },
+    "683": {
+      "en": {
+        "name": "Elena",
+        "question": "<p>Christ is risen, Father! I was told that <b>we must not make full prostrations until the Feast of the Holy Trinity</b>, but what about before Communion? In our church some people do and others don’t. Besides, without full prostrations, all sorts of passions and thoughts get the better of me, especially lustful thoughts. What should I do—make full prostrations and break the Church’s rule, or not make them?<br />\nRespectfully, Elena, servant of God</p>",
+        "answer": "<p>Truly He is risen, Elena!<br />\nThere is a time for everything: a time to weep and a time to rejoice; “a time to mourn, and a time to dance” (Eccl. 3:4). It’s not that it’s “forbidden”; it just doesn’t make sense for <nobr>something</nobr> to be “looking the other way” when everything around us proclaims the Great Joy. For the same reason, on Pascha itself and afterward, there is no commemoration of the departed aloud. Not because we neglect them, no, but because when everything speaks of Eternal Life, it is out of place to make a point of recalling what we think of as dying. As the holy hierarch Athanasius (Sakharov) writes on the subject, “The Typikon of the Orthodox Church neither tolerates nor permits the mingling of mournful commemoration of the departed with solemn festal celebration.”<br />\nIt’s the same with prostrations. We need to know how to repent, but we also need to know how to share in the Joy. Otherwise, repentance can become so unbalanced that a person falls into despair. The Lord told Venerable Silouan the Athonite, “Keep thy mind in hell, and despair not.” Venerable Silouan knew how to keep that balance: he knew how to repent in a way that you and I, Elena, can scarcely imagine, but he also knew how to partake of Christ’s Love in a way that I think is just as hard for you and me to understand.<br />\nBesides, if thoughts get the better of you as soon as you stop making prostrations, are they really giving you the help you personally need? It’s like a medicine that doesn’t cure the illness but relieves its symptoms only for as long as you take it. Think about it. May God help you.</p>"
+      },
+      "fr": {
+        "name": "Elena",
+        "question": "<p>Le Christ est ressuscité, mon père ! On m’a dit qu’<b>il ne faut pas faire de prosternations jusqu’à la fête de la Sainte Trinité</b>, mais qu’en est-il avant la communion ? Chez nous, certains en font, d’autres non. De plus, sans prosternations, toutes sortes de passions et de pensées m’assaillent, surtout des pensées de luxure. Que faire : me prosterner en enfreignant la règle de l’Église, ou ne pas le faire ?<br />\nRespectueusement, Elena, servante de Dieu</p>",
+        "answer": "<p>En vérité, Il est ressuscité, Elena !<br />\nIl y a un temps pour tout : un temps pour pleurer, un temps pour se réjouir ; « un temps pour se lamenter, et un temps pour danser » (Eccl. 3:4). Ce n’est pas que ce soit « interdit » ; c’est simplement qu’il n’est pas logique que <nobr>quelque chose</nobr> « regarde ailleurs » quand tout autour de nous proclame la Grande Joie. Pour la même raison, le jour même de Pâques et après, on ne commémore pas les défunts à haute voix. Non que nous les négligions, non, mais quand tout parle de la Vie éternelle, il n’est pas de mise de rappeler expressément ce que nous concevons comme le fait de mourir. Comme l’écrit à ce sujet le saint hiérarque Athanase (Sakharov) : « Le Typikon de l’Église orthodoxe ne tolère ni ne permet que l’on mêle la commémoration des défunts dans la tristesse à la célébration solennelle de la fête. »<br />\nIl en va de même pour les prosternations. Il faut savoir se repentir, mais il faut aussi savoir prendre part à la Joie. Sinon, le repentir peut se déséquilibrer au point que l’on tombe dans le désespoir. Or le Seigneur a dit à saint Silouane l’Athonite : « Tiens ton esprit en enfer et ne désespère pas. » Saint Silouane savait garder cet équilibre : il savait se repentir d’une manière que vous et moi, Elena, avons du mal à imaginer, mais il savait aussi prendre part à l’Amour du Christ d’une manière que nous avons tout autant de mal à comprendre, me semble-t-il.<br />\nD’ailleurs, si les pensées vous assaillent aussitôt que vous cessez de vous prosterner, les prosternations vous apportent-elles personnellement l’aide dont vous avez besoin ? Cela ressemble alors à un médicament qui ne guérit pas la maladie, mais qui n’en soulage les symptômes que tant qu’on le prend. Réfléchissez-y. Que Dieu vous vienne en aide.</p>"
+      }
+    },
+    "684": {
+      "en": {
+        "name": "Aleksandra",
+        "question": "<p>Your blessing, Father!<br />\n<b>Which saints should I pray to for my child’s recovery and better health?</b> My child catches colds very often.<br />\nThank you.</p>",
+        "answer": "<p>God bless you, Aleksandra!<br />\nAs far as I know, when infants are ill, people pray to the holy martyr Paraskeva. But don’t forget quite ordinary measures against colds (for example, helping your child build up resistance by gradually getting used to the cold). Our great military commander Aleksandr Vasilyevich Suvorov was a man of deep faith, but he did not forget the ordinary ways to strengthen his health either. Don’t forget them yourself.<br />\nMay the Lord help you. Christ is risen!</p>"
+      },
+      "fr": {
+        "name": "Aleksandra",
+        "question": "<p>Bénissez-moi, mon père !<br />\n<b>Quels saints prier pour que mon enfant guérisse et que sa santé se fortifie ?</b> Mon enfant s’enrhume très souvent.<br />\nMerci.</p>",
+        "answer": "<p>Que Dieu vous bénisse, Aleksandra !<br />\nÀ ma connaissance, lorsque les tout-petits sont malades, on prie la sainte martyre Paraskeva. Cependant, n’oubliez pas les mesures tout à fait naturelles contre le rhume (par exemple, habituer progressivement l’enfant au froid). Notre grand chef militaire Aleksandr Vasilyevich Suvorov était un homme très croyant, mais il n’oubliait pas pour autant les moyens ordinaires de fortifier sa santé. Ne les oubliez pas non plus.<br />\nQue le Seigneur vous vienne en aide. Le Christ est ressuscité !</p>"
+      }
+    }
+  },
+  "source_sha256": {
+    "680": "b4b271730994e2d829b4e3e9adf1164bb7fbcd7a0079b7886d747be4d0a23db0",
+    "681": "66c7781067ffe825d974fdffdb6d2079f14fbb6ff4900437c7a34f48b9f087d4",
+    "682": "ad80e46ff73904631bc2d9949e207d75091d73092e58002b74552aec4700eccc",
+    "683": "8c09ecf998305867de1ed8ad1662b7f84e00101243f1e9c772d0b83dd79adf66",
+    "684": "4af1a8e0e203a95ab8ff10d3de6525ee22d2cbfd7b97fc443270589a3d9f7294"
+  },
+  "draft_provenance": {
+    "680:name": {
+      "file": "116.draft.json",
+      "signature": "7e248e80c453164a3d6438e5417de92ac8711152539e31160c262fca76e44604",
+      "model": "gpt-6.2-sol"
+    },
+    "680:question": {
+      "file": "116.draft.json",
+      "signature": "7e248e80c453164a3d6438e5417de92ac8711152539e31160c262fca76e44604",
+      "model": "gpt-6.2-sol"
+    },
+    "680:answer": {
+      "file": "116.draft.json",
+      "signature": "7e248e80c453164a3d6438e5417de92ac8711152539e31160c262fca76e44604",
+      "model": "gpt-6.2-sol"
+    },
+    "681:name": {
+      "file": "117.draft.json",
+      "signature": "dedf96d5f1561f2539e7fbce9a313389e2a0b7fc3dbc848a0b5d06b8b8a272e9",
+      "model": "gpt-6.2-sol"
+    },
+    "681:question": {
+      "file": "117.draft.json",
+      "signature": "dedf96d5f1561f2539e7fbce9a313389e2a0b7fc3dbc848a0b5d06b8b8a272e9",
+      "model": "gpt-6.2-sol"
+    },
+    "681:answer": {
+      "file": "117.draft.json",
+      "signature": "dedf96d5f1561f2539e7fbce9a313389e2a0b7fc3dbc848a0b5d06b8b8a272e9",
+      "model": "gpt-6.2-sol"
+    },
+    "682:name": {
+      "file": "117.draft.json",
+      "signature": "dedf96d5f1561f2539e7fbce9a313389e2a0b7fc3dbc848a0b5d06b8b8a272e9",
+      "model": "gpt-6.2-sol"
+    },
+    "682:question": {
+      "file": "117.draft.json",
+      "signature": "dedf96d5f1561f2539e7fbce9a313389e2a0b7fc3dbc848a0b5d06b8b8a272e9",
+      "model": "gpt-6.2-sol"
+    },
+    "682:answer": {
+      "file": "117.draft.json",
+      "signature": "dedf96d5f1561f2539e7fbce9a313389e2a0b7fc3dbc848a0b5d06b8b8a272e9",
+      "model": "gpt-6.2-sol"
+    },
+    "683:name": {
+      "file": "117.draft.json",
+      "signature": "dedf96d5f1561f2539e7fbce9a313389e2a0b7fc3dbc848a0b5d06b8b8a272e9",
+      "model": "gpt-6.2-sol"
+    },
+    "683:question": {
+      "file": "117.draft.json",
+      "signature": "dedf96d5f1561f2539e7fbce9a313389e2a0b7fc3dbc848a0b5d06b8b8a272e9",
+      "model": "gpt-6.2-sol"
+    },
+    "683:answer": {
+      "file": "117.draft.json",
+      "signature": "dedf96d5f1561f2539e7fbce9a313389e2a0b7fc3dbc848a0b5d06b8b8a272e9",
+      "model": "gpt-6.2-sol"
+    },
+    "684:name": {
+      "file": "117.draft.json",
+      "signature": "dedf96d5f1561f2539e7fbce9a313389e2a0b7fc3dbc848a0b5d06b8b8a272e9",
+      "model": "gpt-6.2-sol"
+    },
+    "684:question": {
+      "file": "117.draft.json",
+      "signature": "dedf96d5f1561f2539e7fbce9a313389e2a0b7fc3dbc848a0b5d06b8b8a272e9",
+      "model": "gpt-6.2-sol"
+    },
+    "684:answer": {
+      "file": "117.draft.json",
+      "signature": "dedf96d5f1561f2539e7fbce9a313389e2a0b7fc3dbc848a0b5d06b8b8a272e9",
+      "model": "gpt-6.2-sol"
+    }
+  },
+  "review": {
+    "performed_by": "Codex assistant; same-assistant review, not an independent API reviewer",
+    "notes": [
+      "Read five complete questions and answers in both languages against originals. Preserved dates and liturgical list as historically stated, tentative recollections, salvation discussion, Communion/prostration distinction, and existing attributed health advice. No semantic corrections required."
+    ]
+  },
+  "validation": {
+    "public_records": 5,
+    "translated_records": 10,
+    "translated_fields": 30,
+    "originals_identical": true,
+    "unresolved_findings": 0
+  }
+}

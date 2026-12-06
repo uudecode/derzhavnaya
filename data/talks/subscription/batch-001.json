@@ -1,0 +1,88 @@
+{
+  "batch": 1,
+  "method": "translated directly in the Codex conversation; no external model API calls",
+  "record_ids": [
+    74,
+    75,
+    78,
+    84
+  ],
+  "translations": {
+    "74": {
+      "en": {
+        "name": "Tatyana",
+        "question": "<p>Hello, Father Dmitry! Please tell me <b>what to do if my children are baptized but have never been to confession or received Communion</b>. They are already 18 and 21 years old. I try to encourage them, but they say they will go when they feel the need for confession. My husband says the same thing: that what matters is living as a Christian, and the rest is a strictly personal matter. My mother, who is 65, goes to church, but she finds it very difficult emotionally to come to confession, and when I start telling her that she needs to make an effort to overcome this at first, she takes offence. Please advise me on how to influence the people I love and am close to. Respectfully, Tatyana, aged 42.</p>",
+        "answer": "<p>Your situation, Tatyana, could be called a textbook case: one encounters this very often. Of course, that probably does not make it any easier for you… So what should you do? It is a difficult question. One could simply say: where were you earlier, say <nobr>18–20</nobr> years ago, when your children were small and receptive to faith? And leave it at that, as though there were no hope. There is some truth in this: it is easier earlier on. But I think you have already realized that without my telling you. So, to me, your problem is this: what is past is past, but what can be done now? Fortunately, a great deal can still be done. You just need to understand that it is much harder now. And your first concern should not even be for them—your husband, children and mother—but… for yourself. <nobr>Yes, indeed</nobr>, that is exactly what I mean. I assume that you yourself came to God not so long ago and have probably not yet grown strong spiritually. And in your case, which I have called a textbook one, one of the most common mistakes is precisely this: someone who has only recently begun to see <nobr>for themselves</nobr> rushes to open the eyes of their family and loved ones, doing so without the necessary skill and to the detriment of their own spiritual growth. But the spiritual law is this: first learn to work out your own salvation, and then… then perhaps you will not even need <nobr>to save</nobr> others: they will be drawn to salvation themselves. <p><br />\nI cannot be more specific without meeting you. I can recommend the following: <nobr>first</nobr>, actively pursue your own spiritual growth (though I have already said this); <nobr>second</nobr>, it would be good to have a spiritual father who could help you in this work; <nobr>third</nobr>, arm yourself with patience, for I understand that it is, of course, hard to see a loved one drowning while you are only learning to swim instead of coming to their aid; <nobr>fourth</nobr>, arm yourself with patience once again, because we so want everything to change in the blink of an eye, whereas changes in husbands, parents and grown-up children usually take years, not months… At least begin with this. <p><br />\nAnd one more important thing: do not despair under any circumstances! I know people who went from blaspheming God to praising Him and giving thanks for loved ones who patiently and humbly prayed for them, showing them an example of true faith.</p>"
+      },
+      "fr": {
+        "name": "Tatiana",
+        "question": "<p>Bonjour, père Dimitri ! Dites-moi, s’il vous plaît, <b>que faire si mes enfants sont baptisés, mais ne se sont jamais confessés et n’ont jamais communié</b> ? Ils ont déjà 18 et 21 ans. J’essaie de les y encourager, mais ils disent qu’ils iront lorsqu’ils ressentiront le besoin de se confesser. Mon mari dit la même chose : l’essentiel est de vivre en chrétien, et le reste est une affaire strictement personnelle. Ma mère, qui a 65 ans, va à l’église, mais elle a beaucoup de mal, sur le plan intérieur, à venir se confesser ; lorsque je commence à lui dire qu’il faut d’abord faire un effort sur soi-même, elle se vexe. Conseillez-moi, s’il vous plaît : comment puis-je agir sur les êtres qui me sont proches et que j’aime ? Respectueusement, Tatiana, 42 ans.</p>",
+        "answer": "<p>Votre situation, Tatiana, est, pourrait-on dire, un cas d’école : on rencontre cela très souvent. Bien sûr, cela ne vous aide probablement pas beaucoup… Que faire, alors ? La question est difficile. On pourrait simplement vous dire : où étiez-vous auparavant, il y a, disons, <nobr>18–20</nobr> ans, lorsque vos enfants étaient petits et réceptifs à la foi ? Et en rester là, comme s’il n’y avait plus d’espoir. Il y a une part de vérité dans cela : plus tôt, c’est plus facile. Mais je pense que vous l’avez déjà compris sans moi. Aussi, pour moi, votre problème se pose ainsi : ce qui est passé est passé, mais que faire maintenant ? Heureusement, on peut encore faire beaucoup. Il faut seulement comprendre que c’est bien plus difficile à présent. Et il faudrait vous préoccuper en premier lieu non pas même d’eux — de votre mari, de vos enfants, de votre mère — mais… de vous-même. <nobr>Oui, oui</nobr>, c’est bien cela. Je suppose que vous êtes vous-même venue à Dieu il n’y a pas si longtemps et que vous n’êtes sans doute pas encore affermie spirituellement. Dans votre cas, que j’ai qualifié de cas d’école, l’une des erreurs les plus fréquentes consiste précisément en ceci : une personne qui ne voit clair <nobr>elle-même</nobr> que depuis peu s’empresse d’ouvrir les yeux de ses proches et de ceux qu’elle aime ; elle s’y prend maladroitement, au détriment de sa propre croissance spirituelle. Or, la loi spirituelle est la suivante : apprenez d’abord à travailler à votre propre salut, et ensuite… ensuite, peut-être n’aurez-vous même plus besoin <nobr>de sauver</nobr> les autres : ils seront d’eux-mêmes attirés vers le salut. <p><br />\nJe ne peux pas être plus précis sans vous rencontrer. Je peux vous recommander ceci : <nobr>premièrement</nobr>, progressez activement vous-même dans la vie spirituelle (mais je l’ai déjà dit) ; <nobr>deuxièmement</nobr>, il serait bon d’avoir un père spirituel qui puisse vous aider dans ce travail ; <nobr>troisièmement</nobr>, armez-vous de patience, car je comprends qu’il est évidemment pénible de voir un être cher se noyer alors que vous ne faites encore qu’apprendre à nager, au lieu de lui porter secours ; <nobr>quatrièmement</nobr>, armez-vous encore de patience, car on voudrait tant que tout change en un clin d’œil, alors que la transformation d’un mari, de parents ou d’enfants adultes prend généralement des années, et non des mois… Commencez au moins par cela. <p><br />\nEt encore une chose importante : ne désespérez en aucun cas ! Je connais des personnes qui sont passées du blasphème contre Dieu à la louange de Dieu et à l’action de grâce pour leurs proches, qui priaient pour elles avec patience et humilité, leur donnant l’exemple d’une foi véritable.</p>"
+      }
+    },
+    "75": {
+      "en": {
+        "name": "Nikolai",
+        "question": "<p>Has the <b>original ‘Reigning’ Icon of the Mother of God</b> now been found? If so, where is it?<br />\nMay the Lord save you.</p>",
+        "answer": "<p>Dear Nikolai, dear brothers and sisters! <p><br />\nMay I ask you, please, before posting a question, to check whether someone has already asked it, as is the case here.</p>"
+      },
+      "fr": {
+        "name": "Nikolaï",
+        "question": "<p>A-t-on maintenant retrouvé <b>l’original de l’icône de la Mère de Dieu « Souveraine »</b> ? Si oui, où se trouve-t-il ?<br />\nQue le Seigneur vous sauve.</p>",
+        "answer": "<p>Cher Nikolaï, chers frères et sœurs ! <p><br />\nJe vous prie, avant de poser une question, de vérifier si elle n’a pas déjà été posée, comme c’est le cas ici.</p>"
+      }
+    },
+    "78": {
+      "en": {
+        "name": "Aleksandr",
+        "question": "<p>Hello! Please explain the expression <b>‘The road to hell is paved with good intentions’</b>, with examples if possible. Respectfully, Aleksandr.</p>",
+        "answer": "<p>‘The road to hell is paved with good intentions’, or ‘Hell is paved with good intentions’, is, as far as I know, a French proverb. <nobr>In French</nobr>, it goes: L’enfer est pavé de bonnes intentions. But even if the French did coin it, its meaning is quite ‘international’. It is very easy to explain: not everything that seems good really is good. Or, to draw on our own proverbial wisdom: all that glitters is not gold.<br />\n<p> Sometimes we think something is good, but it only SEEMS to be; it IS NOT. Think of the well-known tale of the bear guarding a peasant’s sleep: when he saw a mosquito on his friend’s forehead, he struck it so hard that he killed the man. To turn from tales to real life, look at the many mothers who, out of great love, spoil their children so much that they sometimes grow into veritable fiends. And yet the mother ‘only wanted the best’. A few months ago I read a news story about a teenager who arranged to have his mother killed. What for? Because one day she would not let him play his favourite computer game. It had all started with a single mother wanting her son to lack nothing, so she never refused him anything. And when she <nobr>finally did</nobr> refuse him, that was how her good intentions in bringing him up ended… I think that is enough by way of examples.</p>"
+      },
+      "fr": {
+        "name": "Aleksandr",
+        "question": "<p>Bonjour ! Expliquez-moi, s’il vous plaît, l’expression <b>« Le chemin de l’enfer est pavé de bonnes intentions »</b>, si possible avec des exemples. Respectueusement, Aleksandr.</p>",
+        "answer": "<p>« Le chemin de l’enfer est pavé de bonnes intentions », ou « L’enfer est pavé de bonnes intentions », est, à ma connaissance, un proverbe français. <nobr>En français</nobr>, il se dit ainsi : L’enfer est pavé de bonnes intentions. Mais même si ce sont les Français qui l’ont inventé, son sens est tout à fait « international ». Il s’explique très simplement : tout ce qui semble bon ne l’est pas nécessairement. Ou, pour reprendre la sagesse de chez nous : tout ce qui brille n’est pas or.<br />\n<p> Parfois, nous croyons qu’une chose est bonne, mais elle le SEMBLE seulement, elle ne l’EST PAS. Souvenons-nous du conte bien connu de l’ours qui veillait sur le sommeil d’un paysan : voyant un moustique sur le front de son ami, il frappa si fort que celui-ci en rendit l’âme. Et pour quitter les contes, regardez toutes ces mamans qui, par grand amour, gâtent tellement leurs enfants que ceux-ci deviennent parfois de véritables suppôts de l’enfer. Pourtant, elles « ne voulaient que leur bien ». Il y a quelques mois, j’ai lu une nouvelle relatant comment un adolescent avait commandité le meurtre de sa mère. Pourquoi ? Parce qu’un jour, elle ne l’avait pas autorisé à jouer à son jeu vidéo préféré. Tout avait commencé par le désir d’une mère seule que son fils ne manque de rien ; elle ne lui refusait donc rien. Et lorsqu’elle lui opposa <nobr>tout de même</nobr> un refus, voilà comment se terminèrent ses bonnes intentions éducatives… Je crois que ces exemples suffisent.</p>"
+      }
+    },
+    "84": {
+      "en": {
+        "name": "Ivan",
+        "question": "<p><b>What is an akathist</b>?</p>",
+        "answer": "<p>‘Akathist’, translated from Greek, means ‘not seated’. In other words, it is a service during which it is customary to pray standing rather than sitting. A modern akathist consists of 12 kontakia and ikoi, read in sequence, followed by a concluding <nobr>13th</nobr> kontakion, which is read 3 times. Today, the akathist is one of the forms of devotional prayer most loved by our people. It may be read both privately (that is, at home) and in church. In church, it is often combined with a service of supplication, Vespers or the All-Night Vigil. Examples of akathists can be found<br />\n<a href=\"/libary2.html?parent=6#_subsection9\">here</a>. The popular love of akathist singing has also led people to take an interest in composing them. Consequently, quite a number of akathists have recently appeared that are poorly written or even at odds with the spirit of the Church. I would therefore advise paying attention to whether a particular akathist has the Church’s blessing.</p>"
+      },
+      "fr": {
+        "name": "Ivan",
+        "question": "<p><b>Qu’est-ce qu’un acathiste</b> ?</p>",
+        "answer": "<p>« Acathiste » signifie en grec « non assis ». Autrement dit, c’est un office pendant lequel il est d’usage de prier debout et non assis. L’acathiste moderne se compose de 12 kondakia et ikoi, lus successivement, puis d’un <nobr>13e</nobr> kondakion final, lu 3 fois. Aujourd’hui, l’acathiste est l’une des formes de prière les plus appréciées de notre peuple. Il peut être lu aussi bien en privé, c’est-à-dire chez soi, qu’à l’église. À l’église, il est souvent associé à un office de supplication, aux vêpres ou aux vigiles de toute la nuit. On peut trouver des exemples d’acathistes<br />\n<a href=\"/libary2.html?parent=6#_subsection9\">ici</a>. L’amour du peuple pour le chant des acathistes a aussi suscité le désir d’en composer. Aussi a-t-on vu paraître récemment bon nombre d’acathistes mal rédigés, voire contraires à l’esprit de l’Église. Je conseillerais donc de vérifier si tel ou tel acathiste a reçu la bénédiction de l’Église.</p>"
+      }
+    }
+  },
+  "review": {
+    "performed_by": "same Codex assistant, source-to-target reread; not a separate reviewer model",
+    "notes": [
+      "74: the malformed age separator in '18 × 21' is rendered as '18 and 21'; both ages are retained. The omitted noun after 'Мой' is read as 'my husband', as explicitly confirmed by the priest’s reply.",
+      "74: kept the priest’s distinction between working on oneself and trying to change one’s relatives; retained uncertainty, four recommendations and the concluding encouragement.",
+      "75: retained the archival reply referring the reader to an earlier question, without inventing an answer about the icon’s location.",
+      "78: preserved the priest’s qualified attribution of the proverb, the bear story as actually told, and the historical news anecdote. No fact-correction or new examples added.",
+      "84: retained the original account of the akathist’s structure, all numbers and the historical relative link. Used Orthodox liturgical terms in both languages."
+    ]
+  },
+  "source_sha256": {
+    "74": "d2ca88cac51a4865c9b4743e979f94317c17ca52bfc402e7791b324e6f51e52e",
+    "75": "684d5a01bec2389a4cdf81913f1feb188108e8e1ca017c4311f3ff9c31e8620b",
+    "78": "051f84a0d58a1bb6cf9421bc249262d8f00fd1b553b79c375d5f379436c04f18",
+    "84": "f7a14002da4be8db4a1ff4eb887dfbdf741ab5855975bf8d01e9f90fa5bf802f"
+  },
+  "validation": {
+    "public_records": 4,
+    "translated_records": 8,
+    "translated_fields": 24,
+    "originals_identical": true,
+    "unresolved_findings": 0,
+    "source_characters_including_html": 6560,
+    "target_characters_including_html": {
+      "en": 5979,
+      "fr": 6510
+    }
+  }
+}

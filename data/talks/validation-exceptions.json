@@ -1,0 +1,37 @@
+[
+  {
+    "id": "46:answer",
+    "source_hash": "f5b1475270315512272a",
+    "allowed_cyrillic": [
+      "ИНЦИ"
+    ],
+    "reason": "The reply explains this Church Slavonic inscription; replacing its actual letters would lose the object being explained."
+  },
+  {
+    "id": "222:question",
+    "source_hash": "145f2c882165a4b5de64",
+    "ignored_source_digits": [
+      "6"
+    ],
+    "reason": "The source typo ре6енка uses digit 6 instead of Cyrillic б. It is not a number; the actual age 1,5 is preserved."
+  },
+  {
+    "id": "2271:answer",
+    "source_hash": "4f5b878079e413561b53",
+    "localized_attributes": {
+      "alt": {
+        "en": "The Coronation of the Mother of God",
+        "fr": "Le Couronnement de la Mère de Dieu"
+      }
+    },
+    "reason": "Both image alternative texts were correctly translated. URLs, dimensions, other attributes and tags stay identical."
+  },
+  {
+    "id": "691:question",
+    "source_hash": "8b97a407a72f4df1d953",
+    "ignored_source_digits": [
+      "3"
+    ],
+    "reason": "Russian 3-юродная сестра means second cousin (EN), cousine issue de germains (FR), not a third-generation cousin. The digit belongs to a kinship term, not a quantity. All actual dates, ages and counts are preserved."
+  }
+]

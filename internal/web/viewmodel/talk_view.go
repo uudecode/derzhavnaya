@@ -6,11 +6,12 @@ import (
 )
 
 type QuestionView struct {
-	ID       int32
-	DataQ    time.Time
-	Name     string
-	Question template.HTML
-	Answer   template.HTML
+	ID          int32
+	DataQ       time.Time
+	Name        string
+	ContentLang string
+	Question    template.HTML
+	Answer      template.HTML
 }
 
 type TalkView struct {

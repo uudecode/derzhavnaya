@@ -27,16 +27,15 @@
                     <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-church-gold/10 pt-2">
                         <div class="flex items-center gap-2">
                             <span class="text-church-wine font-bold font-sans uppercase text-[10px] tracking-wider opacity-70">{{ T $ "talks.from"}}</span>
-                            <span class="text-gray-900 font-serif font-medium">{{.Name}}</span>
+                            <span lang="{{.ContentLang}}" class="text-gray-900 font-serif font-medium">{{.Name}}</span>
                         </div>
-                        <time class="text-[11px] text-church-wine/60 font-sans font-bold uppercase tracking-widest bg-church-wine/5 px-3 py-1 rounded-full">
+                        {{if not .DataQ.IsZero}}<time class="text-[11px] text-church-wine/60 font-sans font-bold uppercase tracking-widest bg-church-wine/5 px-3 py-1 rounded-full">
                             {{.DataQ.Format "02.01.2006"}}
-                        </time>
+                        </time>{{end}}
                     </div>
 
-                    <div class="mb-8 px-2"> <p class="text-gray-800 leading-relaxed italic font-serif text-lg border-l-2 border-church-gold/30 pl-6">
-                        <span lang="ru">«{{.Question}}»</span>
-                    </p>
+                    <div class="mb-8 px-2">
+                        <div lang="{{.ContentLang}}" class="text-gray-800 leading-relaxed italic font-serif text-lg border-l-2 border-church-gold/30 pl-6 whitespace-pre-wrap">{{.Question}}</div>
                     </div>
 
                     <div class="bg-white/60 rounded-2xl p-6 border-l-4 border-church-gold shadow-inner">
@@ -46,7 +45,7 @@
                             </div>
                             <div>
                                 <h4 class="text-church-wine font-bold text-xs uppercase tracking-widest mb-2 font-sans">{{ T $ "talks.priest_answer"}}</h4>
-                                <div lang="ru" class="text-gray-800 leading-relaxed font-serif whitespace-pre-wrap text-[17px]">{{.Answer}}</div>
+                                <div lang="{{.ContentLang}}" class="text-gray-800 leading-relaxed font-serif whitespace-pre-wrap text-[17px]">{{.Answer}}</div>
                             </div>
                         </div>
                     </div>

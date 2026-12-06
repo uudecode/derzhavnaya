@@ -47,20 +47,19 @@ ORDER BY position ASC;
 -- name: DeleteSession :exec
 DELETE FROM  web.sessions WHERE id = $1;
 
--- name: GetAnsweredQuestionsFirstPage :many
-SELECT *
-FROM public.hram_talk
-WHERE flag = 1
-ORDER BY data_a DESC, id DESC
-LIMIT $1;
-
--- name: GetAnsweredQuestionsPaginated :many
-SELECT *
-FROM public.hram_talk
-WHERE flag = 1
-  AND (data_a, id) < (@last_date::date, @last_id::int)
-ORDER BY data_a DESC, id DESC
-LIMIT @page_limit::int;
+-- name: ListAnsweredQuestions :many
+SELECT q.id,q.data_q,COALESCE(q.data_a,q.data_q,DATE '0001-01-01')::date AS sort_date,
+       COALESCE(t.name,q.name)::text AS name,
+       COALESCE(t.question,q.question)::text AS question,
+       COALESCE(t.answer,q.answer)::text AS answer,
+       CASE WHEN t.talk_id IS NOT NULL THEN @locale::text ELSE 'ru' END::text AS content_lang
+FROM public.hram_talk q
+LEFT JOIN web.talk_translation t ON t.talk_id=q.id AND t.locale= @locale
+  AND ROW(t.source_name,t.source_question,t.source_answer)=ROW(q.name,q.question,q.answer)
+WHERE q.flag=1
+  AND (@last_id::integer=0 OR (COALESCE(q.data_a,q.data_q,DATE '0001-01-01'),q.id) < (@last_date::date,@last_id::integer))
+ORDER BY COALESCE(q.data_a,q.data_q,DATE '0001-01-01') DESC,q.id DESC
+LIMIT @page_limit::integer;
 
 -- name: GetTranslation :one
 SELECT *
@@ -184,7 +183,15 @@ LEFT JOIN web.library_subsection_translation ct ON ct.subsection_id=c.id AND ct.
 WHERE e.document_code= @code ORDER BY s.id,c.id;
 
 -- name: GetPublishedQuestion :one
-SELECT id,data_q,name,question,answer FROM public.hram_talk WHERE id= @id AND flag=1;
+SELECT q.id,q.data_q,COALESCE(q.data_a,q.data_q,DATE '0001-01-01')::date AS sort_date,
+       COALESCE(t.name,q.name)::text AS name,
+       COALESCE(t.question,q.question)::text AS question,
+       COALESCE(t.answer,q.answer)::text AS answer,
+       CASE WHEN t.talk_id IS NOT NULL THEN @locale::text ELSE 'ru' END::text AS content_lang
+FROM public.hram_talk q
+LEFT JOIN web.talk_translation t ON t.talk_id=q.id AND t.locale= @locale
+  AND ROW(t.source_name,t.source_question,t.source_answer)=ROW(q.name,q.question,q.answer)
+WHERE q.id= @id AND q.flag=1;
 
 -- name: ListPrayerLists :many
 SELECT * FROM web.prayer_list ORDER BY CASE kind WHEN 'living' THEN 0 ELSE 1 END;

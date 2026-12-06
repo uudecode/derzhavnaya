@@ -1,0 +1,15 @@
+{
+  "public_records": 768,
+  "translated_records": 1536,
+  "translated_fields": 4576,
+  "originals_identical": true,
+  "unresolved_findings": 0,
+  "database": "derzhavnaya",
+  "date": "2026-12-06",
+  "exact_database_readback": true,
+  "original_records_unchanged": 3449,
+  "rows_per_locale": 768,
+  "remaining_records": 2681,
+  "query_fallback_verified": true,
+  "deployed_website_code_updated": false
+}

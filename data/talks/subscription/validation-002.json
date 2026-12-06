@@ -1,0 +1,19 @@
+{
+  "public_records": 768,
+  "translated_records": 1536,
+  "translated_fields": 4576,
+  "originals_identical": true,
+  "unresolved_findings": 0,
+  "new_records": 40,
+  "new_subset": {
+    "public_records": 40,
+    "translated_records": 80,
+    "translated_fields": 240,
+    "originals_identical": true,
+    "unresolved_findings": 0
+  },
+  "previous_records_unchanged": true,
+  "exact_requested_ids": true,
+  "idempotent_merge": true,
+  "kinship_exception_rejects_changed_age": true
+}

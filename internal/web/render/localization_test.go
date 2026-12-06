@@ -111,10 +111,10 @@ func TestEmptyMenuAndOriginalQuestion(t *testing.T) {
 	out := httptest.NewRecorder()
 	engine.Render(out, "talks.html", viewmodel.PageContainer{
 		Base: viewmodel.BaseData{CurrentLang: "en"},
-		Page: viewmodel.TalkView{Talks: []viewmodel.QuestionView{{Question: "Вопрос", Answer: "Ответ"}}},
+		Page: viewmodel.TalkView{Talks: []viewmodel.QuestionView{{Question: "Вопрос", Answer: "Ответ", ContentLang: "ru"}}},
 	})
 	body := out.Body.String()
-	if out.Code != 200 || !strings.Contains(body, "The menu is temporarily empty") || !strings.Contains(body, `<span lang="ru">«Вопрос»</span>`) || !strings.Contains(body, ">Ответ</div>") {
+	if out.Code != 200 || !strings.Contains(body, "The menu is temporarily empty") || !strings.Contains(body, `<div lang="ru" class="text-gray-800 leading-relaxed italic`) || !strings.Contains(body, ">Ответ</div>") {
 		t.Fatalf("fallback content did not render: %s", body)
 	}
 	if len(dictionary.missing) != 0 {

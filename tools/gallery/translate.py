@@ -163,10 +163,18 @@ def call(args, model, system, content, path):
     bootstrap='import base64;exec(base64.b64decode("'+base64.b64encode(REMOTE.encode()).decode()+'"))'
     for attempt in range(3):
         process=subprocess.run(['ssh','-o','BatchMode=yes','-o','ConnectTimeout=15',args.ssh,'python3 -c '+"'"+bootstrap+"'"],input=json.dumps(envelope),capture_output=True,text=True,encoding='utf-8',timeout=470)
-        if process.returncode:raise RuntimeError('SSH bridge failed (no credentials returned)')
+        if process.returncode:
+            if attempt < 2:
+                time.sleep(2*(attempt+1))
+                continue
+            raise RuntimeError('SSH bridge failed (no credentials returned)')
         response=json.loads(process.stdout)
         if 'error' not in response:break
         error=response['error']
+        # A billing failure is not a transient rate limit. Repeating the same
+        # request cannot repair the account balance.
+        if error.get('status') == 429 and any(term in error.get('message','').lower() for term in ('no credits remaining', 'insufficient_quota')):
+            raise RuntimeError(json.dumps(error))
         if error.get('status') not in (429,500,502,503,504) or attempt==2:raise RuntimeError(json.dumps(error))
         time.sleep(10*(attempt+1))
     choice=response['choices'][0]

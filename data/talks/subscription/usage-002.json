@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-06",
+  "batches": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "sourceRecords": 40,
+  "sourceCharactersIncludingHTML": 79233,
+  "targetLanguages": [
+    "en",
+    "fr"
+  ],
+  "translatedFromScratchInCodex": 3,
+  "previouslyPaidDraftsComparedAndReviewedInCodex": 37,
+  "externalModelAPICalls": 0,
+  "databaseWrites": 0,
+  "measurement": {
+    "beforeUsedPercent": 18,
+    "afterUsedPercent": 19,
+    "windowDurationMins": 10080,
+    "resetsAt": 1796888578,
+    "note": "Account-wide rounded integer percentages, not per-task token billing. This batch mostly reused existing API drafts, with full source-to-target review in Codex; it does not establish cost for 40 new translations."
+  }
+}

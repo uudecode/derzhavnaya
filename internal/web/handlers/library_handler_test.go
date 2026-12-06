@@ -305,11 +305,11 @@ func TestLibraryTranslatedReaderAndRussianFallback(t *testing.T) {
 
 type publishedFixture struct{}
 
-func (publishedFixture) GetPublishedQuestion(_ context.Context, id int32) (db.GetPublishedQuestionRow, error) {
-	if id != 108 {
+func (publishedFixture) GetPublishedQuestion(_ context.Context, p db.GetPublishedQuestionParams) (db.GetPublishedQuestionRow, error) {
+	if p.ID != 108 {
 		return db.GetPublishedQuestionRow{}, pgx.ErrNoRows
 	}
-	return db.GetPublishedQuestionRow{ID: id, Question: "Question", Answer: `Answer<script>bad()</script>`}, nil
+	return db.GetPublishedQuestionRow{ID: p.ID, Question: "Question", Answer: `Answer<script>bad()</script>`}, nil
 }
 func TestPublishedQuestionPermalink(t *testing.T) {
 	trans := translator.NewTranslator(nil)

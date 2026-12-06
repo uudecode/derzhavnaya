@@ -1,0 +1,141 @@
+{
+  "batch": 3,
+  "method": "Previously paid API draft reused; personally compared with Russian and reviewed in Codex; no new API calls",
+  "record_ids": [
+    639,
+    640,
+    641,
+    642
+  ],
+  "translations": {
+    "639": {
+      "en": {
+        "name": "Dmitry",
+        "question": "<p>Hello, Father!<br />\nPlease tell me, <b>should I make the sign of the cross when I walk (or drive) past an Orthodox church that has been out of use (desecrated) since Soviet times?</b><br />\nRespectfully, Dmitry.</p>",
+        "answer": "<p>A holy place that has been desecrated is still a holy place. So you can… but I wouldn’t put the question quite that way. Nowadays, making the sign of the cross often starts to turn into a kind of religious ritual, yet the sign of the cross itself is not the starting point but something that follows from prayer: an Orthodox Christian prays and feels the need to cross himself as a result. So I would put it this way: you can say a prayer and make the sign of the cross.</p>"
+      },
+      "fr": {
+        "name": "Dmitry",
+        "question": "<p>Bonjour, mon père !<br />\nDites-moi, s’il vous plaît, <b>faut-il faire le signe de croix quand on passe (à pied ou en voiture) devant une église orthodoxe désaffectée (profanée) depuis l’époque soviétique ?</b><br />\nRespectueusement, Dmitry.</p>",
+        "answer": "<p>Un lieu saint profané reste un lieu saint. On peut donc le faire… seulement, je ne poserais pas la question ainsi. Aujourd’hui, faire le signe de croix tend souvent à devenir une sorte de rituel religieux. Or le signe de croix n’est pas à la base de la prière, il en découle : le chrétien orthodoxe prie et éprouve de ce fait le besoin de se signer. Je dirais donc ceci : on peut prier en faisant le signe de croix.</p>"
+      }
+    },
+    "640": {
+      "en": {
+        "name": "Maria",
+        "question": "<p>Father, bless! Do you happen to know of any Orthodox preschools in our city?</p>",
+        "answer": "<p>May God bless you, Maria!<br />\nI don’t recall any preschools that are specifically <i>Orthodox</i>.</p>"
+      },
+      "fr": {
+        "name": "Maria",
+        "question": "<p>Mon père, bénissez ! Connaîtriez-vous des écoles maternelles orthodoxes dans notre ville ?</p>",
+        "answer": "<p>Que Dieu vous bénisse, Maria !<br />\nJe ne me souviens pas d’écoles maternelles spécifiquement <i>orthodoxes</i>.</p>"
+      }
+    },
+    "641": {
+      "en": {
+        "name": "Rufina",
+        "question": "<p>Hello, dear Father Dimitry! Please tell me <b>where I can find the original icons of the “Unfading Flower,” the “Vsepravitsa Mother of God,” and “Unexpected Joy”</b>. I live in Moscow. With my deepest gratitude to you</p>",
+        "answer": "<p>Dear Rufina!<br />\nAs far as I know, the original icons of the Mother of God known as the “Unfading Flower” and “Unexpected Joy” are not in Moscow; there are only copies. And this is the very first time I’ve heard of an icon called the “Vsepravitsa Mother of God” (perhaps you mean the “Queen of All”?).</p>"
+      },
+      "fr": {
+        "name": "Rufina",
+        "question": "<p>Bonjour, cher père Dimitry ! Pourriez-vous me dire, s’il vous plaît, <b>où l’on peut trouver les originaux des icônes « Fleur qui ne se fane pas », « Mère de Dieu Vsepravitsa » et « Joie inattendue »</b> ? J’habite à Moscou. Avec toute ma gratitude</p>",
+        "answer": "<p>Chère Rufina !<br />\nÀ ma connaissance, les originaux des icônes de la Mère de Dieu « Fleur qui ne se fane pas » et « Joie inattendue » ne se trouvent pas à Moscou ; il n’y en a que des copies. Quant à l’icône appelée « Mère de Dieu Vsepravitsa », c’est la toute première fois que j’en entends parler (peut-être s’agit-il de la « Reine de tous » ?).</p>"
+      }
+    },
+    "642": {
+      "en": {
+        "name": "Natalia",
+        "question": "<p>Father Dmitry, I’m baptized, but my husband isn’t, and he considered himself an atheist. <b>I have several terrible sins on my conscience, the worst of them an abortion</b>. My child was 3 weeks and 5 days old. Now I don’t know how to bury him. <b>Can I go to confession</b> if the bleeding hasn’t stopped completely yet? <b>Does my husband have a chance of salvation</b> if he gets baptized and comes to believe in God? <b>How can I raise my daughter in the Orthodox faith with such a terrible sin on my conscience?</b> Right now I’m afraid to go near her. I’m afraid of defiling her, and I don’t know how to go on living.</p>",
+        "answer": "<p>Hello, Natalia.<br />\nThere is always a chance of salvation, at least as long as a person is making <nobr>some</nobr> effort to fight and resist their sins. Of course, murder is one of the gravest sins, but the Lord has shown mercy even to murderers who truly repent. Don’t forget that.<br />\nAre you afraid to go near your daughter? You’re right to be afraid. When you are caught in a web of sins, you really can defile another person, whether it’s your daughter or someone else. But would simply “bolting” from her be any better?…<br />\nIt would be better for you to change, to become a different person in how you relate to the sins you committed: they were yours, but now they are no longer yours; they are alien to you, even if their consequences, the wounds they left, still hurt in your soul. And the very word for repentance <nobr>in Greek</nobr> means precisely a radical change in a person. Change so that instead of defiling your daughter, you help her avoid the mistakes, the crimes, that you committed. Repent. Repent in such a way as to root out the seed of sin and begin to live as a new person.<br />\nAs for whether you can go to confession in your case, in an emergency (because of a serious illness, for example), confession is possible regardless of any conditions. Just try to make sure that the priest you go to for confession has time to talk with you (for example, it would be better not to go in the morning before the Liturgy, when confession is usually heard in preparation for Communion, so the priest has to finish hearing the confessions of everyone who wishes to receive Communion by a certain point).<br />\nYour husband also has a chance, under the conditions you mentioned. But first you need to get firmly on your feet spiritually; then you will be able to look after him properly as well. Otherwise, it is hard to expect good results.<br />\nMay God help you, Natalia, to learn from your experience, bitter though it may be, while striving henceforth to guard both yourself and others against tasting sin.</p>"
+      },
+      "fr": {
+        "name": "Natalia",
+        "question": "<p>Père Dmitry, je suis baptisée, mais mon mari ne l’est pas, et il se considérait comme athée. <b>J’ai plusieurs péchés terribles sur la conscience, dont le pire est un avortement</b>. Mon enfant avait 3 semaines et 5 jours. Maintenant, je ne sais pas comment l’enterrer. <b>Puis-je aller me confesser</b> si les saignements n’ont pas encore complètement cessé ? <b>Mon mari a-t-il une chance d’être sauvé</b> s’il se fait baptiser et en vient à croire en Dieu ? <b>Comment élever ma fille dans la foi orthodoxe alors que je porte un péché aussi terrible ?</b> En ce moment, j’ai peur de m’approcher d’elle. J’ai peur de la souiller et je ne sais pas comment continuer à vivre.</p>",
+        "answer": "<p>Bonjour, Natalia.<br />\nIl y a toujours une chance d’être sauvé, du moins tant qu’on essaie <nobr>tant bien que mal</nobr> de lutter contre ses péchés et de leur résister. Bien sûr, le meurtre est l’un des péchés les plus graves, mais le Seigneur a fait miséricorde même à des meurtriers qui se repentaient sincèrement. Ne l’oubliez pas.<br />\nVous avez peur de vous approcher de votre fille ? Vous avez raison d’avoir peur. Quand on est prise dans le filet de ses péchés, on peut effectivement souiller quelqu’un, que ce soit sa fille ou une autre personne. Mais serait-ce mieux de simplement « prendre la fuite » devant elle ?…<br />\nMieux vaut changer, devenir autre dans votre rapport aux péchés que vous avez commis : ils étaient les vôtres, mais maintenant ils ne le sont plus, ils vous sont étrangers, même si leurs conséquences, les blessures qu’ils ont laissées, vous font toujours mal dans l’âme. Et le mot même de repentir, <nobr>en grec</nobr>, signifie précisément un changement radical de la personne. Changez de manière à ne pas souiller votre fille, mais à l’aider à éviter les erreurs, les crimes que vous avez commis. Repentez-vous. Repentez-vous de façon à extirper la semence du péché et à commencer à vivre en personne nouvelle.<br />\nQuant à la possibilité de vous confesser dans votre cas, en cas d’urgence (en raison d’une maladie grave, par exemple), la confession est possible quelles que soient les conditions. Veillez seulement à ce que le prêtre auprès duquel vous irez vous confesser ait le temps de parler avec vous (par exemple, mieux vaut ne pas y aller le matin avant la Liturgie, lorsque la confession se fait le plus souvent en vue de la communion et que le prêtre doit donc avoir entendu, avant un certain moment, tous ceux qui souhaitent communier).<br />\nVotre mari a lui aussi une chance, aux conditions que vous avez indiquées. Mais il vous faut d’abord vous tenir vous-même solidement sur vos pieds sur le plan spirituel ; alors vous pourrez aussi vous occuper de lui comme il convient. Sinon, il est difficile d’attendre de bons résultats.<br />\nQue Dieu vous aide, Natalia, à tirer des leçons de votre expérience, si amère soit-elle, en vous efforçant désormais de vous garder vous-même et de garder les autres de goûter au péché.</p>"
+      }
+    }
+  },
+  "source_sha256": {
+    "639": "0634263228d13dd9cdd0a1468cad3940397795abf0fcb9dbd905ac6bf491fc47",
+    "640": "d1e93a478c9571b70645304343fe05211f718f934dfa4e6dd722b8d161b89e36",
+    "641": "e8966f06d0269da1e155a0f0a757d303adcb7131c021c5fba79d28a2eb2a761c",
+    "642": "1b34ffd799149bde051c52dfe6a99bf2346ab0434237af3631f5b928d8205e90"
+  },
+  "draft_provenance": {
+    "639:name": {
+      "file": "107.draft.json",
+      "signature": "a489a3c113f7291203f87846851f9434df26a897d324e94bea947cb358bd58a2",
+      "model": "gpt-6.2-sol"
+    },
+    "639:question": {
+      "file": "107.draft.json",
+      "signature": "a489a3c113f7291203f87846851f9434df26a897d324e94bea947cb358bd58a2",
+      "model": "gpt-6.2-sol"
+    },
+    "639:answer": {
+      "file": "107.draft.json",
+      "signature": "a489a3c113f7291203f87846851f9434df26a897d324e94bea947cb358bd58a2",
+      "model": "gpt-6.2-sol"
+    },
+    "640:name": {
+      "file": "107.draft.json",
+      "signature": "a489a3c113f7291203f87846851f9434df26a897d324e94bea947cb358bd58a2",
+      "model": "gpt-6.2-sol"
+    },
+    "640:question": {
+      "file": "107.draft.json",
+      "signature": "a489a3c113f7291203f87846851f9434df26a897d324e94bea947cb358bd58a2",
+      "model": "gpt-6.2-sol"
+    },
+    "640:answer": {
+      "file": "107.draft.json",
+      "signature": "a489a3c113f7291203f87846851f9434df26a897d324e94bea947cb358bd58a2",
+      "model": "gpt-6.2-sol"
+    },
+    "641:name": {
+      "file": "107.draft.json",
+      "signature": "a489a3c113f7291203f87846851f9434df26a897d324e94bea947cb358bd58a2",
+      "model": "gpt-6.2-sol"
+    },
+    "641:question": {
+      "file": "107.draft.json",
+      "signature": "a489a3c113f7291203f87846851f9434df26a897d324e94bea947cb358bd58a2",
+      "model": "gpt-6.2-sol"
+    },
+    "641:answer": {
+      "file": "107.draft.json",
+      "signature": "a489a3c113f7291203f87846851f9434df26a897d324e94bea947cb358bd58a2",
+      "model": "gpt-6.2-sol"
+    },
+    "642:name": {
+      "file": "107.draft.json",
+      "signature": "a489a3c113f7291203f87846851f9434df26a897d324e94bea947cb358bd58a2",
+      "model": "gpt-6.2-sol"
+    },
+    "642:question": {
+      "file": "107.draft.json",
+      "signature": "a489a3c113f7291203f87846851f9434df26a897d324e94bea947cb358bd58a2",
+      "model": "gpt-6.2-sol"
+    },
+    "642:answer": {
+      "file": "107.draft.json",
+      "signature": "a489a3c113f7291203f87846851f9434df26a897d324e94bea947cb358bd58a2",
+      "model": "gpt-6.2-sol"
+    }
+  },
+  "review": {
+    "performed_by": "Codex assistant; same-assistant review, not an independent API reviewer",
+    "notes": [
+      "Compared every EN/FR question and answer with Russian. Preserved qualified claims, uncertain icon name Vsepravitsa, and distinction between prayer and crossing oneself. Record 642 preserves the historical authorial religious claims and conditions without adding advice. No corrections needed."
+    ]
+  },
+  "validation": {
+    "public_records": 4,
+    "translated_records": 8,
+    "translated_fields": 24,
+    "originals_identical": true,
+    "unresolved_findings": 0
+  }
+}

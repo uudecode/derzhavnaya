@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-06",
+  "batch": 1,
+  "sourceRecords": 4,
+  "sourceCharactersIncludingHTML": 6560,
+  "targetLanguages": [
+    "en",
+    "fr"
+  ],
+  "externalModelAPICalls": 0,
+  "measurement": {
+    "beforeUsedPercent": 17,
+    "afterUsedPercent": 18,
+    "windowDurationMins": 10080,
+    "resetsAt": 1796888578,
+    "note": "Account-wide integer percentages, not a per-task token meter; initial read taken after selecting source records."
+  }
+}

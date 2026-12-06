@@ -96,87 +96,6 @@ func (q *Queries) GetActiveMenuItems(ctx context.Context) ([]WebMenuItem, error)
 	return items, nil
 }
 
-const getAnsweredQuestionsFirstPage = `-- name: GetAnsweredQuestionsFirstPage :many
-SELECT id, data_q, name, email, question, answer, data_a, flag
-FROM public.hram_talk
-WHERE flag = 1
-ORDER BY data_a DESC, id DESC
-LIMIT $1
-`
-
-func (q *Queries) GetAnsweredQuestionsFirstPage(ctx context.Context, limit int32) ([]HramTalk, error) {
-	rows, err := q.db.Query(ctx, getAnsweredQuestionsFirstPage, limit)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	var items []HramTalk
-	for rows.Next() {
-		var i HramTalk
-		if err := rows.Scan(
-			&i.ID,
-			&i.DataQ,
-			&i.Name,
-			&i.Email,
-			&i.Question,
-			&i.Answer,
-			&i.DataA,
-			&i.Flag,
-		); err != nil {
-			return nil, err
-		}
-		items = append(items, i)
-	}
-	if err := rows.Err(); err != nil {
-		return nil, err
-	}
-	return items, nil
-}
-
-const getAnsweredQuestionsPaginated = `-- name: GetAnsweredQuestionsPaginated :many
-SELECT id, data_q, name, email, question, answer, data_a, flag
-FROM public.hram_talk
-WHERE flag = 1
-  AND (data_a, id) < ($1::date, $2::int)
-ORDER BY data_a DESC, id DESC
-LIMIT $3::int
-`
-
-type GetAnsweredQuestionsPaginatedParams struct {
-	LastDate  pgtype.Date
-	LastID    int32
-	PageLimit int32
-}
-
-func (q *Queries) GetAnsweredQuestionsPaginated(ctx context.Context, arg GetAnsweredQuestionsPaginatedParams) ([]HramTalk, error) {
-	rows, err := q.db.Query(ctx, getAnsweredQuestionsPaginated, arg.LastDate, arg.LastID, arg.PageLimit)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	var items []HramTalk
-	for rows.Next() {
-		var i HramTalk
-		if err := rows.Scan(
-			&i.ID,
-			&i.DataQ,
-			&i.Name,
-			&i.Email,
-			&i.Question,
-			&i.Answer,
-			&i.DataA,
-			&i.Flag,
-		); err != nil {
-			return nil, err
-		}
-		items = append(items, i)
-	}
-	if err := rows.Err(); err != nil {
-		return nil, err
-	}
-	return items, nil
-}
-
 const getEnglishGlossary = `-- name: GetEnglishGlossary :many
 SELECT category, ru_term, en_trans
   FROM web.glossary
@@ -425,26 +344,43 @@ func (q *Queries) GetLibraryDocumentTrail(ctx context.Context, arg GetLibraryDoc
 }
 
 const getPublishedQuestion = `-- name: GetPublishedQuestion :one
-SELECT id,data_q,name,question,answer FROM public.hram_talk WHERE id= $1 AND flag=1
+SELECT q.id,q.data_q,COALESCE(q.data_a,q.data_q,DATE '0001-01-01')::date AS sort_date,
+       COALESCE(t.name,q.name)::text AS name,
+       COALESCE(t.question,q.question)::text AS question,
+       COALESCE(t.answer,q.answer)::text AS answer,
+       CASE WHEN t.talk_id IS NOT NULL THEN $1::text ELSE 'ru' END::text AS content_lang
+FROM public.hram_talk q
+LEFT JOIN web.talk_translation t ON t.talk_id=q.id AND t.locale= $1
+  AND ROW(t.source_name,t.source_question,t.source_answer)=ROW(q.name,q.question,q.answer)
+WHERE q.id= $2 AND q.flag=1
 `
 
-type GetPublishedQuestionRow struct {
-	ID       int32
-	DataQ    pgtype.Date
-	Name     string
-	Question string
-	Answer   string
+type GetPublishedQuestionParams struct {
+	Locale string
+	ID     int32
 }
 
-func (q *Queries) GetPublishedQuestion(ctx context.Context, id int32) (GetPublishedQuestionRow, error) {
-	row := q.db.QueryRow(ctx, getPublishedQuestion, id)
+type GetPublishedQuestionRow struct {
+	ID          int32
+	DataQ       pgtype.Date
+	SortDate    pgtype.Date
+	Name        string
+	Question    string
+	Answer      string
+	ContentLang string
+}
+
+func (q *Queries) GetPublishedQuestion(ctx context.Context, arg GetPublishedQuestionParams) (GetPublishedQuestionRow, error) {
+	row := q.db.QueryRow(ctx, getPublishedQuestion, arg.Locale, arg.ID)
 	var i GetPublishedQuestionRow
 	err := row.Scan(
 		&i.ID,
 		&i.DataQ,
+		&i.SortDate,
 		&i.Name,
 		&i.Question,
 		&i.Answer,
+		&i.ContentLang,
 	)
 	return i, err
 }
@@ -512,6 +448,71 @@ func (q *Queries) GetUserBySessionID(ctx context.Context, id string) (WebUser, e
 		&i.CreatedAt,
 	)
 	return i, err
+}
+
+const listAnsweredQuestions = `-- name: ListAnsweredQuestions :many
+SELECT q.id,q.data_q,COALESCE(q.data_a,q.data_q,DATE '0001-01-01')::date AS sort_date,
+       COALESCE(t.name,q.name)::text AS name,
+       COALESCE(t.question,q.question)::text AS question,
+       COALESCE(t.answer,q.answer)::text AS answer,
+       CASE WHEN t.talk_id IS NOT NULL THEN $1::text ELSE 'ru' END::text AS content_lang
+FROM public.hram_talk q
+LEFT JOIN web.talk_translation t ON t.talk_id=q.id AND t.locale= $1
+  AND ROW(t.source_name,t.source_question,t.source_answer)=ROW(q.name,q.question,q.answer)
+WHERE q.flag=1
+  AND ($2::integer=0 OR (COALESCE(q.data_a,q.data_q,DATE '0001-01-01'),q.id) < ($3::date,$2::integer))
+ORDER BY COALESCE(q.data_a,q.data_q,DATE '0001-01-01') DESC,q.id DESC
+LIMIT $4::integer
+`
+
+type ListAnsweredQuestionsParams struct {
+	Locale    string
+	LastID    int32
+	LastDate  pgtype.Date
+	PageLimit int32
+}
+
+type ListAnsweredQuestionsRow struct {
+	ID          int32
+	DataQ       pgtype.Date
+	SortDate    pgtype.Date
+	Name        string
+	Question    string
+	Answer      string
+	ContentLang string
+}
+
+func (q *Queries) ListAnsweredQuestions(ctx context.Context, arg ListAnsweredQuestionsParams) ([]ListAnsweredQuestionsRow, error) {
+	rows, err := q.db.Query(ctx, listAnsweredQuestions,
+		arg.Locale,
+		arg.LastID,
+		arg.LastDate,
+		arg.PageLimit,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListAnsweredQuestionsRow
+	for rows.Next() {
+		var i ListAnsweredQuestionsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.DataQ,
+			&i.SortDate,
+			&i.Name,
+			&i.Question,
+			&i.Answer,
+			&i.ContentLang,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const listGalleryCategories = `-- name: ListGalleryCategories :many

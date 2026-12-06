@@ -288,6 +288,17 @@ type WebSession struct {
 	CreatedAt time.Time
 }
 
+type WebTalkTranslation struct {
+	TalkID         int32
+	Locale         string
+	SourceName     string
+	SourceQuestion string
+	SourceAnswer   string
+	Name           string
+	Question       string
+	Answer         string
+}
+
 type WebTranslation struct {
 	ID    int32
 	Key   string
