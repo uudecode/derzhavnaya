@@ -40,10 +40,13 @@
 {{define "menu"}}
 <ul class="flex flex-col gap-1 font-sans uppercase tracking-wider text-sm relative h-auto">
     {{$current := .Base.CurrentPath}}
+    {{$activeMenu := .Base.ActiveMenuURL}}
     {{range .Base.MenuItems}}
     {{$isActive := or (eq .Url $current) (and (ne .Url "/") (hasPrefix $current .Url))}}
+    {{if $activeMenu}}{{$isActive = eq .Url $activeMenu}}{{end}}
     <li>
         <a href="{{.Url}}"
+           {{if $isActive}}aria-current="page"{{end}}
            class="flex items-center p-3 rounded-lg transition-all
            {{if $isActive}}
                 bg-church-wine text-white shadow-md

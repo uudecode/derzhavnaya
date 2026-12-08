@@ -19,3 +19,11 @@ type LibraryView struct {
 	Items                                                        []LibraryItem
 	Body, Header, Footer                                         template.HTML
 }
+
+// ActiveMenuURL follows the content section even when its URL is under /lib.
+func (v LibraryView) ActiveMenuURL() string {
+	if v.SectionID == 13 {
+		return "/thoughts"
+	}
+	return "/lib"
+}

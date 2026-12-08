@@ -213,6 +213,7 @@ func (h *LibraryHandler) Article(w http.ResponseWriter, r *http.Request) {
 	}
 	if len(trail) > 0 {
 		t := trail[0]
+		v.SectionID, v.SubsectionID = t.SectionID, t.SubsectionID
 		v.Trail = []viewmodel.LibraryLink{{Title: t.SectionTitle, Lang: t.SectionLang, URL: librarySectionURL(t.SectionID)}, {Title: t.SubsectionTitle, Lang: t.SubsectionLang, URL: librarySubsectionURL(t.SectionID, t.SubsectionID)}}
 	}
 	h.RenderPage(w, r, "library.html", v)

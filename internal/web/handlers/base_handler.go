@@ -31,6 +31,10 @@ func (h *BaseHandler) RenderPage(w http.ResponseWriter, r *http.Request, templat
 		r.URL.Path,
 	)
 
+	if navigation, ok := pageVM.(interface{ ActiveMenuURL() string }); ok {
+		base.ActiveMenuURL = navigation.ActiveMenuURL()
+	}
+
 	data := viewmodel.PageContainer{
 		Base: base,
 		Page: pageVM,

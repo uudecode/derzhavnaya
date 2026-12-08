@@ -165,6 +165,7 @@ func libraryTestRouter(t *testing.T) (*chi.Mux, *libraryArchive) {
 	r.Use(func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			menu := []models.MenuItem{{Label: "menu.item.home", Url: "/", Icon: "🏠"}, {Label: "menu.item.news", Url: "/news", Icon: "📰"}, {Label: "menu.item.lib", Url: "/lib", Icon: "📖"}, {Label: "menu.item.gallery", Url: "/gallery", Icon: "📸"}}
+			menu = append(menu, models.MenuItem{Label: "menu.item.thoughts", Url: "/thoughts", Icon: "📜"})
 			next.ServeHTTP(w, r.WithContext(context.WithValue(r.Context(), types.MenuKey, menu)))
 		})
 	})
@@ -175,11 +176,20 @@ func libraryTestRouter(t *testing.T) (*chi.Mux, *libraryArchive) {
 func TestLibraryArchive(t *testing.T) {
 	r, a := libraryTestRouter(t)
 	paths := []string{"/lib", "/lib?q=" + url.QueryEscape("литургия")}
+	thoughtPaths := map[string]bool{librarySectionURL(13): true}
 	for _, s := range a.Sections {
 		paths = append(paths, librarySectionURL(s.ID))
 	}
 	for _, s := range a.Subsections {
 		paths = append(paths, librarySubsectionURL(s.SectionID, s.ID))
+		if s.SectionID == 13 {
+			thoughtPaths[librarySubsectionURL(s.SectionID, s.ID)] = true
+			for _, entry := range a.Entries {
+				if entry.SubsectionID == s.ID && entry.DocumentCode != "" {
+					thoughtPaths["/lib/read/"+entry.DocumentCode] = true
+				}
+			}
+		}
 	}
 	for _, d := range a.Documents {
 		paths = append(paths, "/lib/read/"+d.Code)
@@ -192,6 +202,14 @@ func TestLibraryArchive(t *testing.T) {
 			r.ServeHTTP(w, req)
 			if w.Code != 200 || strings.Contains(w.Body.String(), "ZgotmplZ") || strings.Contains(w.Body.String(), "<script>") {
 				t.Fatalf("failed %s %s: %d", lang, path, w.Code)
+			}
+			active := regexp.MustCompile(`<a href="([^"]+)"\s+aria-current="page"`).FindAllStringSubmatch(w.Body.String(), -1)
+			wantMenu := "/lib"
+			if thoughtPaths[path] {
+				wantMenu = "/thoughts"
+			}
+			if len(active) != 1 || active[0][1] != wantMenu {
+				t.Fatalf("%s %s: active menu %v, want %s", lang, path, active, wantMenu)
 			}
 			if root := os.Getenv("LIBRARY_PREVIEW_DIR"); root != "" {
 				dir := filepath.Join(root, lang)
