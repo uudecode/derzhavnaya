@@ -204,7 +204,7 @@ func (h *LibraryHandler) Article(w http.ResponseWriter, r *http.Request) {
 		h.libraryError(w, err)
 		return
 	}
-	v := viewmodel.LibraryView{Title: doc.Title, TitleLang: doc.ContentLang, ContentLang: doc.ContentLang, TranslationNote: doc.TranslationNote, Reader: true, RussianNotice: lang != "ru" && doc.ContentLang == "ru", SourceURL: newsLink("/"+doc.SourcePath, nil)}
+	v := viewmodel.LibraryView{Title: doc.Title, TitleLang: doc.ContentLang, ContentLang: doc.ContentLang, TranslationNote: doc.TranslationNote, Reader: true, RussianNotice: lang != "ru" && doc.ContentLang == "ru"}
 	v.Body, v.Contents = libraryArticle(doc.Body)
 	trail, err := h.Store.GetLibraryDocumentTrail(r.Context(), db.GetLibraryDocumentTrailParams{Code: pgtype.Text{String: code, Valid: true}, Locale: lang})
 	if err != nil {

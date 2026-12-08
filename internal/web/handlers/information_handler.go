@@ -57,7 +57,7 @@ func (h *InformationHandler) Page(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Internal Server Error", 500)
 		return
 	}
-	v := viewmodel.InformationView{Title: page.Title, ContentLang: page.ContentLang, Section: page.Section, SourceURL: "https://derzhavnaya.spb.ru/" + page.SourcePath, Translated: page.ContentLang != "ru"}
+	v := viewmodel.InformationView{Title: page.Title, ContentLang: page.ContentLang, Section: page.Section, Translated: page.ContentLang != "ru"}
 	v.Body, v.Contents = libraryArticle(page.Body)
 	if page.Path != "/"+page.Section {
 		v.Trail = append(v.Trail, viewmodel.LibraryLink{Title: h.T(r, "menu.item."+page.Section), URL: "/" + page.Section})

@@ -11,13 +11,13 @@ type LibraryItem struct {
 	Title, URL, Kind, Format, Size, Excerpt, SubsectionTitle, SubsectionURL string
 }
 type LibraryView struct {
-	TitleLang, ContentLang, TranslationNote                      string
-	Title, Search, SearchAction, PreviousURL, NextURL, SourceURL string
-	SectionID, SubsectionID                                      int32
-	Root, Reader, RussianNotice                                  bool
-	Sections, Subsections, Trail, Contents                       []LibraryLink
-	Items                                                        []LibraryItem
-	Body, Header, Footer                                         template.HTML
+	TitleLang, ContentLang, TranslationNote           string
+	Title, Search, SearchAction, PreviousURL, NextURL string
+	SectionID, SubsectionID                           int32
+	Root, Reader, RussianNotice                       bool
+	Sections, Subsections, Trail, Contents            []LibraryLink
+	Items                                             []LibraryItem
+	Body, Header, Footer                              template.HTML
 }
 
 // ActiveMenuURL follows the content section even when its URL is under /lib.

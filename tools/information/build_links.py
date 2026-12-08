@@ -1,0 +1,33 @@
+"""Build the public legacy URL registry from the committed migration catalogues."""
+import json
+from pathlib import Path
+
+def build():
+ library=json.loads(Path('data/library/catalogue.json').read_text(encoding='utf8'))
+ gallery=json.loads(Path('data/gallery/catalogue.json').read_text(encoding='utf8'))
+ information=json.loads(Path('data/information/catalogue.json').read_text(encoding='utf8'))
+ links={'/':'/','/index.html':'/','/eng/index.html':'/','/fr/index.html':'/','/foto.html':'/gallery','/news.html':'/news?section=church',
+        '/cite_news.html':'/news?section=site','/pray_for/':'/prayers','/pray_for/index.html':'/prayers',
+        '/thought/':'/thoughts','/thought/index.html':'/thoughts','/mysli.html':'/thoughts',
+        '/libary.html':'/lib','/libary.htm':'/lib','/libary2.html':'/lib','/eng/library.html':'/lib',
+        '/contact.html':'mailto:mail@derzhavnaya.spb.ru'}
+ for p in library['documents']:links['/'+p['source_path']]='/lib/read/'+p['code']
+ for p in library['assets']:links['/'+p['source_path']]='https://media.derzhavnaya.spb.ru/'+p['object_key']
+ for p in gallery['assets']:links['/'+p['source_path']]='https://media.derzhavnaya.spb.ru/'+p['object_key']
+ for p in gallery['categories']:
+  if p.get('source_path'):links['/'+p['source_path']]='/gallery/'+p['code']
+ for p in information['pages']:links['/'+p['source_path']]=p['path']
+ for old,new in library['aliases'].items():
+  if '/'+new in links:links['/'+old]=links['/'+new]
+ # Known directory indexes also accept their directory spelling.
+ for path,target in list(links.items()):
+  if path.endswith('/index.html'):links[path[:-10]]=target
+ # Thoughts are a section, not the old document wrapper.
+ for path in ('/thought','/thought/','/thought/index.html','/mysli.html'):links[path]='/thoughts'
+ return {'paths':dict(sorted(links.items())),
+         'sections':[s['id'] for s in library['sections']],
+         'subsections':{str(s['id']):s['section_id'] for s in library['subsections']}}
+
+if __name__=='__main__':
+ data=build();Path('internal/web/legacy/links.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+ print('Generated',len(data['paths']),'legacy targets')

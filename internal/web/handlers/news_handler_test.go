@@ -77,10 +77,13 @@ func TestNewsHTTP(t *testing.T) {
 				if fixture.last.NewsYear != 2026 || fixture.last.Chapter != "ОБЩЕЦЕРКОВНЫЕ" || fixture.last.Locale != "en" {
 					t.Fatal("incorrect database filters")
 				}
-				for _, want := range []string{`href="/gallery/our-church"`, `href="https://derzhavnaya.spb.ru/article.html"`, `lang="ru"`, "news.original"} {
+				for _, want := range []string{`href="/gallery/our-church"`, `lang="ru"`, "news.original"} {
 					if !strings.Contains(body, want) {
 						t.Errorf("missing %s", want)
 					}
+				}
+				if strings.Contains(body, `href="https://derzhavnaya.spb.ru`) || strings.Contains(body, `class="news-link" href="/article.html"`) {
+					t.Fatal("Link to unmigrated old article")
 				}
 				if strings.Contains(body, "<script>") || strings.Contains(body, "onclick=") {
 					t.Fatal("unsafe source HTML escaped sanitizer")
@@ -100,8 +103,8 @@ func TestNewsLinks(t *testing.T) {
 	links := map[string]string{"/foto.html": "/gallery"}
 	for _, test := range []struct{ raw, want string }{
 		{"/foto.html", "/gallery"}, {"http://www.derzhavnaya.spb.ru/foto.html", "/gallery"},
-		{"news/2004/story.html", "https://derzhavnaya.spb.ru/news/2004/story.html"},
-		{"/libary2.html?parent=5#part", "https://derzhavnaya.spb.ru/libary2.html?parent=5#part"},
+		{"news/2004/story.html", ""},
+		{"/libary2.html?parent=5#part", "/lib/section/5"},
 		{"https://example.org/a?q=1", "https://example.org/a?q=1"},
 		{"javascript:alert(1)", ""}, {"data:text/html,bad", ""}, {"https://user:pass@example.org/", ""}, {"//example.org\\bad", ""}, {"", ""},
 	} {

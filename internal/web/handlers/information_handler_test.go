@@ -107,6 +107,12 @@ func TestInformationAllPagesLanguagesAndNavigation(t *testing.T) {
 			w := httptest.NewRecorder()
 			r.ServeHTTP(w, req)
 			body := html.UnescapeString(w.Body.String())
+			if strings.Contains(body, `href="https://derzhavnaya.spb.ru/`) || strings.Contains(body, `href="http://derzhavnaya.spb.ru/`) {
+				t.Fatal("Retired site link remains")
+			}
+			if p.Path == "/pilgrims" && !strings.Contains(body, `href="mailto:mail@derzhavnaya.spb.ru"`) {
+				t.Fatal("Missing independent contact action")
+			}
 			if w.Code != 200 || strings.Contains(body, "ZgotmplZ") {
 				t.Fatalf("Bad rendering: %d", w.Code)
 			}

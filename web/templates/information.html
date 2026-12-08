@@ -12,7 +12,7 @@
                 <h1 class="text-3xl font-serif text-church-wine" lang="{{.Page.ContentLang}}">{{.Page.Title}}</h1>
                 {{if eq .Page.Section "lawyer"}}<p class="library-language">{{T . "information.legal_archive"}}</p>{{if .Page.Translated}}<p class="library-language">{{T . "information.legal_translation"}}</p>{{end}}{{end}}
             </header>
-            <div class="library-reader-tools"><button type="button" data-library-print>{{T . "library.print"}}</button><a href="{{.Page.SourceURL}}">{{T . "library.original"}} ↗</a></div>
+            <div class="library-reader-tools"><button type="button" data-library-print>{{T . "library.print"}}</button></div>
             {{if .Page.Contents}}<details class="library-contents"><summary>{{T . "library.contents"}}</summary><ol>{{range .Page.Contents}}<li><a href="{{.URL}}" lang="{{$.Page.ContentLang}}">{{.Title}}</a></li>{{end}}</ol></details>{{end}}
             <article class="library-body" lang="{{.Page.ContentLang}}">{{.Page.Body}}</article>
         </div>

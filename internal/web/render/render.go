@@ -1,10 +1,13 @@
 package render
 
 import (
+	"Derzhavnaya/internal/web/legacy"
 	"Derzhavnaya/internal/web/translator"
 	"Derzhavnaya/internal/web/viewmodel"
 	"Derzhavnaya/web"
+	"bytes"
 	"html/template"
+	"io"
 	"io/fs"
 	"net/http"
 
@@ -57,9 +60,12 @@ func (e *Engine) Render(w http.ResponseWriter, name string, data viewmodel.PageC
 	}
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	err := t.ExecuteTemplate(w, "base", data)
+	var output bytes.Buffer
+	err := t.ExecuteTemplate(&output, "base", data)
 	if err != nil {
 		log.Error().Err(err).Msgf("failed to execute template %s", name)
 		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		return
 	}
+	_, _ = io.WriteString(w, legacy.RewriteHTML(output.String()))
 }

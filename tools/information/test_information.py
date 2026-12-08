@@ -4,8 +4,11 @@ from unittest.mock import patch
 from bs4 import BeautifulSoup
 import prepare
 from build_migration import build,checked
+from build_links import build as build_links
 
 class InformationTest(unittest.TestCase):
+ def test_legacy_registry_matches_migrated_catalogues(self):
+  self.assertEqual(build_links(),json.loads(Path('internal/web/legacy/links.json').read_text(encoding='utf8')))
  def test_reproducible_seed_and_links(self):
   sql,rows=build()
   self.assertEqual(sql,Path('schema/migrations/00022_information_pages.sql').read_text(encoding='utf8'))

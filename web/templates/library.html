@@ -14,7 +14,7 @@
             </header>
             {{if .Page.Reader}}
                 {{if .Page.TranslationNote}}<p class="library-language" lang="{{.Page.ContentLang}}">{{.Page.TranslationNote}}</p>{{end}}
-                <div class="library-reader-tools"><button type="button" data-library-print>{{T . "library.print"}}</button><a href="{{.Page.SourceURL}}">{{T . "library.original"}} ↗</a></div>
+                <div class="library-reader-tools"><button type="button" data-library-print>{{T . "library.print"}}</button></div>
                 {{if .Page.Contents}}<details class="library-contents"><summary>{{T . "library.contents"}}</summary><ol>{{range .Page.Contents}}<li><a href="{{.URL}}" lang="{{$.Page.ContentLang}}">{{.Title}}</a></li>{{end}}</ol></details>{{end}}
                 <article class="library-body" lang="{{.Page.ContentLang}}">{{.Page.Body}}</article>
                 <a class="library-back" href="/lib">← {{T . "library.back"}}</a>

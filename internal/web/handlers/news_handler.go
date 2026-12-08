@@ -11,6 +11,7 @@ import (
 
 	"Derzhavnaya/internal/config"
 	"Derzhavnaya/internal/db"
+	"Derzhavnaya/internal/web/legacy"
 	"Derzhavnaya/internal/web/render"
 	"Derzhavnaya/internal/web/translator"
 	"Derzhavnaya/internal/web/viewmodel"
@@ -59,8 +60,7 @@ func (s *NewsService) List(ctx context.Context, p db.ListNewsParams) ([]viewmode
 	return items, nil
 }
 
-// Keep links to migrated gallery albums on v2. Other historical relative links
-// still belong to the original site, not to similarly named v2 routes.
+// Resolve archived links to migrated content; do not link to the retired site.
 func newsLink(raw string, gallery map[string]string) string {
 	raw = strings.TrimSpace(raw)
 	if raw == "" || strings.ContainsAny(raw, "\\\x00\r\n") {
@@ -83,7 +83,7 @@ func newsLink(raw string, gallery map[string]string) string {
 		if target, ok := gallery[u.Path]; ok && u.RawQuery == "" {
 			return target
 		}
-		u.Scheme, u.Host = "https", "derzhavnaya.spb.ru"
+		return legacy.Resolve(u)
 	}
 	return u.String()
 }
