@@ -18,6 +18,8 @@ def build():
  for p in gallery['categories']:
   if p.get('source_path'):links['/'+p['source_path']]='/gallery/'+p['code']
  for p in information['pages']:links['/'+p['source_path']]=p['path']
+ history=json.loads(Path('data/information/history/catalogue.json').read_text(encoding='utf8'))
+ for p in history['pages']:links['/'+p['source_path']]=p['path']
  for p in community['pages']:links['/'+p['source_path']]=p['path']
  for p in community['assets']:links['/'+p['source_path']]='https://media.derzhavnaya.spb.ru/'+p['object_key']
  for old,new in library['aliases'].items():

@@ -7,6 +7,8 @@ import (
 
 func TestPublicLinks(t *testing.T) {
 	for raw, want := range map[string]string{
+		"https://derzhavnaya.spb.ru/history.html":                            "/history",
+		"https://derzhavnaya.spb.ru/history":                                 "/history",
 		"https://derzhavnaya.spb.ru/news/42":                                 "/news/42",
 		"https://derzhavnaya.spb.ru/contact.html":                            "/contacts",
 		"https://derzhavnaya.spb.ru/road.html":                               "/helios",

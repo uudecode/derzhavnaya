@@ -54,7 +54,7 @@ func informationRouter(t *testing.T) (*chi.Mux, *informationFixture) {
 			Locale, Title, Body string
 		}
 	}
-	for _, folder := range []string{"../../../data/information/", "../../../data/information/community/"} {
+	for _, folder := range []string{"../../../data/information/", "../../../data/information/community/", "../../../data/information/history/"} {
 		for path, target := range map[string]any{folder + "catalogue.json": &source, folder + "localized.json": &localized} {
 			b, err := os.ReadFile(path)
 			if err != nil {
@@ -90,7 +90,7 @@ func informationRouter(t *testing.T) (*chi.Mux, *informationFixture) {
 	r.Use(LanguageMiddleware)
 	r.Use(func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			menu := []models.MenuItem{{Label: "menu.item.lib", Url: "/lib"}, {Label: "menu.item.lawyer", Url: "/lawyer"}, {Label: "menu.item.pilgrims", Url: "/pilgrims"}, {Label: "menu.item.contacts", Url: "/contacts"}, {Label: "menu.item.helios", Url: "/helios"}}
+			menu := []models.MenuItem{{Label: "menu.item.lib", Url: "/lib"}, {Label: "menu.item.lawyer", Url: "/lawyer"}, {Label: "menu.item.pilgrims", Url: "/pilgrims"}, {Label: "menu.item.contacts", Url: "/contacts"}, {Label: "menu.item.helios", Url: "/helios"}, {Label: "menu.item.history", Url: "/history"}}
 			next.ServeHTTP(w, r.WithContext(context.WithValue(r.Context(), types.MenuKey, menu)))
 		})
 	})
@@ -159,7 +159,7 @@ func TestInformationAllPagesLanguagesAndNavigation(t *testing.T) {
 }
 func TestInformationErrorsAliasesAndSanitization(t *testing.T) {
 	r, f := informationRouter(t)
-	for old, target := range map[string]string{"/contacts/": "/contacts", "/contact.html": "/contacts", "/helios/": "/helios", "/road.html": "/helios", "/pilgrims/": "/pilgrims", "/pelerinage.html": "/pilgrims", "/lawyer/": "/lawyer", "/lawyer/index.html": "/lawyer", "/lawyer/common/": "/lawyer/common", "/lawyer/common/index.html": "/lawyer/common", "/lawyer/common/federal_law_125.html": "/lawyer/common/federal-law-125", "/lawyer/common/legal_positions.html": "/lawyer/common/legal-positions"} {
+	for old, target := range map[string]string{"/history/": "/history", "/history.html": "/history", "/contacts/": "/contacts", "/contact.html": "/contacts", "/helios/": "/helios", "/road.html": "/helios", "/pilgrims/": "/pilgrims", "/pelerinage.html": "/pilgrims", "/lawyer/": "/lawyer", "/lawyer/index.html": "/lawyer", "/lawyer/common/": "/lawyer/common", "/lawyer/common/index.html": "/lawyer/common", "/lawyer/common/federal_law_125.html": "/lawyer/common/federal-law-125", "/lawyer/common/legal_positions.html": "/lawyer/common/legal-positions"} {
 		w := httptest.NewRecorder()
 		r.ServeHTTP(w, httptest.NewRequest("GET", old, nil))
 		if w.Code != 308 || w.Header().Get("Location") != target {

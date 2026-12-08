@@ -41,3 +41,9 @@ go test ./...
 ```
 
 The community builder verifies all numbers and official Cyrillic route suffixes, source versions and complete translation coverage. Tests also check all WebMoney wallet identifiers, image/link structure, and that a deliberately removed paragraph fails the independent text audit. The database migration expands the section constraint, inserts two originals and four translations, and supports rollback without removing the existing information pages. `/contact.html`, `/road.html` and the new routes with trailing slashes redirect to their canonical pages. Links in other migrated content now resolve the old contact page to `/contacts`.
+
+## Church history
+
+Migration 25 adds `/history` in RU/EN/FR. The original `history.html` is a 22-paragraph parish chronicle covering 2000–2006, not an up-to-date account; the page states its period. `data/information/history` preserves the source, prepared text and direct translations. Run `snapshot_history.py` only to read a new snapshot from the old host, then `prepare_history.py`, `build_history.py` and `build_links.py` to regenerate the seed and link registry.
+
+The independent streaming audit checks every source word despite the unclosed SSI `head`. All dates and numbers are preserved. Eight photo-album links point to the migrated gallery, and the home link points to `/`. The source has no inline photographs. Three references to the icon of Tsarevich Alexei retain their complete wording without links because their destination, `svytany.html`, has not yet been migrated. `/history.html` and `/history/` redirect to `/history`. Tests cover complete text, dates, links, translation word boundaries, active navigation, and the audit's rejection of a deliberately removed paragraph.
