@@ -29,10 +29,12 @@ func NewInformationHandler(q *db.Queries, cfg *config.Config, renderer *render.E
 }
 
 func (h *InformationHandler) Register(r chi.Router) {
-	for _, path := range []string{"/pilgrims", "/lawyer", "/lawyer/common", "/lawyer/common/federal-law-125", "/lawyer/common/legal-positions"} {
+	for _, path := range []string{"/contacts", "/helios", "/pilgrims", "/lawyer", "/lawyer/common", "/lawyer/common/federal-law-125", "/lawyer/common/legal-positions"} {
 		r.Get(path, h.Page)
 	}
 	for old, target := range map[string]string{
+		"/contacts/": "/contacts", "/contact.html": "/contacts",
+		"/helios/": "/helios", "/road.html": "/helios",
 		"/pilgrims/": "/pilgrims", "/pelerinage.html": "/pilgrims",
 		"/lawyer/": "/lawyer", "/lawyer/index.html": "/lawyer",
 		"/lawyer/common/": "/lawyer/common", "/lawyer/common/index.html": "/lawyer/common",

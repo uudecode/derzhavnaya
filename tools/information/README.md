@@ -25,3 +25,19 @@ go test ./...
 ```
 
 The seed is a transactional Goose migration, applied during application startup. Take a database backup before deployment. After migration, compare database rows against the two generated JSON files and check all five routes in RU/EN/FR. Eight legacy paths redirect to the canonical routes. Once migration 22 is deployed, future changes must use a new migration rather than editing the applied seed.
+
+## Contacts and Helios
+
+Migration 24 adds `/contacts` and `/helios`, with English and French translations prepared directly in the conversation. The complete source snapshots, image manifest, prepared pages and translations are in `data/information/community`. The owner confirmed the address, bank details and every WebMoney identifier on 2026-12-08. Transport routes are reproduced from the original publication with a reminder to check the route before travelling. Helios is presented as a historical article by its then director, without assigning an unsupported publication date.
+
+`snapshot_community.py` reads the two source pages and three photographs from the old host. `prepare_community.py` checks source hashes and uses the independent streaming text audit for both pages, including the article trapped in an unclosed `head`. The old JavaScript email obfuscation is replaced with a normal mailto link; no source JavaScript is executed. Image objects use immutable `library/<sha256>.jpg` keys and the existing library upload tool and sanitizer. Original image bytes are retained; all three alt texts are translated.
+
+```sh
+python tools/information/prepare_community.py
+python tools/information/build_community.py
+python tools/information/build_links.py
+python -m unittest discover -s tools/information
+go test ./...
+```
+
+The community builder verifies all numbers and official Cyrillic route suffixes, source versions and complete translation coverage. Tests also check all WebMoney wallet identifiers, image/link structure, and that a deliberately removed paragraph fails the independent text audit. The database migration expands the section constraint, inserts two originals and four translations, and supports rollback without removing the existing information pages. `/contact.html`, `/road.html` and the new routes with trailing slashes redirect to their canonical pages. Links in other migrated content now resolve the old contact page to `/contacts`.
