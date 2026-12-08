@@ -249,6 +249,44 @@ func (q *Queries) GetGalleryCategory(ctx context.Context, arg GetGalleryCategory
 	return i, err
 }
 
+const getInformationPage = `-- name: GetInformationPage :one
+SELECT p.path,p.section,p.source_path,
+       coalesce(t.title,p.title)::text AS title,coalesce(t.body,p.body)::text AS body,
+       CASE WHEN t.page_path IS NOT NULL THEN $1::text ELSE 'ru' END::text AS content_lang
+FROM web.information_page p
+LEFT JOIN web.information_page_translation t ON t.page_path=p.path AND t.locale= $1
+  AND t.source_sha256=p.source_sha256
+WHERE p.path= $2
+`
+
+type GetInformationPageParams struct {
+	Locale string
+	Path   string
+}
+
+type GetInformationPageRow struct {
+	Path        string
+	Section     string
+	SourcePath  string
+	Title       string
+	Body        string
+	ContentLang string
+}
+
+func (q *Queries) GetInformationPage(ctx context.Context, arg GetInformationPageParams) (GetInformationPageRow, error) {
+	row := q.db.QueryRow(ctx, getInformationPage, arg.Locale, arg.Path)
+	var i GetInformationPageRow
+	err := row.Scan(
+		&i.Path,
+		&i.Section,
+		&i.SourcePath,
+		&i.Title,
+		&i.Body,
+		&i.ContentLang,
+	)
+	return i, err
+}
+
 const getLibraryDocument = `-- name: GetLibraryDocument :one
 SELECT d.code,d.source_path,d.source_sha256,coalesce(t.title,d.title)::text AS title,
        coalesce(t.body,d.body)::text AS body,coalesce(t.search_text,d.search_text)::text AS search_text,

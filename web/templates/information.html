@@ -1,0 +1,21 @@
+{{template "base" .}}
+{{define "title"}}{{.Page.Title}}{{end}}
+{{define "content"}}
+<link rel="stylesheet" href="/static/css/library.css">
+<script src="/static/js/library.js" defer></script>
+<div class="library-layout max-w-[1440px] mx-auto px-4 py-8">
+    <div class="flex flex-col md:flex-row gap-12 items-start">
+        <aside class="library-site-menu relative md:sticky md:top-24 w-full md:w-64 shrink-0 z-20">{{template "menu" .}}</aside>
+        <div class="library-main flex-1 min-w-0 space-y-8">
+            {{if .Page.Trail}}<nav class="library-trail" aria-label="{{T . "information.navigation"}}">{{range $i,$link := .Page.Trail}}{{if $i}}<span aria-hidden="true"> / </span>{{end}}<a href="{{$link.URL}}">{{$link.Title}}</a>{{end}}</nav>{{end}}
+            <header>
+                <h1 class="text-3xl font-serif text-church-wine" lang="{{.Page.ContentLang}}">{{.Page.Title}}</h1>
+                {{if eq .Page.Section "lawyer"}}<p class="library-language">{{T . "information.legal_archive"}}</p>{{if .Page.Translated}}<p class="library-language">{{T . "information.legal_translation"}}</p>{{end}}{{end}}
+            </header>
+            <div class="library-reader-tools"><button type="button" data-library-print>{{T . "library.print"}}</button><a href="{{.Page.SourceURL}}">{{T . "library.original"}} ↗</a></div>
+            {{if .Page.Contents}}<details class="library-contents"><summary>{{T . "library.contents"}}</summary><ol>{{range .Page.Contents}}<li><a href="{{.URL}}" lang="{{$.Page.ContentLang}}">{{.Title}}</a></li>{{end}}</ol></details>{{end}}
+            <article class="library-body" lang="{{.Page.ContentLang}}">{{.Page.Body}}</article>
+        </div>
+    </div>
+</div>
+{{end}}

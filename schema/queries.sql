@@ -196,6 +196,15 @@ WHERE q.id= @id AND q.flag=1;
 -- name: ListPrayerLists :many
 SELECT * FROM web.prayer_list ORDER BY CASE kind WHEN 'living' THEN 0 ELSE 1 END;
 
+-- name: GetInformationPage :one
+SELECT p.path,p.section,p.source_path,
+       coalesce(t.title,p.title)::text AS title,coalesce(t.body,p.body)::text AS body,
+       CASE WHEN t.page_path IS NOT NULL THEN @locale::text ELSE 'ru' END::text AS content_lang
+FROM web.information_page p
+LEFT JOIN web.information_page_translation t ON t.page_path=p.path AND t.locale= @locale
+  AND t.source_sha256=p.source_sha256
+WHERE p.path= @path;
+
 -- name: ListPrayerEntries :many
 SELECT e.code,e.list_kind,e.source_line,e.entry_type,e.original_text,
        coalesce(t.text,e.original_text)::text AS text,

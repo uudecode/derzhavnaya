@@ -175,6 +175,23 @@ type WebGlossary struct {
 	FrTrans  pgtype.Text
 }
 
+type WebInformationPage struct {
+	Path         string
+	Section      string
+	SourcePath   string
+	SourceSha256 string
+	Title        string
+	Body         string
+}
+
+type WebInformationPageTranslation struct {
+	PagePath     string
+	Locale       string
+	SourceSha256 string
+	Title        string
+	Body         string
+}
+
 type WebLibraryDocument struct {
 	Code         string
 	SourcePath   string

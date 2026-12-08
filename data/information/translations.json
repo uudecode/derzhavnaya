@@ -1,0 +1,33 @@
+{
+ "/pilgrims":{
+  "title":["Information for pilgrims","Informations pour les pèlerins"],
+  "nodes":[
+   ["To see the places we have visited on pilgrimage, click","Pour découvrir les lieux de nos pèlerinages, cliquez"],
+   ["here","ici"],
+   [".","."],
+   ["If you would like to suggest a pilgrimage route,","Si vous souhaitez nous proposer un itinéraire de pèlerinage,"],
+   ["contact us","contactez-nous"],
+   [".","."],
+   ["Distances between cities","Calcul des distances entre villes"],
+   ["To find the distance and the towns along your route, open ATI.SU and enter your starting point, destination and any intermediate stops. Have a blessed pilgrimage!","Pour connaître la distance et les localités traversées, ouvrez le service ATI.SU et indiquez le point de départ, la destination et les étapes intermédiaires de votre itinéraire. Bon pèlerinage !"],
+   ["Calculate the distance on ATI.SU ↗","Calculer la distance sur ATI.SU ↗"]
+  ]
+ },
+ "/lawyer":{
+  "title":["Legal information","Page juridique"],
+  "nodes":[
+   ["“Everyone is guaranteed freedom of conscience and freedom of religion, including the right to profess any religion individually or together with others, or to profess none, freely to choose, hold and disseminate religious and other beliefs, and to act in accordance with them.”","« La liberté de conscience et la liberté de religion sont garanties à chacun, y compris le droit de professer individuellement ou avec d'autres toute religion, ou de n'en professer aucune, de choisir, d'avoir et de diffuser librement des convictions religieuses ou autres et d'agir conformément à celles-ci. »"],
+   ["Constitution of the Russian Federation. Article 28.","Constitution de la Fédération de Russie. Article 28."],
+   ["The Federal Law on Freedom of Conscience and Religious Associations refers to the “right to conduct religious rites in medical, preventive-care and hospital institutions, children's homes, residential homes for older people and people with disabilities, and institutions enforcing criminal sentences of imprisonment, at the request of the persons residing in them, in premises specially designated by the administration for these purposes.”","La loi fédérale sur la liberté de conscience et les associations religieuses mentionne le « droit d'accomplir des rites religieux dans les établissements de soins et de prévention, les hôpitaux, les foyers pour enfants, les établissements d'hébergement pour personnes âgées et personnes handicapées, ainsi que dans les établissements exécutant des peines privatives de liberté, à la demande des personnes qui s'y trouvent, dans des locaux spécialement affectés à cet effet par l'administration. »"],
+   ["On this page, we shall try to introduce visitors to various legal instruments, legal positions and other materials. To make the information easier to find, the materials are grouped into sections:","Sur cette page, nous nous efforcerons de faire connaître aux visiteurs différents textes juridiques, positions jurisprudentielles et autres documents. Pour faciliter l'accès à l'information, les documents sont regroupés par rubriques :"],
+   ["General questions concerning the organisation of religious organisations' activities","Questions générales relatives à l'organisation des activités des organisations religieuses"]
+  ]
+ },
+ "/lawyer/common":{
+  "title":["General questions concerning the organisation of religious organisations' activities","Questions générales relatives à l'organisation des activités des organisations religieuses"],
+  "nodes":[
+   ["Questions relating to Federal Law No. 125-FZ of 26 September 1997, “On Freedom of Conscience and Religious Associations”","Questions relatives à la loi fédérale du 26 septembre 1997 no 125-FZ « Sur la liberté de conscience et les associations religieuses »"],
+   ["Legal positions of the Constitutional Court of the Russian Federation concerning the protection of human and civil rights and freedoms","Positions jurisprudentielles de la Cour constitutionnelle de la Fédération de Russie concernant la protection des droits et libertés de l'homme et du citoyen"]
+  ]
+ }
+}
