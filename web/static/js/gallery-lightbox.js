@@ -29,9 +29,10 @@
         image.hidden = true;
         image.removeAttribute('src');
         image.alt = thumbnail.alt;
-        image.lang = thumbnail.lang;
+        const photoLang = thumbnail.lang || link.closest('[lang]')?.lang || '';
+        image.lang = photoLang;
         caption.textContent = text ? text.textContent.trim() : '';
-        caption.lang = text ? text.lang : thumbnail.lang;
+        caption.lang = text?.lang || photoLang;
         caption.hidden = !caption.textContent;
         counter.textContent = `${index + 1} / ${links.length}`;
         original.href = link.href;

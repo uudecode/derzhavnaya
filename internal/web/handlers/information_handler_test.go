@@ -54,7 +54,7 @@ func informationRouter(t *testing.T) (*chi.Mux, *informationFixture) {
 			Locale, Title, Body string
 		}
 	}
-	for _, folder := range []string{"../../../data/information/", "../../../data/information/community/", "../../../data/information/history/"} {
+	for _, folder := range []string{"../../../data/information/", "../../../data/information/community/", "../../../data/information/history/", "../../../data/information/ruined/"} {
 		for path, target := range map[string]any{folder + "catalogue.json": &source, folder + "localized.json": &localized} {
 			b, err := os.ReadFile(path)
 			if err != nil {
@@ -90,7 +90,7 @@ func informationRouter(t *testing.T) (*chi.Mux, *informationFixture) {
 	r.Use(LanguageMiddleware)
 	r.Use(func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			menu := []models.MenuItem{{Label: "menu.item.lib", Url: "/lib"}, {Label: "menu.item.lawyer", Url: "/lawyer"}, {Label: "menu.item.pilgrims", Url: "/pilgrims"}, {Label: "menu.item.contacts", Url: "/contacts"}, {Label: "menu.item.helios", Url: "/helios"}, {Label: "menu.item.history", Url: "/history"}}
+			menu := []models.MenuItem{{Label: "menu.item.lib", Url: "/lib"}, {Label: "menu.item.lawyer", Url: "/lawyer"}, {Label: "menu.item.pilgrims", Url: "/pilgrims"}, {Label: "menu.item.contacts", Url: "/contacts"}, {Label: "menu.item.helios", Url: "/helios"}, {Label: "menu.item.history", Url: "/history"}, {Label: "menu.item.ruined", Url: "/ruined"}}
 			next.ServeHTTP(w, r.WithContext(context.WithValue(r.Context(), types.MenuKey, menu)))
 		})
 	})
@@ -115,6 +115,17 @@ func TestInformationAllPagesLanguagesAndNavigation(t *testing.T) {
 			}
 			if p.Path == "/helios" && strings.Count(body, `<img src="https://media.derzhavnaya.spb.ru/library/`) != 3 && strings.Count(body, `src="https://media.derzhavnaya.spb.ru/library/`) != 3 {
 				t.Fatal("Missing migrated Helios images")
+			}
+			if p.Path == "/ruined" {
+				if strings.Count(body, `data-gallery-photo=""`) != 34 || strings.Count(body, "<figcaption>") != 34 || strings.Count(body, `id="gallery-lightbox"`) != 1 {
+					t.Fatal("Incomplete illustrated archive or lightbox")
+				}
+				if strings.Count(body, `href="#chapter-`) != 22 {
+					t.Fatal("Missing church contents links")
+				}
+				if !strings.Contains(body, `src="/static/js/gallery-lightbox.js"`) {
+					t.Fatal("Missing lightbox script")
+				}
 			}
 			if p.Path == "/contacts" {
 				for _, id := range []string{"7802154576", "784201001", "044030766", "40703810101000505592", "30101810400000000766", "1037858011960", "116963789425", "R506936892275", "Z565874080535", "E162288026904", "U172787073033", "B302292877084"} {
@@ -159,7 +170,7 @@ func TestInformationAllPagesLanguagesAndNavigation(t *testing.T) {
 }
 func TestInformationErrorsAliasesAndSanitization(t *testing.T) {
 	r, f := informationRouter(t)
-	for old, target := range map[string]string{"/history/": "/history", "/history.html": "/history", "/contacts/": "/contacts", "/contact.html": "/contacts", "/helios/": "/helios", "/road.html": "/helios", "/pilgrims/": "/pilgrims", "/pelerinage.html": "/pilgrims", "/lawyer/": "/lawyer", "/lawyer/index.html": "/lawyer", "/lawyer/common/": "/lawyer/common", "/lawyer/common/index.html": "/lawyer/common", "/lawyer/common/federal_law_125.html": "/lawyer/common/federal-law-125", "/lawyer/common/legal_positions.html": "/lawyer/common/legal-positions"} {
+	for old, target := range map[string]string{"/ruined/": "/ruined", "/rh.html": "/ruined", "/history/": "/history", "/history.html": "/history", "/contacts/": "/contacts", "/contact.html": "/contacts", "/helios/": "/helios", "/road.html": "/helios", "/pilgrims/": "/pilgrims", "/pelerinage.html": "/pilgrims", "/lawyer/": "/lawyer", "/lawyer/index.html": "/lawyer", "/lawyer/common/": "/lawyer/common", "/lawyer/common/index.html": "/lawyer/common", "/lawyer/common/federal_law_125.html": "/lawyer/common/federal-law-125", "/lawyer/common/legal_positions.html": "/lawyer/common/legal-positions"} {
 		w := httptest.NewRecorder()
 		r.ServeHTTP(w, httptest.NewRequest("GET", old, nil))
 		if w.Code != 308 || w.Header().Get("Location") != target {

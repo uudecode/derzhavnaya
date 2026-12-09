@@ -37,6 +37,10 @@
 .library-body ul,.library-body ol { padding-left: 1.5em; margin-bottom: 1em; }.library-body ul { list-style: disc; }.library-body ol { list-style: decimal; }
 .library-body blockquote { border-left: 3px solid #d6b86f; padding-left: 1.25em; margin: 1em 0; }
 .library-body img { max-width: 100%; height: auto; margin: 1rem auto; }
+.library-body figure { margin: 1.5rem 0; padding: 1rem; border: 1px solid #d6b86f55; border-radius: .75rem; background: #ffffff66; text-align: center; break-inside: avoid; }
+.library-body figure a[data-gallery-photo] { display: inline-block; cursor: zoom-in; }
+.library-body figure img { margin: 0 auto; }
+.library-body figcaption { margin-top: .75rem; font-size: .95rem; line-height: 1.6; }
 .library-body table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 1em 0; }
 .library-body th,.library-body td { padding: .5em; border: 1px solid #bfae8e; }
 .library-body pre { white-space: pre-wrap; }.library-body [id] { scroll-margin-top: 6rem; }

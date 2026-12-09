@@ -12,6 +12,7 @@
                 <h1 class="text-3xl font-serif text-church-wine" lang="{{.Page.ContentLang}}">{{.Page.Title}}</h1>
                 {{if eq .Page.Section "lawyer"}}<p class="library-language">{{T . "information.legal_archive"}}</p>{{if .Page.Translated}}<p class="library-language">{{T . "information.legal_translation"}}</p>{{end}}{{end}}
                 {{if eq .Page.Section "helios"}}<p class="library-language">{{T . "information.helios_history"}}</p>{{end}}
+                {{if eq .Page.Section "ruined"}}<p class="library-language">{{T . "information.ruined_archive"}}</p>{{end}}
                 {{if eq .Page.Section "history"}}<p class="library-language">{{T . "information.history_period"}}</p>{{end}}
             </header>
             <div class="library-reader-tools"><button type="button" data-library-print>{{T . "library.print"}}</button></div>
@@ -21,4 +22,5 @@
         </div>
     </div>
 </div>
+{{if eq .Page.Section "ruined"}}{{template "gallery-lightbox" .}}{{end}}
 {{end}}

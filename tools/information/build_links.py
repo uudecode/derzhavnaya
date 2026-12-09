@@ -19,6 +19,11 @@ def build():
   if p.get('source_path'):links['/'+p['source_path']]='/gallery/'+p['code']
  for p in information['pages']:links['/'+p['source_path']]=p['path']
  history=json.loads(Path('data/information/history/catalogue.json').read_text(encoding='utf8'))
+ ruined=json.loads(Path('data/information/ruined/catalogue.json').read_text(encoding='utf8'))
+ for p in ruined['pages']:links['/'+p['source_path']]=p['path']
+ for p in ruined['assets']:
+  links.setdefault('/'+p['source_path'],'https://media.derzhavnaya.spb.ru/'+p['object_key'])
+ links['/news/2006/09/foto-rh-kotly.html']=links['/news/2006/10/foto-rh-kotly.html']
  for p in history['pages']:links['/'+p['source_path']]=p['path']
  for p in community['pages']:links['/'+p['source_path']]=p['path']
  for p in community['assets']:links['/'+p['source_path']]='https://media.derzhavnaya.spb.ru/'+p['object_key']

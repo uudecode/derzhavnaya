@@ -86,3 +86,26 @@
     </div>
 </footer>
 {{end}}
+
+{{define "gallery-lightbox"}}
+<link rel="stylesheet" href="/static/css/gallery-lightbox.css">
+<dialog id="gallery-lightbox" class="gallery-lightbox" aria-label="{{T . "gallery.photos"}}" data-loading="{{T . "gallery.lightbox.loading"}}" data-error="{{T . "gallery.lightbox.error"}}">
+    <div class="gallery-lightbox__toolbar">
+        <span data-lightbox-counter aria-live="polite" aria-atomic="true"></span>
+        <button type="button" data-lightbox-close autofocus aria-label="{{T . "gallery.lightbox.close"}}" title="{{T . "gallery.lightbox.close"}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M7 7 17 17M17 7 7 17"/></svg></button>
+    </div>
+    <div class="gallery-lightbox__stage" data-lightbox-stage>
+        <img data-lightbox-image alt="" decoding="async" draggable="false">
+        <p data-lightbox-status role="status"></p>
+    </div>
+    <div class="gallery-lightbox__footer">
+        <button type="button" data-lightbox-previous aria-label="{{T . "gallery.lightbox.previous"}}" title="{{T . "gallery.lightbox.previous"}}">←</button>
+        <div class="gallery-lightbox__description">
+            <p data-lightbox-caption></p>
+            <a data-lightbox-original>{{T . "gallery.open"}}</a>
+        </div>
+        <button type="button" data-lightbox-next aria-label="{{T . "gallery.lightbox.next"}}" title="{{T . "gallery.lightbox.next"}}">→</button>
+    </div>
+</dialog>
+<script src="/static/js/gallery-lightbox.js" defer></script>
+{{end}}
