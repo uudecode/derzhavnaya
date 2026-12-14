@@ -887,7 +887,7 @@ SELECT n.id, n.data, n.url, COALESCE(n.chapter, '')::text AS chapter,
        CASE WHEN NULLIF(t.body, '') IS NOT NULL THEN $1::text ELSE 'ru' END::text AS body_lang
 FROM public.hram_news n
 LEFT JOIN web.news_translation t ON t.news_id=n.id AND t.locale= $1 AND t.source_news=n.news
-WHERE ($2::integer=0 OR n.id= $2)
+WHERE n.published AND ($2::integer=0 OR n.id= $2)
   AND ($3::integer=0 OR EXTRACT(YEAR FROM n.data)::integer= $3)
   AND ($4::text='' OR n.chapter= $4)
 ORDER BY n.data DESC NULLS LAST, n.id DESC
@@ -948,7 +948,7 @@ func (q *Queries) ListNews(ctx context.Context, arg ListNewsParams) ([]ListNewsR
 
 const listNewsYears = `-- name: ListNewsYears :many
 SELECT DISTINCT EXTRACT(YEAR FROM data)::integer AS year
-FROM public.hram_news WHERE data IS NOT NULL
+FROM public.hram_news WHERE published AND data IS NOT NULL
 ORDER BY year DESC
 `
 

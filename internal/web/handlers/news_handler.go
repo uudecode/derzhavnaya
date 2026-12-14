@@ -11,6 +11,7 @@ import (
 
 	"Derzhavnaya/internal/config"
 	"Derzhavnaya/internal/db"
+	"Derzhavnaya/internal/news"
 	"Derzhavnaya/internal/web/legacy"
 	"Derzhavnaya/internal/web/render"
 	"Derzhavnaya/internal/web/translator"
@@ -89,7 +90,7 @@ func newsLink(raw string, gallery map[string]string) string {
 }
 
 func newsHTML(raw string, links map[string]string) template.HTML {
-	clean := render.UgcPolicy.Sanitize(raw)
+	clean := news.Clean(raw)
 	doc, err := html.Parse(strings.NewReader(clean))
 	if err != nil {
 		return template.HTML(clean)

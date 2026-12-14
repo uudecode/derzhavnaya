@@ -1,0 +1,29 @@
+{{define "title"}}{{.Page.Title}}{{end}}
+{{define "content"}}
+<link rel="stylesheet" href="/static/css/news.css"><link rel="stylesheet" href="/static/css/news_editor.css"><script src="/static/js/news_editor.js" defer></script>
+<div class="max-w-[1440px] mx-auto px-4 py-8"><div class="flex flex-col md:flex-row gap-12 items-start"><aside class="relative md:sticky md:top-24 w-full md:w-64 shrink-0 z-20">{{template "menu" .}}</aside>
+<section class="news-editor-main" lang="ru"><a href="/admin/news">← Все новости</a><h1>{{if .Page.Doc.ID}}Редактировать новость{{else}}Новая новость{{end}}</h1>
+{{if .Page.Error}}<p class="editor-error" role="alert">{{.Page.Error}}</p>{{end}}{{if .Page.Saved}}<p class="editor-notice" role="status">Сохранено. Переводы изменённого текста готовятся в фоне.</p>{{end}}
+<form action="/admin/news/save" method="post" class="news-editor-form" data-news-form>
+<input type="hidden" name="csrf_token" value="{{.Base.CSRFToken}}"><input type="hidden" name="id" value="{{.Page.Doc.ID}}"><input type="hidden" name="revision" value="{{.Page.Doc.Revision}}">
+<div class="editor-columns"><label>Дата новости<input name="date" type="date" min="1900-01-01" max="2100-12-31" value="{{.Page.Doc.Date}}" required></label><label>Раздел<select name="chapter"><option value="ОБЩЕЦЕРКОВНЫЕ" {{if eq .Page.Doc.Chapter "ОБЩЕЦЕРКОВНЫЕ"}}selected{{end}}>Церковные новости</option><option value="НОВОСТИ САЙТА" {{if eq .Page.Doc.Chapter "НОВОСТИ САЙТА"}}selected{{end}}>Новости сайта</option></select></label></div>
+<label id="news-body-label" for="news-body-source">Текст новости</label>
+<div class="editor-toolbar" data-news-toolbar hidden role="toolbar" aria-label="Форматирование">
+<button type="button" data-command="bold" title="Жирный"><strong>Ж</strong></button><button type="button" data-command="italic" title="Курсив"><em>К</em></button><button type="button" data-command="insertUnorderedList">Список</button><button type="button" data-command="formatBlock" data-value="h2">Заголовок</button><button type="button" data-command="formatBlock" data-value="p">Абзац</button><button type="button" data-link>Ссылка</button><button type="button" data-command="unlink">Убрать ссылку</button><button type="button" data-command="undo">Отменить</button>
+</div>
+<div class="news-body editor-rich" data-news-rich contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="news-body-label" hidden>{{.Page.EditorHTML}}</div>
+<textarea id="news-body-source" name="body" rows="16" data-news-source>{{.Page.Doc.Body}}</textarea>
+<noscript><p>Без JavaScript текст редактируется в HTML. Для проверки используйте предпросмотр.</p></noscript>
+<div class="editor-photo" data-photo-panel hidden><label>Описание фотографии<input data-photo-alt maxlength="500" placeholder="Что изображено на фотографии"></label><label>Добавить фотографию<input type="file" accept="image/jpeg,image/png,image/webp" data-photo-file></label><button type="button" data-photo-remove hidden>Убрать выбранную фотографию</button><p>JPEG, PNG или WebP · до 10 МБ. Перед загрузкой фотография автоматически уменьшается до 1600 пикселей по длинной стороне. Нажмите на фотографию в тексте, чтобы изменить описание или убрать её.</p><p role="status" data-upload-status></p></div>
+<label>Ссылка «Подробнее» (необязательно)<input name="url" value="{{.Page.Doc.URL}}" maxlength="255" placeholder="/gallery/… или https://…"></label>
+<label class="editor-check"><input type="checkbox" name="published" {{if .Page.Doc.Published}}checked{{end}}> Опубликовать на сайте</label>
+<p>Без этой отметки новость останется черновиком. Дата — дата новости, публикация включается сразу при сохранении.</p>
+<p>Переводы на английский и французский готовятся и проверяются автоматически. Пока они не готовы, на сайте показывается русский текст.</p>
+<div class="editor-actions"><button class="editor-primary" name="action" value="save">Сохранить</button><button name="action" value="preview">Предпросмотр</button>{{if and .Page.Doc.ID .Page.Doc.Published}}<a href="/news/{{.Page.Doc.ID}}">Открыть на сайте</a>{{end}}</div>
+</form>
+{{if .Page.Preview}}<section class="editor-preview"><h2>Предпросмотр · изменения ещё не сохранены</h2><article class="news-card"><div class="news-body">{{.Page.Preview}}</div></article></section>{{end}}
+{{if .Page.Doc.Translations}}<section class="editor-translations"><h2>Переводы</h2>{{range .Page.Translations}}<details><summary>{{.Locale}} — {{if eq .Status "ready"}}готов{{else if eq .Status "pending"}}в очереди{{else if eq .Status "working"}}переводится{{else if eq .Status "error"}}ошибка{{else}}отсутствует{{end}}</summary>{{if eq .Status "ready"}}<div class="news-body" lang="{{.Locale}}">{{.HTML}}</div>{{else}}<p>Попыток: {{.Attempts}}. {{.Error}}</p>{{end}}</details>{{end}}
+<form method="post" action="/admin/news/{{.Page.Doc.ID}}/retry"><input type="hidden" name="csrf_token" value="{{.Base.CSRFToken}}"><input type="hidden" name="id" value="{{.Page.Doc.ID}}"><input type="hidden" name="revision" value="{{.Page.Doc.Revision}}"><button>Повторить неудавшиеся или недостающие переводы</button></form></section>{{end}}
+{{if .Page.Doc.ID}}<details class="editor-delete"><summary>Удалить новость</summary><p>Чтобы временно скрыть новость, снимите отметку «Опубликовать» и сохраните. Удаление уберёт новость и её переводы из БД. Загруженные фотографии остаются в хранилище: они могут использоваться в других записях.</p><form method="post" action="/admin/news/{{.Page.Doc.ID}}/delete"><input type="hidden" name="csrf_token" value="{{.Base.CSRFToken}}"><input type="hidden" name="id" value="{{.Page.Doc.ID}}"><input type="hidden" name="revision" value="{{.Page.Doc.Revision}}"><label class="editor-check"><input type="checkbox" name="confirm" value="yes" required> Удалить эту новость и переводы</label><button>Удалить окончательно</button></form></details>{{end}}
+</section></div></div>{{end}}
+{{template "base" .}}

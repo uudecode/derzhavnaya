@@ -14,3 +14,5 @@
 .news-card > .news-link { display: inline-block; margin-top: 1rem; }
 .news-original { color: #705d4c; font-size: .875rem; margin-bottom: .5rem; }
 .news-pagination { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.news-body img{display:block;max-width:100%;height:auto;border-radius:.6rem;margin:1rem auto}.news-body ul{list-style:disc;padding-left:1.5rem}.news-body ol{list-style:decimal;padding-left:1.5rem}.news-body h2,.news-body h3{font-weight:bold;margin:1.2rem 0 .7rem}.news-body blockquote{border-left:3px solid #d8bb70;padding-left:1rem}

@@ -7,13 +7,19 @@ import (
 	"context"
 	"github.com/justinas/nosurf"
 	"net/http"
+	"strings"
 )
 
 // Share the form token across public pages, nested editors and /logout.
 func CSRF(next http.Handler) http.Handler {
 	h := nosurf.New(next)
 	h.SetBaseCookie(http.Cookie{Path: "/", Secure: true, HttpOnly: true, SameSite: http.SameSiteLaxMode, MaxAge: nosurf.MaxAge})
-	return h
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if strings.HasPrefix(r.URL.Path, "/admin/news") {
+			r.Body = http.MaxBytesReader(w, r.Body, 12<<20)
+		}
+		h.ServeHTTP(w, r)
+	})
 }
 
 func LoadUser(queries *db.Queries) func(http.Handler) http.Handler {

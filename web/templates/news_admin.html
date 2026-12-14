@@ -1,0 +1,12 @@
+{{define "title"}}{{.Page.Title}}{{end}}
+{{define "content"}}
+<link rel="stylesheet" href="/static/css/news.css"><link rel="stylesheet" href="/static/css/news_editor.css">
+<div class="max-w-[1440px] mx-auto px-4 py-8"><div class="flex flex-col md:flex-row gap-12 items-start"><aside class="relative md:sticky md:top-24 w-full md:w-64 shrink-0 z-20">{{template "menu" .}}</aside>
+<section class="news-editor-main" lang="ru"><h1>Редактор новостей</h1>
+{{if .Page.Saved}}<p class="editor-notice" role="status">Изменения сохранены.</p>{{end}}
+<div class="editor-actions"><a class="editor-primary" href="/admin/news/new">Добавить новость</a><a href="/news">Посмотреть на сайте</a></div>
+<form class="news-filters" method="get"><label>Поиск по тексту<input name="q" value="{{.Page.Search}}" maxlength="200" type="search"></label><label>Публикация<select name="state"><option value="">Все</option><option value="draft" {{if eq .Page.State "draft"}}selected{{end}}>Черновики</option><option value="published" {{if eq .Page.State "published"}}selected{{end}}>Опубликованные</option></select></label><button>Найти</button></form>
+<div class="news-list">{{range .Page.Items}}<article class="news-card"><header class="news-meta"><time>{{.Date}}</time><span>{{if eq .Chapter "НОВОСТИ САЙТА"}}Новости сайта{{else}}Церковные новости{{end}}</span><strong>{{if .Published}}Опубликовано{{else}}Черновик{{end}}</strong></header><p>{{.Summary}}</p><div class="editor-actions"><a href="/admin/news/{{.ID}}">Редактировать</a>{{if .Published}}<a href="/news/{{.ID}}">Открыть на сайте</a>{{end}}</div></article>{{else}}<p>Новостей не найдено.</p>{{end}}</div>
+<nav class="news-pagination">{{if .Page.Previous}}<a href="{{.Page.Previous}}">← Более новые</a>{{end}}{{if .Page.Next}}<a href="{{.Page.Next}}">Более ранние →</a>{{end}}</nav>
+</section></div></div>{{end}}
+{{template "base" .}}
