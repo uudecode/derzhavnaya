@@ -1,6 +1,7 @@
 package server
 
 import (
+	"Derzhavnaya/internal/web/legacy"
 	"Derzhavnaya/internal/web/translator"
 	"context"
 	"fmt"
@@ -44,6 +45,7 @@ func NewServer(p ServerParams) *Server {
 
 	r.Use(middleware.Logger)
 	r.Use(middleware.Recoverer)
+	r.Use(legacy.Redirect)
 	r.Use(auth.LoadUser(p.DB))
 	r.Use(handlers.LanguageMiddleware)
 

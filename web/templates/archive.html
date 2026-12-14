@@ -1,0 +1,20 @@
+{{template "base" .}}
+{{define "title"}}{{.Page.Title}}{{end}}
+{{define "content"}}
+<link rel="stylesheet" href="/static/css/library.css?v=32">
+<main class="max-w-[1440px] mx-auto px-4 py-8"><div class="flex flex-col md:flex-row gap-12 items-start">
+<aside class="relative md:sticky md:top-24 w-full md:w-64 shrink-0">{{template "menu" .}}</aside>
+<div class="flex-1 min-w-0 space-y-8">
+{{if .Page.Detail}}<a class="underline text-church-wine" href="/archive">{{T . "archive.title"}}</a>{{end}}
+<h1 class="text-3xl font-serif text-church-wine" lang="{{.Page.Locale}}">{{.Page.Title}}</h1>
+<p class="text-sm text-gray-700">{{T . "archive.notice"}}</p>
+{{if .Page.Foreign}}<p class="text-sm text-gray-700">{{T . "archive.original"}}</p>{{end}}
+{{if .Page.Detail}}<article class="library-body" lang="{{.Page.Locale}}">{{.Page.Body}}</article>
+{{else}}<ul class="space-y-4">{{range .Page.Pages}}<li><a class="underline text-church-wine" href="{{.Path}}" lang="{{.Locale}}">{{.Title}}</a></li>{{end}}</ul>
+<h2 class="text-2xl font-serif text-church-wine">{{T . "archive.recordings"}}</h2>
+<ul class="space-y-6">{{range .Page.Recordings}}<li class="space-y-2"><a class="underline break-all" href="{{.URL}}">{{.Source}}</a>
+{{if .Video}}<video class="max-w-full" src="{{.URL}}" controls preload="none"></video>{{else}}<audio class="max-w-full" src="{{.URL}}" controls preload="none"></audio>{{end}}
+</li>{{end}}</ul>{{end}}
+</div></div></main>
+{{if .Page.Detail}}{{template "gallery-lightbox" .}}{{end}}
+{{end}}

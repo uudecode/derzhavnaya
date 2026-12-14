@@ -59,7 +59,7 @@ def upload(manifest, root, apply=False):
             raise ValueError('source changed during upload')
         s3.put_object(Bucket=bucket,Key=a['object_key'],Body=data,
             ContentType=mimetypes.guess_type(a['source_path'])[0] or 'application/octet-stream',
-            ContentDisposition=('inline' if (mimetypes.guess_type(a['source_path'])[0] or '').startswith(('image/', 'audio/')) else "attachment; filename*=UTF-8''" + quote(Path(a['source_path']).name)),
+            ContentDisposition=('inline' if (mimetypes.guess_type(a['source_path'])[0] or '').startswith(('image/', 'audio/', 'video/')) else "attachment; filename*=UTF-8''" + quote(Path(a['source_path']).name)),
             CacheControl='public, max-age=31536000, immutable',Metadata={'sha256':a['sha256']},
             IfNoneMatch='*')
         # Verify the stored bytes, not only metadata supplied in the PUT.

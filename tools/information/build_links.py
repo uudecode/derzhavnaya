@@ -31,6 +31,17 @@ def build():
  for p in relics['pages']:links['/'+p['source_path']]=p['path']
  for old,new in relics['aliases'].items():links['/'+old]=new
  for p in relics['assets']:links.setdefault('/'+p['source_path'],'https://media.derzhavnaya.spb.ru/'+p['object_key'])
+ archive=json.loads(Path('data/cutover/catalogue.json').read_text(encoding='utf8'))
+ for p in archive['pages']:links['/'+p['source_path']]=p['path']
+ for p in archive['assets']:links.setdefault('/'+p['source_path'],'https://media.derzhavnaya.spb.ru/'+p['object_key'])
+ music=json.loads(Path('data/music/assets.json').read_text(encoding='utf8'))
+ for name,p in music['assets'].items():links.setdefault('/'+name,p['url'])
+ links.update({'/talk.html':'/talks','/talk/':'/talks','/talk/index.html':'/talks',
+  '/urist.html':'/lawyer','/relics/index.html':'/relics','/timetable.html':'/schedule','/timetable-.html':'/schedule',
+  '/fr/timetable.html':'/schedule','/search.html':'/search','/eng/yandex_search.html':'/search','/fr/yandex_search.html':'/search',
+  '/novosti.html':'https://pravoslavie.ru/'})
+ links['/news/07/gatchina-droit.html']=links['/news/2006/07/gatchina-droit.html']
+ for old,new in [('putilov-premiere.html','putilov-premier.html'),('putilov-view.html','putilov-vie.html')]:links['/news/2005/5/'+old]=links['/news/2005/5/'+new]
  for old,new in library['aliases'].items():
   if '/'+new in links:links['/'+old]=links['/'+new]
  # Known directory indexes also accept their directory spelling.
