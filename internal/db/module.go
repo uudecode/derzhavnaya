@@ -32,6 +32,7 @@ func NewDatabasePoolFx(lc fx.Lifecycle, cfg *config.Config) (*pgxpool.Pool, erro
 		OnStart: func(ctx context.Context) error {
 			log.Info().Msg("Running database migrations...")
 			if err := runMigrations(dsn); err != nil {
+				log.Error().Err(err).Msg("Database migration failed")
 				return fmt.Errorf("migrations failed on start: %w", err)
 			}
 

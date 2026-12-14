@@ -184,6 +184,9 @@ MEDIA_PUBLIC_BASE_URL. Браузер уменьшает JPEG/PNG/WebP до 1600
 `go test ./...` не делает платных запросов. Дополнительные проверки:
 - `NEWS_TEST_DSN`: только отдельная БД `news_editor_test`; тест
   `TestPostgresNews` пересоздаёт её тестовую схему web и public.hram_news.
+- `NEWS_MIGRATION_DSN`: только отдельная БД `news_migration_test`; тест
+  `TestFullNewsMigration` пересоздаёт схемы public/web и прогоняет настоящую
+  цепочку миграций 1–28, проверяя сохранность прежнего меню и архива.
 - `NEWS_LIVE_KEY`, `NEWS_LIVE_URL`: `TestLiveNewsTranslation`, четыре платных
   вызова (EN/FR + проверка); `NEWS_LIVE_REPORT` — отчёт без ключей.
 - `NEWS_LIVE_MEDIA=1`, `NEWS_S3_ENDPOINT`, `NEWS_S3_BUCKET`, `NEWS_S3_PUBLIC`,

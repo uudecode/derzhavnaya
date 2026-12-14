@@ -17,16 +17,10 @@ CREATE TABLE web.news_translation_job (
  updated_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY(news_id,locale)
 );
 CREATE INDEX news_translation_job_queue ON web.news_translation_job(status,retry_at);
-INSERT INTO web.menu_item(position,icon,label,url,role) VALUES(103,'📰','menu.item.admin_news','/admin/news','admin');
-INSERT INTO web.translation(key,lang,value) VALUES
- ('menu.item.admin_news','ru','Редактор новостей'),
- ('menu.item.admin_news','en','News editor'),
- ('menu.item.admin_news','fr','Gestion des actualités');
+-- The admin news menu and its translations already exist (migrations 3 and 11).
 -- +goose StatementEnd
 -- +goose Down
 -- +goose StatementBegin
-DELETE FROM web.menu_item WHERE url='/admin/news';
-DELETE FROM web.translation WHERE key='menu.item.admin_news';
 DROP TABLE web.news_translation_job;
 ALTER TABLE public.hram_news ALTER COLUMN id DROP IDENTITY;
 ALTER TABLE public.hram_news DROP COLUMN updated_by, DROP COLUMN updated_at, DROP COLUMN revision, DROP COLUMN published;
