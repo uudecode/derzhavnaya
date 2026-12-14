@@ -10,14 +10,13 @@ type GalleryLink struct {
 }
 
 type GalleryPhoto struct {
-	URL          string
-	ThumbnailURL string
-	Width        int32
-	Height       int32
-	Caption      string
-	CaptionLang  string
-	Alt          string
-	AltLang      string
+	URL         string
+	Width       int32
+	Height      int32
+	Caption     string
+	CaptionLang string
+	Alt         string
+	AltLang     string
 }
 
 type GalleryView struct {

@@ -102,7 +102,7 @@ func TestGalleryArchive(t *testing.T) {
 					if alt == "" {
 						alt = text.Caption
 					}
-					view.Photos = append(view.Photos, viewmodel.GalleryPhoto{URL: media(p.ObjectKey), ThumbnailURL: media(p.ThumbnailObjectKey), Width: p.Width, Height: p.Height, Caption: text.Caption, CaptionLang: textLang, Alt: alt, AltLang: textLang})
+					view.Photos = append(view.Photos, viewmodel.GalleryPhoto{URL: media(p.ObjectKey), Width: p.Width, Height: p.Height, Caption: text.Caption, CaptionLang: textLang, Alt: alt, AltLang: textLang})
 				}
 			}
 			for _, child := range archive.Categories {
@@ -110,7 +110,7 @@ func TestGalleryArchive(t *testing.T) {
 					text, textLang := choose(child.Translations, lang)
 					cover := ""
 					if len(child.Photos) > 0 {
-						cover = media(child.Photos[0].ThumbnailObjectKey)
+						cover = media(child.Photos[0].ObjectKey)
 					}
 					view.Albums = append(view.Albums, viewmodel.GalleryLink{Title: text.Title, Lang: textLang, URL: "/gallery/" + child.Code, CoverURL: cover})
 				}

@@ -106,15 +106,11 @@ func (h *GalleryHandler) HandleGallery(w http.ResponseWriter, r *http.Request) {
 		}
 		for _, p := range photos {
 			original := publicMediaURL(h.Cfg.S3.PublicBaseURL, p.ObjectKey)
-			thumb := publicMediaURL(h.Cfg.S3.PublicBaseURL, p.ThumbnailObjectKey)
-			if thumb == "" {
-				thumb = original
-			}
 			if original == "" {
 				h.galleryError(w, r, fmt.Errorf("invalid media URL for photo %d", p.ID))
 				return
 			}
-			data.Photos = append(data.Photos, viewmodel.GalleryPhoto{URL: original, ThumbnailURL: thumb, Width: p.Width, Height: p.Height, Caption: p.Caption, CaptionLang: p.CaptionLang, Alt: p.Alt, AltLang: p.AltLang})
+			data.Photos = append(data.Photos, viewmodel.GalleryPhoto{URL: original, Width: p.Width, Height: p.Height, Caption: p.Caption, CaptionLang: p.CaptionLang, Alt: p.Alt, AltLang: p.AltLang})
 		}
 	} else if page != 1 {
 		http.NotFound(w, r)

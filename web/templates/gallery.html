@@ -34,7 +34,7 @@
                 {{range .Page.Photos}}
                 <figure class="bg-white/40 rounded-2xl border border-church-gold/20 overflow-hidden">
                     <a href="{{.URL}}" data-gallery-photo title="{{T $ "gallery.lightbox.view"}}" {{if not .Alt}}aria-label="{{T $ "gallery.lightbox.view"}}"{{end}} class="block">
-                        <img src="{{.ThumbnailURL}}" alt="{{.Alt}}" lang="{{.AltLang}}" loading="lazy" decoding="async" {{if .Width}}width="{{.Width}}" height="{{.Height}}"{{end}} class="w-full object-contain bg-white/60" style="aspect-ratio:4/3">
+                        <img src="{{.URL}}" alt="{{.Alt}}" lang="{{.AltLang}}" loading="lazy" decoding="async" {{if .Width}}width="{{.Width}}" height="{{.Height}}"{{end}} class="w-full object-contain bg-white/60" style="aspect-ratio:4/3">
                     </a>
                     {{if .Caption}}<figcaption lang="{{.CaptionLang}}" class="p-4 text-sm text-gray-700 leading-relaxed">{{.Caption}}</figcaption>{{end}}
                 </figure>

@@ -557,7 +557,7 @@ const listGalleryCategories = `-- name: ListGalleryCategories :many
 SELECT c.id, c.code,
        COALESCE(NULLIF(t.title, ''), ru.title, c.code)::text AS title,
        CASE WHEN NULLIF(t.title, '') IS NOT NULL THEN $1::text ELSE 'ru' END::text AS title_lang,
-       COALESCE((SELECT COALESCE(NULLIF(p.thumbnail_object_key,''),p.object_key)
+       COALESCE((SELECT p.object_key
                  FROM web.gallery_photo p WHERE p.category_id=c.id ORDER BY p.sort_order,p.id LIMIT 1),'')::text AS cover_key
 FROM web.gallery_category c
 LEFT JOIN web.gallery_category_translation t ON t.category_id=c.id AND t.locale= $1

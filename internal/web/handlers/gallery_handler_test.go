@@ -87,7 +87,7 @@ func TestGalleryHTTP(t *testing.T) {
 				if strings.Count(body, "<figure ") != 36 || !strings.Contains(body, `/gallery/album?page=2`) {
 					t.Fatal("pagination failed")
 				}
-				if !strings.Contains(body, `src="https://media.test/gallery/thumb.jpg"`) || !strings.Contains(body, `href="https://media.test/gallery/original.jpg"`) {
+				if !strings.Contains(body, `src="https://media.test/gallery/original.jpg"`) || strings.Contains(body, `gallery/thumb.jpg`) || !strings.Contains(body, `href="https://media.test/gallery/original.jpg"`) {
 					t.Fatal("incorrect media URLs")
 				}
 				if strings.Contains(body, "<script>") || strings.Contains(body, "alert(1)") || !strings.Contains(body, "&lt;script&gt;caption&lt;/script&gt;") {
