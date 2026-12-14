@@ -6,13 +6,14 @@ type LLMMessage struct {
 }
 
 type LLMPayload struct {
-	Model           string          `json:"model"`
-	Messages        []LLMMessage    `json:"messages"`
-	Temperature     float64         `json:"temperature"`
-	TopP            float64         `json:"top_p,omitempty"`
-	MaxTokens       int             `json:"max_tokens,omitempty"`
-	ReasoningEffort string          `json:"reasoning_effort,omitempty"`
-	ResponseFormat  *ResponseFormat `json:"response_format,omitempty"`
+	Model               string          `json:"model"`
+	Messages            []LLMMessage    `json:"messages"`
+	Temperature         *float64        `json:"temperature,omitempty"`
+	TopP                float64         `json:"top_p,omitempty"`
+	MaxTokens           int             `json:"max_tokens,omitempty"`
+	MaxCompletionTokens int             `json:"max_completion_tokens,omitempty"`
+	ReasoningEffort     string          `json:"reasoning_effort,omitempty"`
+	ResponseFormat      *ResponseFormat `json:"response_format,omitempty"`
 }
 
 type ResponseFormat struct {

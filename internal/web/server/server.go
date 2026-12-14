@@ -9,7 +9,6 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
-	"github.com/justinas/nosurf"
 	"github.com/rs/zerolog/log"
 	"go.uber.org/fx"
 
@@ -48,9 +47,7 @@ func NewServer(p ServerParams) *Server {
 	r.Use(auth.LoadUser(p.DB))
 	r.Use(handlers.LanguageMiddleware)
 
-	r.Use(func(next http.Handler) http.Handler {
-		return nosurf.New(next)
-	})
+	r.Use(auth.CSRF)
 
 	staticFS, _ := fs.Sub(web.Static, "static")
 	fileServer := http.FileServer(http.FS(staticFS))

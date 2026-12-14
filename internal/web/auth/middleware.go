@@ -5,8 +5,16 @@ import (
 	"Derzhavnaya/internal/models"
 	"Derzhavnaya/internal/web/types"
 	"context"
+	"github.com/justinas/nosurf"
 	"net/http"
 )
+
+// Share the form token across public pages, nested editors and /logout.
+func CSRF(next http.Handler) http.Handler {
+	h := nosurf.New(next)
+	h.SetBaseCookie(http.Cookie{Path: "/", Secure: true, HttpOnly: true, SameSite: http.SameSiteLaxMode, MaxAge: nosurf.MaxAge})
+	return h
+}
 
 func LoadUser(queries *db.Queries) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {

@@ -1,0 +1,33 @@
+{{template "base" .}}
+{{define "title"}}{{.Page.Title}}{{end}}
+{{define "content"}}
+<link rel="stylesheet" href="/static/css/schedule.css">
+<script src="/static/js/schedule.js" defer></script>
+<div class="max-w-[1440px] mx-auto px-4 py-8"><div class="flex flex-col md:flex-row gap-12 items-start">
+<aside class="schedule-sidebar relative md:sticky md:top-24 w-full md:w-64 shrink-0 z-20">{{template "menu" .}}</aside>
+<section class="schedule-main flex-1 min-w-0">
+<header class="schedule-heading"><h1>{{.Page.Title}}</h1><p>{{T . "schedule.timezone"}}</p></header>
+{{if .Page.Error}}<p class="schedule-error" role="alert">{{.Page.Error}}</p>{{end}}
+{{if .Page.Saved}}<p class="schedule-notice" role="status" lang="ru">Сохранено. Переводы изменённого текста готовятся в фоне.</p>{{end}}
+<div class="schedule-toolbar no-print">
+<form method="get"><label for="schedule-month">{{T . "schedule.month"}}</label> <input id="schedule-month" type="month" name="month" value="{{.Page.Month}}" min="2000-01" max="2100-12" required> <button>{{T . "schedule.show"}}</button></form>
+{{if .Page.Admin}}<a class="schedule-button" href="/admin/schedule/new" lang="ru">Добавить день</a><a href="/schedule?month={{.Page.Month}}" lang="ru">Посмотреть на сайте</a>{{else}}<button type="button" data-schedule-print>{{T . "schedule.print"}}</button>{{if .Page.CanEdit}}<a href="/admin/schedule?month={{.Page.Month}}">{{T . "schedule.manage"}}</a>{{end}}{{end}}
+</div>
+<nav class="schedule-months no-print" aria-label="{{T . "schedule.month"}}"><a href="?month={{.Page.Previous}}">← {{T . "schedule.previous"}}</a><strong>{{.Page.Month}}</strong><a href="?month={{.Page.Next}}">{{T . "schedule.next"}} →</a></nav>
+{{if .Page.Intro.ID}}<section class="schedule-intro" lang="{{if .Page.Admin}}ru{{else}}{{.Page.Intro.Lang}}{{end}}"><h2>{{.Page.Intro.Title}}</h2><p class="schedule-prose">{{.Page.Intro.Notes}}</p>
+{{if .Page.Admin}}<a href="/admin/schedule/{{.Page.Intro.ID}}">Редактировать общие пояснения</a>{{else}}{{if and (ne .Base.CurrentLang "ru") (eq .Page.Intro.Lang "ru")}}<p class="schedule-notice" lang="{{.Base.CurrentLang}}">{{T . "schedule.original"}}</p>{{end}}{{end}}
+</section>{{end}}
+<div class="schedule-days">
+{{range .Page.Days}}<article class="schedule-day"><header><h2><time datetime="{{.Date}}">{{.Label}}</time></h2>{{if $.Page.Admin}}<span class="schedule-badge" lang="ru">{{if .Published}}Опубликовано{{else}}Черновик{{end}}</span>{{end}}</header>
+<div lang="{{if $.Page.Admin}}ru{{else}}{{.Lang}}{{end}}">{{if .Title}}<h3>{{.Title}}</h3>{{end}}
+{{if .Services}}<ul class="schedule-services">{{range .Services}}<li><time>{{.Time}}</time><span>{{.Name}}</span></li>{{end}}</ul>{{end}}
+{{if .Notes}}<p class="schedule-prose">{{.Notes}}</p>{{end}}</div>
+{{if $.Page.Admin}}<div class="schedule-actions" lang="ru"><a href="/admin/schedule/{{.ID}}">Редактировать</a><a href="/admin/schedule/{{.ID}}?copy=1">Копировать день</a>
+{{range .Translations}}<span class="schedule-badge">{{.Locale}}: {{if eq .Status "ready"}}готов{{else if eq .Status "error"}}ошибка{{else if eq .Status "working"}}переводится{{else}}в очереди{{end}}</span>{{end}}</div>
+{{else}}{{if and (ne $.Base.CurrentLang "ru") (eq .Lang "ru")}}<p class="schedule-notice">{{T $ "schedule.original"}}</p>{{end}}{{end}}
+</article>{{else}}<p class="schedule-empty">{{T . "schedule.empty"}}</p>{{end}}
+</div>
+{{if .Page.Admin}}<details class="schedule-copy no-print" lang="ru"><summary>Копировать неделю в черновики</summary><p>Копируются семь дней начиная с указанной даты. Проверьте праздники и примечания перед публикацией. Существующие записи не заменяются.</p><form method="post" action="/admin/schedule/copy-week"><input type="hidden" name="csrf_token" value="{{.Base.CSRFToken}}"><label>Первый день исходной недели <input type="date" name="from" required></label><label>Первый день новой недели <input type="date" name="to" required></label><button>Скопировать</button></form></details>{{end}}
+<p class="schedule-footer"><a href="/contacts">{{T . "schedule.contacts"}}</a></p>
+</section></div></div>
+{{end}}

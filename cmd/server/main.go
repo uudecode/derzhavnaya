@@ -5,6 +5,7 @@ import (
 	"Derzhavnaya/internal/db"
 	"Derzhavnaya/internal/health"
 	"Derzhavnaya/internal/logger"
+	"Derzhavnaya/internal/schedule"
 	"Derzhavnaya/internal/tools"
 	"Derzhavnaya/internal/translation"
 	"Derzhavnaya/internal/web/auth"
@@ -38,6 +39,7 @@ func main() {
 		handlers.Module,
 		server.Module,
 		translation.Module,
+		schedule.Module,
 	)
 
 	app.Run()

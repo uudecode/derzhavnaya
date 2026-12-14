@@ -147,19 +147,24 @@ func (s *LiteLLMClient) Translate(ctx context.Context, text string, targetLang s
 
 func (s *LiteLLMClient) complete(ctx context.Context, targetLang, stage string, messages []LLMMessage, format *ResponseFormat) (string, error) {
 	payload := LLMPayload{
-		Model:          s.model,
-		Messages:       messages,
-		Temperature:    0,
-		TopP:           1,
-		MaxTokens:      4096,
-		ResponseFormat: format,
+		Model:               s.model,
+		Messages:            messages,
+		Temperature:         nil,
+		TopP:                0,
+		MaxCompletionTokens: 8192,
+		ResponseFormat:      format,
 	}
 	if format != nil {
-		payload.MaxTokens = 2048
+		payload.MaxCompletionTokens = 4096
 	}
 	// The local Qwen backend is llama.cpp; direct translation needs no thinking output.
 	if strings.Contains(strings.ToLower(s.model), "qwen") {
 		payload.ReasoningEffort = "none"
+		zero := float64(0)
+		payload.Temperature = &zero
+		payload.TopP = 1
+		payload.MaxTokens = payload.MaxCompletionTokens
+		payload.MaxCompletionTokens = 0
 	}
 
 	jsonData, err := json.Marshal(payload)
