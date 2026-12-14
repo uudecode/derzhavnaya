@@ -11,6 +11,10 @@ import (
 
 func GetFuncMap(trans *translator.Translator) template.FuncMap {
 	return template.FuncMap{
+		"add": func(a, b int) int { return a + b },
+		"dict": func(key string, value any, secondKey string, secondValue any) map[string]any {
+			return map[string]any{key: value, secondKey: secondValue}
+		},
 		"hasPrefix": strings.HasPrefix,
 		"contains":  strings.Contains,
 		"T": func(data viewmodel.PageContainer, key string) string {

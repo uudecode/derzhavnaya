@@ -26,7 +26,7 @@ func init() {
 	}
 }
 
-var currentRoute = regexp.MustCompile(`^/(?:news(?:/[1-9][0-9]*)?|talks(?:/[1-9][0-9]*)?|gallery(?:/[a-z0-9-]+)?|lib(?:/section/[1-9][0-9]*|/read/[a-z0-9-]+)?|schedule|thoughts|prayers|contacts|helios|history|ruined|pilgrims|lawyer(?:/common(?:/federal-law-125|/legal-positions)?)?)/?$`)
+var currentRoute = regexp.MustCompile(`^/(?:news(?:/[1-9][0-9]*)?|talks(?:/[1-9][0-9]*)?|gallery(?:/[a-z0-9-]+)?|lib(?:/section/[1-9][0-9]*|/read/[a-z0-9-]+)?|music(?:/(?:section|item)/[1-9][0-9]*)?|schedule|thoughts|prayers|contacts|helios|history|ruined|pilgrims|lawyer(?:/common(?:/federal-law-125|/legal-positions)?)?)/?$`)
 
 func OldHost(u *url.URL) bool {
 	host := strings.ToLower(u.Hostname())
@@ -36,6 +36,23 @@ func OldHost(u *url.URL) bool {
 // Resolve accepts a URL belonging to the old site. Unknown destinations have no
 // public link until their content has been migrated; their text is still shown.
 func Resolve(u *url.URL) string {
+	if u.Path == "/stan.html" || u.Path == "/stan2.html" {
+		parent, _ := strconv.Atoi(u.Query().Get("parent"))
+		if u.Path == "/stan2.html" {
+			switch parent {
+			case 10, 11, 12, 13, 15, 16:
+				target := "/music/section/" + strconv.Itoa(parent)
+				if strings.HasPrefix(u.Fragment, "_subsection") {
+					target += "#" + u.Fragment
+				}
+				return target
+			}
+		}
+		return "/music"
+	}
+	if u.Path == "/note/znam/derzhavnaya-kondak.html" {
+		return "/music/item/79"
+	}
 	if registry.Paths[u.Path] == "" && currentRoute.MatchString(u.Path) {
 		v := *u
 		v.Scheme, v.Host, v.User = "", "", nil
@@ -88,7 +105,7 @@ func PublicURL(raw string) string {
 	if (u.Scheme == "http" || u.Scheme == "https" || u.Scheme == "") && OldHost(u) {
 		return Resolve(u)
 	}
-	if u.Scheme == "" && u.Host == "" && registry.Paths[u.Path] != "" {
+	if u.Scheme == "" && u.Host == "" && (registry.Paths[u.Path] != "" || u.Path == "/stan.html" || u.Path == "/stan2.html" || u.Path == "/note/znam/derzhavnaya-kondak.html") {
 		return Resolve(u)
 	}
 	return raw

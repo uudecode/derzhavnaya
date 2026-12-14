@@ -7,6 +7,11 @@ import (
 
 func TestPublicLinks(t *testing.T) {
 	for raw, want := range map[string]string{
+		"/stan.html": "/music",
+		"https://derzhavnaya.spb.ru/stan2.html?parent=15#_subsection25": "/music/section/15#_subsection25",
+		"/stan2.html?parent=12":                                              "/music/section/12",
+		"https://derzhavnaya.spb.ru/music/item/79":                           "/music/item/79",
+		"/note/znam/derzhavnaya-kondak.html":                                 "/music/item/79",
 		"https://derzhavnaya.spb.ru/rh.html":                                 "/ruined",
 		"https://derzhavnaya.spb.ru/ruined":                                  "/ruined",
 		"https://derzhavnaya.spb.ru/history.html":                            "/history",

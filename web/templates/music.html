@@ -1,0 +1,69 @@
+{{template "base" .}}
+{{define "title"}}{{.Page.Title}}{{end}}
+{{define "content"}}
+<link rel="stylesheet" href="/static/css/library.css">
+<link rel="stylesheet" href="/static/css/music.css">
+<script src="/static/js/music.js" defer></script>
+<div class="library-layout music-layout max-w-[1440px] mx-auto px-4 py-8">
+  <div class="flex flex-col md:flex-row gap-12 items-start">
+    <aside class="library-site-menu relative md:sticky md:top-24 w-full md:w-64 shrink-0 z-20">{{template "menu" .}}</aside>
+    <div class="library-main flex-1 min-w-0 space-y-8">
+      {{if not .Page.Root}}<nav class="library-trail" aria-label="{{T . "menu.item.music"}}"><a href="/music">{{T . "menu.item.music"}}</a>{{range .Page.Trail}}<span aria-hidden="true"> / </span><a href="{{.URL}}">{{.Title}}</a>{{end}}</nav>{{end}}
+      <header>
+        <h1 class="text-3xl font-serif text-church-wine">{{.Page.Title}}</h1>
+        {{if .Page.Root}}<p class="library-intro">{{T . "music.intro"}}</p>{{end}}
+        {{if .Page.Foreign}}<p class="library-language">{{T . "music.original_language"}}</p>{{end}}
+      </header>
+      {{if .Page.Item}}
+        {{with .Page.Item}}
+          {{if $.Page.Foreign}}<p class="library-language">{{T $ "music.original_title"}}: <span lang="ru">{{.OriginalTitle}}</span></p>{{end}}
+          {{if .Description}}<p>{{.Description}}</p>{{end}}
+          <div class="music-actions">
+            <a class="music-download" href="{{.FileURL}}">{{if eq .Format "JPG"}}{{T $ "gallery.open"}}{{else}}{{T $ "music.download"}}{{end}} <span>{{.Format}} · {{.Size}}</span></a>
+            <button type="button" data-music-print data-loading="{{T $ "music.print_loading"}}" data-error="{{T $ "music.print_error"}}">{{T $ "music.print"}}</button>
+          </div>
+          <p class="library-language">{{T $ "music.preview_note"}} {{T $ "music.pages"}}: {{len .Pages}}.</p>
+          <p data-print-status role="status" aria-live="polite"></p>
+          {{if .MIDI}}<div class="music-midi">{{range .MIDI}}<a href="{{.URL}}">{{T $ "music.midi"}}</a>{{end}}<p class="library-language">{{T $ "music.midi_note"}}</p></div>{{end}}
+          <div class="music-score" lang="ru">
+            {{range $index,$page := .Pages}}<figure><a href="{{.URL}}" data-gallery-photo><img src="{{.URL}}" alt="{{$.Page.Item.OriginalTitle}} — {{T $ "music.page"}} {{add $index 1}}" width="{{.Width}}" height="{{.Height}}" {{if $index}}loading="lazy"{{else}}loading="eager"{{end}} decoding="async"></a><figcaption>{{T $ "music.page"}} {{add $index 1}} / {{len $.Page.Item.Pages}}</figcaption></figure>{{end}}
+          </div>
+        {{end}}
+      {{else}}
+        <form class="library-search" action="{{.Page.SearchAction}}" method="get" role="search">
+          <label for="music-query">{{T . "music.search"}}</label>
+          <div><input id="music-query" type="search" name="q" value="{{.Page.Search}}" maxlength="200"><button type="submit">{{T . "music.find"}}</button></div>
+        </form>
+        {{if .Page.Searching}}
+          <section><h2 class="music-heading">{{T . "music.results"}}</h2><div class="music-list">{{range .Page.Results}}{{template "music-entry" (dict "Entry" . "Context" $)}}{{else}}<p>{{T . "music.empty"}}</p>{{end}}</div></section>
+          <a href="{{.Page.SearchAction}}">{{T . "music.browse"}}</a>
+        {{else if .Page.Root}}
+          <nav class="library-sections music-collections" aria-label="{{T . "music.browse"}}">{{range .Page.Sections}}<a class="library-section" href="{{.URL}}"><h2>{{.Title}}</h2><span aria-hidden="true">→</span></a>{{end}}</nav>
+          <blockquote class="music-epigraph"><p>{{T . "music.quote"}}</p><footer>{{T . "music.quote_author"}}</footer></blockquote>
+        {{else}}
+          {{if .Page.LibraryURL}}<a class="music-library-link" href="{{.Page.LibraryURL}}">{{T . "music.library"}} →</a>{{end}}
+          {{if gt (len .Page.Groups) 1}}<nav class="music-subnav" aria-label="{{T . "library.subsections"}}">{{range .Page.Groups}}<a href="#_subsection{{.ID}}">{{.Title}}</a>{{end}}</nav>{{end}}
+          {{range .Page.Groups}}<section class="music-group" id="_subsection{{.ID}}">
+            <h2 class="music-heading">{{.Title}}</h2>
+            {{if .Body}}<div class="library-body music-original" lang="ru">{{.Body}}</div>{{end}}
+            <div class="music-list">{{range .Items}}{{template "music-entry" (dict "Entry" . "Context" $)}}{{end}}</div>
+          </section>{{end}}
+          <a class="library-back" href="/music">← {{T . "music.browse"}}</a>
+        {{end}}
+      {{end}}
+    </div>
+  </div>
+</div>
+{{template "gallery-lightbox" .}}
+{{end}}
+{{define "music-entry"}}
+{{$ctx := .Context}}
+{{with .Entry}}<article class="music-entry">
+  <div class="music-entry-content"><h3><a href="{{.URL}}">{{.Title}}{{if eq .Kind "external"}} ↗{{end}}</a></h3>
+    {{if $ctx.Page.Foreign}}<p class="music-original-title" lang="ru">{{.OriginalTitle}}</p>{{end}}
+    <div class="music-meta">{{if .Pages}}<span>{{T $ctx "music.pages"}}: {{len .Pages}}</span>{{end}}{{if .Format}}<span>{{.Format}} · {{.Size}}</span>{{end}}{{if eq .Kind "external"}}<span>{{T $ctx "music.external"}}</span>{{end}}</div>
+    {{if $ctx.Page.Searching}}<a class="music-collection-label" href="{{.SectionURL}}">{{.SectionTitle}}</a>{{end}}
+  </div>
+  <a class="music-open" href="{{.URL}}">{{if eq .Kind "score"}}{{T $ctx "music.view"}}{{else}}{{T $ctx "music.read"}}{{end}} →</a>
+</article>{{end}}
+{{end}}

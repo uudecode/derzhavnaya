@@ -192,3 +192,11 @@ MEDIA_PUBLIC_BASE_URL. Браузер уменьшает JPEG/PNG/WebP до 1600
 - `NEWS_LIVE_MEDIA=1`, `NEWS_S3_ENDPOINT`, `NEWS_S3_BUCKET`, `NEWS_S3_PUBLIC`,
   `NEWS_S3_KEY`, `NEWS_S3_SECRET`: `TestLiveNewsMedia` загружает один сгенерированный
   тестовый PNG, проверяет публичный доступ и удаляет только созданный им объект.
+
+## Нотный стан
+
+`/music` — шесть подборок, поиск, просмотр и печать нотных страниц,
+исходные ZIP/TIFF/JPG и MIDI. Каталог из 46 записей хранится в PostgreSQL,
+медиа — в RustFS. Названия и интерфейс RU/EN/FR; ноты и песенные тексты
+сохранены в оригинале. Подробности переноса, проверки сохранности и команды:
+[tools/music/README.md](tools/music/README.md).
