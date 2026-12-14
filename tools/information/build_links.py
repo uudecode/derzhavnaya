@@ -27,6 +27,10 @@ def build():
  for p in history['pages']:links['/'+p['source_path']]=p['path']
  for p in community['pages']:links['/'+p['source_path']]=p['path']
  for p in community['assets']:links['/'+p['source_path']]='https://media.derzhavnaya.spb.ru/'+p['object_key']
+ relics=json.loads(Path('data/information/relics/catalogue.json').read_text(encoding='utf8'))
+ for p in relics['pages']:links['/'+p['source_path']]=p['path']
+ for old,new in relics['aliases'].items():links['/'+old]=new
+ for p in relics['assets']:links.setdefault('/'+p['source_path'],'https://media.derzhavnaya.spb.ru/'+p['object_key'])
  for old,new in library['aliases'].items():
   if '/'+new in links:links['/'+old]=links['/'+new]
  # Known directory indexes also accept their directory spelling.

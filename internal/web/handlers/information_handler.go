@@ -29,10 +29,23 @@ func NewInformationHandler(q *db.Queries, cfg *config.Config, renderer *render.E
 }
 
 func (h *InformationHandler) Register(r chi.Router) {
+	r.Get("/relics", h.Page)
+	r.Get("/relics/{slug}", h.Page)
 	for _, path := range []string{"/ruined", "/history", "/contacts", "/helios", "/pilgrims", "/lawyer", "/lawyer/common", "/lawyer/common/federal-law-125", "/lawyer/common/legal-positions"} {
 		r.Get(path, h.Page)
 	}
 	for old, target := range map[string]string{
+		"/relics/": "/relics", "/svytany.html": "/relics",
+		"/svytany1.html": "/relics/alexei-life", "/svytany2.html": "/relics/sovereign-history",
+		"/svytany3.html": "/relics/diveyevo", "/svytany4.html": "/relics/sovereign-icon",
+		"/svytany4-.html": "/relics/sovereign-icon", "/svytany_derzhavnaya-.html": "/relics/sovereign-icon",
+		"/svytany_derzhavnaya_history.html": "/relics/sovereign-history",
+		"/svytany5.html":                    "/relics/recollections", "/svytany6.html": "/relics/pererva",
+		"/svytany7.html": "/relics/zharov", "/svytany8.html": "/relics/akathist-excerpts",
+		"/svytany9.html": "/relics/prayers", "/svytany10.html": "/relics/appeal",
+		"/svytany11.html": "/relics/alexei-icon", "/svytany12.html": "/relics/alexei-troparion",
+		"/svytany13.html": "/relics/alexei-kontakion", "/svytany14.html": "/relics/diveyevo-troparion",
+		"/svytany15.html": "/relics/diveyevo-kontakion", "/svytany-marche.html": "/relics/procession-2004",
 		"/ruined/": "/ruined", "/rh.html": "/ruined",
 		"/history/": "/history", "/history.html": "/history",
 		"/contacts/": "/contacts", "/contact.html": "/contacts",
@@ -65,7 +78,7 @@ func (h *InformationHandler) Page(w http.ResponseWriter, r *http.Request) {
 	v.Body, v.Contents = libraryArticle(page.Body)
 	if page.Path != "/"+page.Section {
 		v.Trail = append(v.Trail, viewmodel.LibraryLink{Title: h.T(r, "menu.item."+page.Section), URL: "/" + page.Section})
-		if page.Path != "/lawyer/common" {
+		if page.Section == "lawyer" && page.Path != "/lawyer/common" {
 			v.Trail = append(v.Trail, viewmodel.LibraryLink{Title: h.T(r, "information.common"), URL: "/lawyer/common"})
 		}
 	}

@@ -26,7 +26,7 @@ func init() {
 	}
 }
 
-var currentRoute = regexp.MustCompile(`^/(?:news(?:/[1-9][0-9]*)?|talks(?:/[1-9][0-9]*)?|gallery(?:/[a-z0-9-]+)?|lib(?:/section/[1-9][0-9]*|/read/[a-z0-9-]+)?|music(?:/(?:section|item)/[1-9][0-9]*)?|schedule|thoughts|prayers|contacts|helios|history|ruined|pilgrims|lawyer(?:/common(?:/federal-law-125|/legal-positions)?)?)/?$`)
+var currentRoute = regexp.MustCompile(`^/(?:news(?:/[1-9][0-9]*)?|talks(?:/[1-9][0-9]*)?|gallery(?:/[a-z0-9-]+)?|lib(?:/section/[1-9][0-9]*|/read/[a-z0-9-]+)?|music(?:/(?:section|item)/[1-9][0-9]*)?|relics(?:/[a-z0-9-]+)?|schedule|thoughts|prayers|contacts|helios|history|ruined|pilgrims|lawyer(?:/common(?:/federal-law-125|/legal-positions)?)?)/?$`)
 
 func OldHost(u *url.URL) bool {
 	host := strings.ToLower(u.Hostname())

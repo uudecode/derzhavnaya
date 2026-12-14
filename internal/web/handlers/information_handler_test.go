@@ -54,7 +54,7 @@ func informationRouter(t *testing.T) (*chi.Mux, *informationFixture) {
 			Locale, Title, Body string
 		}
 	}
-	for _, folder := range []string{"../../../data/information/", "../../../data/information/community/", "../../../data/information/history/", "../../../data/information/ruined/"} {
+	for _, folder := range []string{"../../../data/information/", "../../../data/information/community/", "../../../data/information/history/", "../../../data/information/ruined/", "../../../data/information/relics/"} {
 		for path, target := range map[string]any{folder + "catalogue.json": &source, folder + "localized.json": &localized} {
 			b, err := os.ReadFile(path)
 			if err != nil {
@@ -90,7 +90,7 @@ func informationRouter(t *testing.T) (*chi.Mux, *informationFixture) {
 	r.Use(LanguageMiddleware)
 	r.Use(func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			menu := []models.MenuItem{{Label: "menu.item.lib", Url: "/lib"}, {Label: "menu.item.lawyer", Url: "/lawyer"}, {Label: "menu.item.pilgrims", Url: "/pilgrims"}, {Label: "menu.item.contacts", Url: "/contacts"}, {Label: "menu.item.helios", Url: "/helios"}, {Label: "menu.item.history", Url: "/history"}, {Label: "menu.item.ruined", Url: "/ruined"}}
+			menu := []models.MenuItem{{Label: "menu.item.lib", Url: "/lib"}, {Label: "menu.item.lawyer", Url: "/lawyer"}, {Label: "menu.item.pilgrims", Url: "/pilgrims"}, {Label: "menu.item.contacts", Url: "/contacts"}, {Label: "menu.item.helios", Url: "/helios"}, {Label: "menu.item.history", Url: "/history"}, {Label: "menu.item.ruined", Url: "/ruined"}, {Label: "menu.item.relics", Url: "/relics"}}
 			next.ServeHTTP(w, r.WithContext(context.WithValue(r.Context(), types.MenuKey, menu)))
 		})
 	})
@@ -127,6 +127,17 @@ func TestInformationAllPagesLanguagesAndNavigation(t *testing.T) {
 					t.Fatal("Missing lightbox script")
 				}
 			}
+			if p.Section == "relics" {
+				if strings.Count(body, `id="gallery-lightbox"`) != 1 || !strings.Contains(body, `src="/static/js/gallery-lightbox.js"`) {
+					t.Fatal("Missing relics lightbox")
+				}
+				if strings.Contains(body, `href="/lawyer/common"`) {
+					t.Fatal("Unrelated lawyer breadcrumb")
+				}
+				if p.Path != "/relics" && !strings.Contains(body, `href="/relics"`) {
+					t.Fatal("Missing relics breadcrumb")
+				}
+			}
 			if p.Path == "/contacts" {
 				for _, id := range []string{"7802154576", "784201001", "044030766", "40703810101000505592", "30101810400000000766", "1037858011960", "116963789425", "R506936892275", "Z565874080535", "E162288026904", "U172787073033", "B302292877084"} {
 					if !strings.Contains(body, id) {
@@ -137,7 +148,7 @@ func TestInformationAllPagesLanguagesAndNavigation(t *testing.T) {
 			if w.Code != 200 || strings.Contains(body, "ZgotmplZ") {
 				t.Fatalf("Bad rendering: %d", w.Code)
 			}
-			if !strings.Contains(body, `lang="`+p.ContentLang+`">`+p.Title) || !strings.Contains(body, `<article class="library-body" lang="`+p.ContentLang+`">`) {
+			if !strings.Contains(body, `lang="`+p.ContentLang+`">`+p.Title) || !strings.Contains(body, `<article class="library-body" lang="`+p.ContentLang+`"`) {
 				t.Fatal("Incorrect title or content language")
 			}
 			active := regexp.MustCompile(`<a[^>]*aria-current="page"[^>]*>`).FindAllString(body, -1)
@@ -164,6 +175,15 @@ func TestInformationAllPagesLanguagesAndNavigation(t *testing.T) {
 			}
 			for _, n := range nodes {
 				walk(n)
+			}
+			if dir := os.Getenv("INFORMATION_PREVIEW_DIR"); dir != "" && p.Section == "relics" {
+				if e := os.MkdirAll(dir, 0700); e != nil {
+					t.Fatal(e)
+				}
+				name := strings.ReplaceAll(p.Path, "/", "_") + "_" + p.ContentLang + ".html"
+				if e := os.WriteFile(dir+"/"+name, w.Body.Bytes(), 0600); e != nil {
+					t.Fatal(e)
+				}
 			}
 		})
 	}

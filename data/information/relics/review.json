@@ -1,0 +1,452 @@
+{
+  "model": "derzhavnaya-translator",
+  "translation_and_review_cost_usd": 2.250228,
+  "reviews": [
+    {
+      "page": "/relics/akathist-excerpts",
+      "corrections": [
+        {
+          "id": 12,
+          "lang": "en",
+          "text": "Our Intercessor before the Trinity: it is not pity,",
+          "issue": "Reversed predicative relationship across lines 12–13."
+        },
+        {
+          "id": 13,
+          "lang": "en",
+          "text": "The torment upon the wheel of clay.",
+          "issue": "Restores the subject of the preceding predicate."
+        },
+        {
+          "id": 12,
+          "lang": "fr",
+          "text": "Notre Protectrice auprès de la Trinité : ce n’est pas de la pitié,",
+          "issue": "Reversed predicative relationship across lines 12–13."
+        },
+        {
+          "id": 13,
+          "lang": "fr",
+          "text": "Le tourment sur le tour d’argile.",
+          "issue": "Restores the subject of the preceding predicate."
+        },
+        {
+          "id": 40,
+          "lang": "en",
+          "text": "From the flicker of our accustomed lot",
+          "issue": "Restores the direction from one state to another across lines 40–42."
+        },
+        {
+          "id": 40,
+          "lang": "fr",
+          "text": "Du papillonnement de notre sort coutumier",
+          "issue": "Restores the direction from one state to another across lines 40–42."
+        },
+        {
+          "id": 49,
+          "lang": "fr",
+          "text": "Après avoir secoué un sac de grosse toile de liber rempli de paroles...",
+          "issue": "Рогожный denotes bast matting, not raffia."
+        },
+        {
+          "id": 75,
+          "lang": "fr",
+          "text": "Ô toi que nous chantons, accueille la prière qui s’écoule",
+          "issue": "The flowing quality modifies the prayer, not the people."
+        },
+        {
+          "id": 76,
+          "lang": "fr",
+          "text": "Du peuple.............",
+          "issue": "Restores the modifier to the preceding noun and removes added emphasis on continuity."
+        }
+      ]
+    },
+    {
+      "page": "/relics/alexei-icon",
+      "corrections": [
+        {
+          "id": 1,
+          "lang": "fr",
+          "text": "Icône vénérée du tsarévitch Alexis, saint porteur de la Passion",
+          "issue": "Orthodox title страстотерпец mistranslated"
+        },
+        {
+          "id": 4,
+          "lang": "fr",
+          "text": "L’iconographe Igor Kalouguine eut un songe empreint de grâce, dans lequel il lui fut ordonné de peindre une icône du tsarévitch Alexis, saint porteur de la Passion, et de la remettre aux enfants. Il vit même le lieu précis où l’icône devait être remise. Il s’agissait du centre « Hélios », qui abrite",
+          "issue": "Orthodox title страстотерпец mistranslated"
+        },
+        {
+          "id": 7,
+          "lang": "fr",
+          "text": "Conscient de l’importance de ce qui s’était passé, l’iconographe alla demander conseil à l’archiprêtre Jean Mironov, prêtre bien connu de Saint-Pétersbourg. Ayant reçu la bénédiction du père Jean pour accomplir ce qui lui avait été ordonné en songe, il peignit en 2001 l’icône du tsarévitch Alexis et la remit à notre église. Depuis lors, l’icône de saint Alexis, porteur de la Passion, se trouve au centre de l’église, accueillant tous ceux qui y entrent. À l’occasion du 100e anniversaire de la naissance du tsarévitch, notre église a fait éditer de petites images de dévotion reproduisant cette icône, que vous pouvez commander en",
+          "issue": "Orthodox title страстотерпец mistranslated"
+        }
+      ]
+    },
+    {
+      "page": "/relics/alexei-kontakion",
+      "corrections": [
+        {
+          "id": 1,
+          "lang": "fr",
+          "text": "Icône vénérée du saint tsarévitch Alexis, porteur de la Passion",
+          "issue": "Incorrect rendering of the Orthodox title страстотерпец."
+        }
+      ]
+    },
+    {
+      "page": "/relics/alexei-life",
+      "corrections": [
+        {
+          "id": 1,
+          "lang": "fr",
+          "text": "Icône vénérée du saint tsarévitch Alexis, porteur de la Passion",
+          "issue": "Orthodox title страстотерпец mistranslated"
+        },
+        {
+          "id": 2,
+          "lang": "fr",
+          "text": "« Je veux que tout le monde soit heureux » — À l’occasion du 100e anniversaire de la naissance du saint tsarévitch Alexis, porteur de la Passion",
+          "issue": "Orthodox title страстотерпец mistranslated"
+        },
+        {
+          "id": 3,
+          "lang": "en",
+          "text": "The Holy Passion-bearer Tsarevich Alexei was born on 30 July (12 August, New Style) 1904. He was a child granted in answer to prayer: for 10 years, all of Orthodox Russia, and in the 1st place the imperial family itself, had prayed and awaited the birth of an heir to the throne. He was born after long prayers by his father and mother, Emperor Nicholas II and Empress Alexandra Feodorovna, at the Lower Imperial Dacha in Alexandria Park, near Peterhof.",
+          "issue": "Digit ordinal 1st omitted"
+        },
+        {
+          "id": 3,
+          "lang": "fr",
+          "text": "Le saint tsarévitch Alexis, porteur de la Passion, naquit le 30 juillet (12 août selon le nouveau calendrier) 1904. C’était un enfant obtenu par la prière : pendant 10 ans, toute la Russie orthodoxe, et en 1er lieu la famille impériale elle-même, avait prié et attendu la naissance d’un héritier du trône. Il naquit après de longues prières de son père et de sa mère, l’empereur Nicolas II et l’impératrice Alexandra Feodorovna, à la Datcha impériale inférieure, dans le parc Alexandria, près de Peterhof.",
+          "issue": "Orthodox title страстотерпец mistranslated"
+        },
+        {
+          "id": 9,
+          "lang": "fr",
+          "text": "La chambre de jour du tsarévitch Alexis enfant.",
+          "issue": "Day nursery mistranslated as playroom"
+        },
+        {
+          "id": 11,
+          "lang": "en",
+          "text": "Emperor Nicholas II,",
+          "issue": "Missing opening comma for parenthetical phrase in node 12"
+        },
+        {
+          "id": 11,
+          "lang": "fr",
+          "text": "L’empereur Nicolas II,",
+          "issue": "Missing opening comma for parenthetical phrase in node 12"
+        },
+        {
+          "id": 31,
+          "lang": "fr",
+          "text": "Alexandria. La Datcha inférieure. La chambre de jour du tsarévitch Alexis enfant.",
+          "issue": "Day nursery mistranslated as playroom"
+        }
+      ]
+    },
+    {
+      "page": "/relics/alexei-troparion",
+      "corrections": [
+        {
+          "id": 1,
+          "lang": "fr",
+          "text": "Icône vénérée du saint tsarévitch Alexis, porteur de la Passion",
+          "issue": "Incorrect rendering of the Orthodox title страстотерпец."
+        },
+        {
+          "id": 3,
+          "lang": "fr",
+          "text": "Ô saint rejeton de la souche des Romanov, / ô tsarévitch Alexis, porteur de la Passion, / sur terre tu fus couronné de maladies et de larmes, / et enfin de ton propre sang ; / maintenant que tu te tiens dans les cieux devant le Christ Roi, / supplie-Le d’établir un législateur en terre de Russie, // afin que nous comprenions que nous ne sommes que des hommes.",
+          "issue": "Incorrect rendering of the Orthodox title страстотерпец."
+        }
+      ]
+    },
+    {
+      "page": "/relics/appeal",
+      "corrections": []
+    },
+    {
+      "page": "/relics/diveyevo-kontakion",
+      "corrections": [
+        {
+          "id": 1,
+          "lang": "en",
+          "text": "Fragments of the relics of the Venerable Martha and Alexandra of Diveyevo",
+          "issue": "Omission of the monastic saintly title преподобных."
+        },
+        {
+          "id": 1,
+          "lang": "fr",
+          "text": "Parcelles des reliques des saintes vénérables Marthe et Alexandra de Diveïevo",
+          "issue": "Omission du titre monastique преподобных."
+        }
+      ]
+    },
+    {
+      "page": "/relics/diveyevo-troparion",
+      "corrections": [
+        {
+          "id": 1,
+          "lang": "en",
+          "text": "Fragments of the Relics of the Venerable Martha and Alexandra of Diveyevo",
+          "issue": "Omission of the monastic title «преподобных»."
+        },
+        {
+          "id": 1,
+          "lang": "fr",
+          "text": "Parcelles des reliques des vénérables Marthe et Alexandra de Diveïevo",
+          "issue": "Omission du titre monastique « преподобных »."
+        },
+        {
+          "id": 3,
+          "lang": "en",
+          "text": "You have been revealed as the adornment of the Russian land,/ O superiors of the Monastery of Diveyevo,/ our venerable mothers Alexandra, Martha and Helena,/ who fulfilled the blessing of the Queen of Heaven/ and acquired boldness before the Lord,/ pray before the Throne of the Most Holy Trinity/ for the salvation of our souls.",
+          "issue": "The source does not specify «first»."
+        },
+        {
+          "id": 3,
+          "lang": "fr",
+          "text": "Vous vous êtes révélées être la parure de la terre russe,/ ô supérieures du monastère de Diveïevo,/ nos vénérables mères Alexandra, Marthe et Hélène,/ vous qui avez accompli la bénédiction de la Reine des Cieux/ et acquis l’assurance auprès du Seigneur,/ priez devant le Trône de la Très Sainte Trinité/ pour le salut de nos âmes.",
+          "issue": "Le texte source ne précise pas « premières »."
+        }
+      ]
+    },
+    {
+      "page": "/relics/diveyevo",
+      "corrections": [
+        {
+          "id": 0,
+          "lang": "en",
+          "text": "Particles of the Relics of the Venerable Martha and Alexandra of Diveyevo",
+          "issue": "Monastic title преподобных omitted."
+        },
+        {
+          "id": 0,
+          "lang": "fr",
+          "text": "Parcelles des reliques des saintes vénérables Marthe et Alexandra de Diveïevo",
+          "issue": "Monastic title преподобных omitted."
+        },
+        {
+          "id": 1,
+          "lang": "en",
+          "text": "Particles of the Relics of the Venerable Martha and Alexandra of Diveyevo",
+          "issue": "Monastic title преподобных omitted."
+        },
+        {
+          "id": 1,
+          "lang": "fr",
+          "text": "Parcelles des reliques des saintes vénérables Marthe et Alexandra de Diveïevo",
+          "issue": "Monastic title преподобных omitted."
+        },
+        {
+          "id": 2,
+          "lang": "en",
+          "text": "Our church has particles of the relics of the Venerable Martha and Alexandra of Diveyevo.",
+          "issue": "Monastic title прпп. omitted."
+        },
+        {
+          "id": 2,
+          "lang": "fr",
+          "text": "Notre église abrite des parcelles des reliques des saintes vénérables Marthe et Alexandra de Diveïevo.",
+          "issue": "Monastic title прпп. omitted."
+        },
+        {
+          "id": 4,
+          "lang": "en",
+          "text": "The Life of the Venerable Alexandra, Foundress of the Convent of Diveyevo",
+          "issue": "Monastic title прп. omitted."
+        },
+        {
+          "id": 4,
+          "lang": "fr",
+          "text": "Vie de sainte vénérable Alexandra, fondatrice du monastère de Diveïevo",
+          "issue": "Monastic title прп. omitted."
+        },
+        {
+          "id": 5,
+          "lang": "en",
+          "text": "The Life of the Venerable Martha of Diveyevo",
+          "issue": "Monastic title прп. omitted."
+        },
+        {
+          "id": 5,
+          "lang": "fr",
+          "text": "Vie de sainte vénérable Marthe de Diveïevo",
+          "issue": "Monastic title прп. omitted."
+        },
+        {
+          "id": 6,
+          "lang": "en",
+          "text": "The Life of the Venerable Helena of Diveyevo",
+          "issue": "Monastic title прп. omitted."
+        },
+        {
+          "id": 6,
+          "lang": "fr",
+          "text": "Vie de sainte vénérable Hélène de Diveïevo",
+          "issue": "Monastic title прп. omitted."
+        },
+        {
+          "id": 11,
+          "lang": "en",
+          "text": "Particles of the Relics of the Venerable Martha and Alexandra of Diveyevo",
+          "issue": "Monastic title преподобных omitted."
+        },
+        {
+          "id": 11,
+          "lang": "fr",
+          "text": "Parcelles des reliques des saintes vénérables Marthe et Alexandra de Diveïevo",
+          "issue": "Monastic title преподобных omitted."
+        }
+      ]
+    },
+    {
+      "page": "/relics/pererva",
+      "corrections": []
+    },
+    {
+      "page": "/relics/prayers",
+      "corrections": []
+    },
+    {
+      "page": "/relics/procession-2004",
+      "corrections": [
+        {
+          "id": 9,
+          "lang": "fr",
+          "text": ". Par la miséricorde de Dieu et les prières des saints porteurs de la Passion de la famille impériale, des orthodoxes venus de divers coins de Russie se sont réunis pour la procession.",
+          "issue": "Orthodox title of the Royal Passion-bearers mistranslated"
+        }
+      ]
+    },
+    {
+      "page": "/relics/recollections",
+      "corrections": [
+        {
+          "id": 14,
+          "lang": "en",
+          "text": "Knowing the extraordinary strength of the faith and prayer of our Sovereign Nicholas the Second and His particularly reverent veneration of the Mother of God (let us recall the Cathedral of the Feodorovskaya Icon of the Mother of God at Tsarskoye Selo), we can have no doubt that it was He who prevailed upon the Queen of Heaven through His prayers to take upon Herself supreme royal authority over the people who had rejected their anointed Tsar. And Our Lady came to the “House of the Theotokos,” prepared for Her by the whole of Russian history, at the most grievous moment in the life of God’s chosen people, at the moment of their greatest spiritual fall, and assumed the succession to the sovereign power of the Russian state when the very idea of the people’s Orthodox autocratic authority was trampled underfoot in the name of the arbitrary rule of Satan. That is why the gaze of Her wondrous eyes, filled with the tears of the wrath of Divine and maternal love, is so stern, severe and sorrowful; that is why Her royal mantle is soaked in the blood of Russian martyrs and the diamond tears of Russia’s innocent martyrs adorn Her crown.",
+          "issue": "Народная власть means the people’s authority, not rule over the people."
+        },
+        {
+          "id": 14,
+          "lang": "fr",
+          "text": "Connaissant la force exceptionnelle de la foi et de la prière de notre souverain Nicolas II et Sa vénération toute particulière, empreinte de révérence, pour la Mère de Dieu (rappelons-nous la cathédrale de l’icône de la Mère de Dieu « Féodorovskaïa » à Tsarskoïé Selo), nous ne pouvons douter que ce soit Lui qui, par Ses supplications, ait obtenu de la Reine des Cieux qu’Elle assume le pouvoir royal suprême sur le peuple qui avait rejeté son Tsar oint de Dieu. Et notre Souveraine vint dans la « Maison de la Mère de Dieu », que Lui avait préparée toute l’histoire russe, au moment le plus douloureux de la vie du peuple élu de Dieu, au moment de sa plus grande déchéance spirituelle, et Elle assuma la succession du pouvoir souverain de l’État russe, alors que l’idée même d’un pouvoir populaire orthodoxe et autocratique était foulée aux pieds au nom du pouvoir arbitraire de Satan. Voilà pourquoi le regard de Ses yeux merveilleux, emplis des larmes de la colère de l’amour divin et maternel, est si rigoureux, si sévère et si affligé ; voilà pourquoi Son manteau de pourpre royal est imbibé du sang des martyrs russes et pourquoi les larmes de diamant des innocents martyrs russes ornent Sa couronne.",
+          "issue": "Incorrect regnal name and rendering of the Feodorovskaya icon’s name."
+        }
+      ]
+    },
+    {
+      "page": "/relics",
+      "corrections": [
+        {
+          "id": 12,
+          "lang": "fr",
+          "text": "L’icône vénérée du saint tsarévitch Alexis, porteur de la Passion",
+          "issue": "Incorrect rendering of the Orthodox title страстотерпец"
+        },
+        {
+          "id": 15,
+          "lang": "fr",
+          "text": "– À l’occasion du 100e anniversaire de la naissance du saint tsarévitch Alexis, porteur de la Passion",
+          "issue": "Incorrect rendering of the Orthodox title страстотерпец"
+        },
+        {
+          "id": 19,
+          "lang": "en",
+          "text": "Fragments of the Relics of the Venerable Martha and Alexandra of Diveyevo",
+          "issue": "Omission of the monastic title преподобных"
+        },
+        {
+          "id": 19,
+          "lang": "fr",
+          "text": "Parcelles des reliques des saintes vénérables Marthe et Alexandra de Diveïevo",
+          "issue": "Omission of the monastic title преподобных"
+        },
+        {
+          "id": 21,
+          "lang": "en",
+          "text": "Life of the Venerable Alexandra, Foundress of Diveyevo",
+          "issue": "Omission of the monastic title прп."
+        },
+        {
+          "id": 21,
+          "lang": "fr",
+          "text": "Vie de sainte Alexandra la Vénérable, fondatrice de Diveïevo",
+          "issue": "Omission of the monastic title прп."
+        },
+        {
+          "id": 22,
+          "lang": "en",
+          "text": "Life of the Venerable Martha of Diveyevo",
+          "issue": "Omission of the monastic title прп."
+        },
+        {
+          "id": 22,
+          "lang": "fr",
+          "text": "Vie de sainte Marthe la Vénérable de Diveïevo",
+          "issue": "Omission of the monastic title прп."
+        },
+        {
+          "id": 23,
+          "lang": "en",
+          "text": "Life of the Venerable Helena of Diveyevo",
+          "issue": "Omission of the monastic title прп."
+        },
+        {
+          "id": 23,
+          "lang": "fr",
+          "text": "Vie de sainte Hélène la Vénérable de Diveïevo",
+          "issue": "Omission of the monastic title прп."
+        },
+        {
+          "id": 27,
+          "lang": "fr",
+          "text": "Icône du saint tsarévitch Alexis, porteur de la Passion",
+          "issue": "Incorrect rendering of the Orthodox title страстотерпец"
+        },
+        {
+          "id": 28,
+          "lang": "en",
+          "text": "Icon of the Venerable Martha and Alexandra of Diveyevo",
+          "issue": "Omission of the monastic title преподобных"
+        },
+        {
+          "id": 28,
+          "lang": "fr",
+          "text": "Icône des saintes vénérables Marthe et Alexandra de Diveïevo",
+          "issue": "Omission of the monastic title преподобных"
+        }
+      ]
+    },
+    {
+      "page": "/relics/sovereign-history",
+      "corrections": [
+        {
+          "id": 3,
+          "lang": "fr",
+          "text": "L’icône de la Mère de Dieu « Souveraine » se manifesta au peuple orthodoxe russe le 2 (15) mars 1917, le jour même de l’abdication du saint tsar Nicolas II, porteur de la Passion.",
+          "issue": "Incorrect rendering of the Orthodox title страстотерпец."
+        },
+        {
+          "id": 7,
+          "lang": "fr",
+          "text": "Le jour de la découverte de l’icône à Kolomenskoïé, une source aux vertus curatives apparut. Elle jaillit de terre sur la pente qui descend vers la Moskova, juste en face du trône royal des Riourikides, tourné vers la rivière et situé sur la galerie extérieure de l’église de l’Ascension du Seigneur.",
+          "issue": "Added characterization of the healing spring as miraculous."
+        }
+      ]
+    },
+    {
+      "page": "/relics/sovereign-icon",
+      "corrections": []
+    },
+    {
+      "page": "/relics/zharov",
+      "corrections": []
+    }
+  ]
+}
