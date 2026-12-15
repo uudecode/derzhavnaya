@@ -7,6 +7,7 @@ import (
 	"Derzhavnaya/internal/logger"
 	"Derzhavnaya/internal/news"
 	"Derzhavnaya/internal/schedule"
+	"Derzhavnaya/internal/talks"
 	"Derzhavnaya/internal/tools"
 	"Derzhavnaya/internal/translation"
 	"Derzhavnaya/internal/web/auth"
@@ -42,6 +43,7 @@ func main() {
 		translation.Module,
 		schedule.Module,
 		news.Module,
+		talks.Module,
 	)
 
 	app.Run()

@@ -110,4 +110,15 @@ func TestArchiveMigration(t *testing.T) {
 	}
 	must(goose.UpTo(conn, "migrations", 32))
 	verify()
+	// The next migration must compose with the complete schema without queuing
+	// the imported archive for paid translation.
+	must(goose.UpTo(conn, "migrations", 33))
+	verify()
+	var jobs int
+	must(conn.QueryRow(`SELECT count(*) FROM web.talk_translation_job`).Scan(&jobs))
+	if jobs != 0 {
+		t.Fatal("archive translation queued by migration")
+	}
+	must(goose.DownTo(conn, "migrations", 32))
+	verify()
 }

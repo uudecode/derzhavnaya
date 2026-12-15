@@ -18,6 +18,11 @@ func CSRF(next http.Handler) http.Handler {
 		if strings.HasPrefix(r.URL.Path, "/admin/news") {
 			r.Body = http.MaxBytesReader(w, r.Body, 12<<20)
 		}
+		if strings.HasPrefix(r.URL.Path, "/admin/talks") {
+			r.Body = http.MaxBytesReader(w, r.Body, 2<<20)
+		} else if r.URL.Path == "/talks/ask" {
+			r.Body = http.MaxBytesReader(w, r.Body, 128<<10)
+		}
 		h.ServeHTTP(w, r)
 	})
 }

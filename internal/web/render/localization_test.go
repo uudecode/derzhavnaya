@@ -36,7 +36,7 @@ func dictionaryFromMigrations(t *testing.T) *interfaceDictionary {
 	t.Helper()
 	d := &interfaceDictionary{values: map[string]string{}}
 	tuple := regexp.MustCompile(`\('([^']+)',\s*'(ru|en|fr)',\s*'((?:[^']|'')*)'\)`)
-	for _, name := range []string{"00010_common_translations.sql", "00011_menu_translations.sql", "00012_more_translations.sql", "00014_interface_localization.sql", "00015_gallery.sql", "00016_gallery_lightbox.sql", "00017_news.sql", "00018_library.sql", "00031_footer_credit.sql", "00032_remaining_archive.sql"} {
+	for _, name := range []string{"00010_common_translations.sql", "00011_menu_translations.sql", "00012_more_translations.sql", "00014_interface_localization.sql", "00015_gallery.sql", "00016_gallery_lightbox.sql", "00017_news.sql", "00018_library.sql", "00031_footer_credit.sql", "00032_remaining_archive.sql", "00033_question_editor.sql"} {
 		content, err := schema.MigrationsFS.ReadFile("migrations/" + name)
 		if err != nil {
 			t.Fatal(err)
@@ -51,7 +51,7 @@ func dictionaryFromMigrations(t *testing.T) *interfaceDictionary {
 
 func TestLocalizedPages(t *testing.T) {
 	for _, lang := range []string{"ru", "en", "fr"} {
-		for _, page := range []string{"index.html", "gallery.html", "talks.html", "login.html", "news.html", "library.html"} {
+		for _, page := range []string{"index.html", "gallery.html", "talks.html", "question_form.html", "login.html", "news.html", "library.html"} {
 			t.Run(lang+"/"+page, func(t *testing.T) {
 				dictionary := dictionaryFromMigrations(t)
 				trans := translator.NewTranslator(nil)

@@ -11,6 +11,7 @@ type Handler interface {
 
 var Module = fx.Options(
 	fx.Provide(
+		fx.Annotate(NewTalksEditor, fx.As(new(Handler)), fx.ResultTags(`group:"handlers"`)),
 		fx.Annotate(NewArchiveHandler, fx.As(new(Handler)), fx.ResultTags(`group:"handlers"`)),
 		fx.Annotate(NewMusicHandler, fx.As(new(Handler)), fx.ResultTags(`group:"handlers"`)),
 		fx.Annotate(NewNewsEditor, fx.As(new(Handler)), fx.ResultTags(`group:"handlers"`)),

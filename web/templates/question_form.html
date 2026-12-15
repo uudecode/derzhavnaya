@@ -1,0 +1,19 @@
+{{template "base" .}}
+{{define "title"}}{{.Page.Title}}{{end}}
+{{define "content"}}
+<link rel="stylesheet" href="/static/css/news_editor.css">
+<main class="max-w-[1440px] mx-auto px-4 py-8"><div class="flex flex-col md:flex-row gap-12 items-start"><aside class="relative md:sticky md:top-24 w-full md:w-64 shrink-0">{{template "menu" .}}</aside>
+<section class="news-editor-main"><a href="/talks">← {{T . "talks.title"}}</a><h1>{{.Page.Title}}</h1>
+{{if .Page.Sent}}<p class="editor-notice" role="status">{{T . "talks.ask_sent"}}</p>
+{{else}}<p>{{T . "talks.ask_intro"}}</p><p>{{T . "talks.ask_language"}}</p><p>{{T . "talks.ask_privacy"}}</p>
+{{if .Page.Error}}<p class="editor-error" role="alert">{{.Page.Error}}</p>{{end}}
+<form method="post" action="/talks/ask" class="news-editor-form">
+<input type="hidden" name="csrf_token" value="{{.Base.CSRFToken}}"><input type="hidden" name="request_id" value="{{.Page.Request}}">
+<label>{{T . "talks.ask_name"}}<input name="name" autocomplete="nickname" maxlength="120" value="{{.Page.Name}}" required></label>
+<label>{{T . "talks.ask_email"}}<input name="email" type="email" autocomplete="email" maxlength="254" value="{{.Page.Email}}"></label>
+<label>{{T . "talks.ask_question"}}<textarea name="question" rows="12" minlength="5" maxlength="10000" required>{{.Page.Question}}</textarea></label>
+<div hidden aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<label class="editor-check"><input type="checkbox" name="consent" value="yes" {{if .Page.Consent}}checked{{end}} required> {{T . "talks.ask_consent"}}</label>
+<button class="editor-primary">{{T . "talks.ask_send"}}</button>
+</form>{{end}}</section></div></main>
+{{end}}

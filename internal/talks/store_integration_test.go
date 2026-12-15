@@ -1,0 +1,172 @@
+package talks
+
+import (
+	"context"
+	"errors"
+	"os"
+	"strings"
+	"testing"
+
+	"Derzhavnaya/internal/db"
+	"Derzhavnaya/schema"
+	"github.com/google/uuid"
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
+)
+
+func TestQuestionLifecycle(t *testing.T) {
+	dsn := os.Getenv("TALKS_TEST_DSN")
+	if dsn == "" {
+		t.Skip("TALKS_TEST_DSN not set")
+	}
+	cfg, e := pgxpool.ParseConfig(dsn)
+	if e != nil || cfg.ConnConfig.Database != "talks_editor_test" {
+		t.Fatal("requires isolated talks_editor_test")
+	}
+	ctx := context.Background()
+	p, e := pgxpool.NewWithConfig(ctx, cfg)
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer p.Close()
+	must := func(e error) {
+		t.Helper()
+		if e != nil {
+			t.Fatal(e)
+		}
+	}
+	_, e = p.Exec(ctx, `DROP SCHEMA IF EXISTS web CASCADE;DROP TABLE IF EXISTS public.hram_talk CASCADE;
+ CREATE SCHEMA web;CREATE TABLE web.users(id uuid PRIMARY KEY);INSERT INTO web.users VALUES('00000000-0000-0000-0000-000000000001');
+ CREATE TABLE web.translation(key text,lang text,value text,UNIQUE(key,lang));
+ CREATE TABLE public.hram_talk(id integer PRIMARY KEY,data_q date,name varchar(255) NOT NULL DEFAULT '',email varchar(255) NOT NULL DEFAULT '',question text NOT NULL,answer text NOT NULL,data_a date,flag integer);
+ INSERT INTO public.hram_talk VALUES(8461,'2020-01-01','Иван','private@example.test','<p>Вопрос</p>','<p>Ответ</p>',NULL,1);
+ INSERT INTO public.hram_talk VALUES(8460,'2020-01-01','Имя','','Вопрос','',NULL,1);`)
+	must(e)
+	for _, name := range []string{"00021_talk_translations.sql", "00033_question_editor.sql"} {
+		b, e := schema.MigrationsFS.ReadFile("migrations/" + name)
+		must(e)
+		_, e = p.Exec(ctx, strings.Split(string(b), "-- +goose Down")[0])
+		must(e)
+	}
+	_, e = p.Exec(ctx, `INSERT INTO web.talk_translation VALUES(8461,'en','Иван','<p>Вопрос</p>','<p>Ответ</p>','Ivan','<p>Question</p>','<p>Answer</p>'),(8461,'fr','Иван','<p>Вопрос</p>','<p>Ответ</p>','Ivan','<p>Question</p>','<p>Réponse</p>');`)
+	must(e)
+	s := NewStore(p)
+	queries := db.New(p)
+	actor := "00000000-0000-0000-0000-000000000001"
+	old, e := s.Get(ctx, 8461)
+	must(e)
+	if old.Translations[0].Status != "ready" {
+		t.Fatal("lost existing translation")
+	}
+	old.Email = "changed@example.test"
+	must(s.Save(ctx, &old, actor))
+	if old.DateA != "" {
+		t.Fatal("invented date for an old answer")
+	}
+	_, e = s.Claim(ctx)
+	if !errors.Is(e, pgx.ErrNoRows) {
+		t.Fatal("unchanged archive queued for translation", e)
+	}
+	_, e = queries.GetPublishedQuestion(ctx, db.GetPublishedQuestionParams{ID: 8460, Locale: "en"})
+	if !errors.Is(e, pgx.ErrNoRows) {
+		t.Fatal("unanswered record exposed", e)
+	}
+	request := uuid.NewString()
+	results := make(chan error, 2)
+	for range 2 {
+		go func() {
+			results <- s.Submit(ctx, request, "browser-one", "Мария", "private@example.test", "Можно ли <b>задать</b> вопрос?")
+		}()
+	}
+	for range 2 {
+		must(<-results)
+	}
+	must(s.Submit(ctx, request, "browser-one", "Мария", "private@example.test", "Можно ли <b>задать</b> вопрос?"))
+	var id int64
+	var count int
+	must(p.QueryRow(ctx, `SELECT count(*),max(talk_id) FROM web.talk_submission`).Scan(&count, &id))
+	if count != 1 || id <= 8461 {
+		t.Fatal("duplicate submission or bad sequence", count, id)
+	}
+	d, e := s.Get(ctx, id)
+	must(e)
+	if d.State != "pending" || strings.Contains(d.Question, "<b>") || !strings.Contains(d.Question, "&lt;b&gt;") {
+		t.Fatal("new question is not private plain text", d)
+	}
+	_, e = queries.GetPublishedQuestion(ctx, db.GetPublishedQuestionParams{ID: int32(id), Locale: "en"})
+	if !errors.Is(e, pgx.ErrNoRows) {
+		t.Fatal("pending record exposed")
+	}
+	_, e = s.Claim(ctx)
+	if !errors.Is(e, pgx.ErrNoRows) {
+		t.Fatal("pending record sent to translation")
+	}
+	d.State = "published"
+	if s.Save(ctx, &d, actor) == nil {
+		t.Fatal("published without answer")
+	}
+	d.Answer = "<p>Ответ 15 декабря.</p><script>bad()</script>"
+	must(s.Save(ctx, &d, actor))
+	if strings.Contains(d.Answer, "script") || d.DateA == "" {
+		t.Fatal("answer unsafe or undated")
+	}
+	stale := d
+	j, e := s.Claim(ctx)
+	must(e)
+	if j.ID != id {
+		t.Fatal("wrong job")
+	}
+	must(s.Finish(ctx, j, Result{Name: "Maria", Question: "Question?", Answer: "Answer on 15 December."}, nil))
+	public, e := queries.GetPublishedQuestion(ctx, db.GetPublishedQuestionParams{ID: int32(id), Locale: j.Locale})
+	must(e)
+	if public.ContentLang != j.Locale {
+		t.Fatal("translation not displayed")
+	}
+	d.Question += " Дополнение."
+	must(s.Save(ctx, &d, actor))
+	if !errors.Is(s.Save(ctx, &stale, actor), ErrConflict) {
+		t.Fatal("stale edit overwritten")
+	}
+	public, e = queries.GetPublishedQuestion(ctx, db.GetPublishedQuestionParams{ID: int32(id), Locale: j.Locale})
+	must(e)
+	if public.ContentLang != "ru" {
+		t.Fatal("stale translation displayed")
+	}
+	// A result from an old source/lease must never overwrite a newer edit.
+	must(s.Finish(ctx, j, Result{Name: "Wrong", Question: "Wrong", Answer: "Wrong"}, nil))
+	fresh, e := s.Claim(ctx)
+	must(e)
+	d.State = "hidden"
+	must(s.Save(ctx, &d, actor))
+	must(s.Finish(ctx, fresh, Result{Name: "Hidden", Question: "Hidden", Answer: "Hidden"}, nil))
+	_, e = s.Claim(ctx)
+	if !errors.Is(e, pgx.ErrNoRows) {
+		t.Fatal("hidden question still queued")
+	}
+	_, e = queries.GetPublishedQuestion(ctx, db.GetPublishedQuestionParams{ID: int32(id), Locale: "ru"})
+	if !errors.Is(e, pgx.ErrNoRows) {
+		t.Fatal("hidden question exposed")
+	}
+	must(s.Submit(ctx, uuid.NewString(), "browser-one", "Мария", "", "Второй вопрос"))
+	must(s.Submit(ctx, uuid.NewString(), "browser-one", "Мария", "", "Третий вопрос"))
+	if !errors.Is(s.Submit(ctx, uuid.NewString(), "browser-one", "Мария", "", "Четвёртый вопрос"), ErrRate) {
+		t.Fatal("rate limit missing")
+	}
+	// Migration down/up preserves original questions, answers, flags and old translations.
+	hash := func() string {
+		var h string
+		must(p.QueryRow(ctx, `SELECT md5(string_agg(ROW(id,name,email,question,answer,flag,data_q,data_a)::text,'' ORDER BY id)) FROM public.hram_talk`).Scan(&h))
+		return h
+	}
+	before := hash()
+	b, e := schema.MigrationsFS.ReadFile("migrations/00033_question_editor.sql")
+	must(e)
+	parts := strings.Split(string(b), "-- +goose Down")
+	_, e = p.Exec(ctx, parts[1])
+	must(e)
+	_, e = p.Exec(ctx, parts[0])
+	must(e)
+	if hash() != before {
+		t.Fatal("migration changed original data")
+	}
+}

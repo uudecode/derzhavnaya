@@ -390,7 +390,7 @@ SELECT q.id,q.data_q,COALESCE(q.data_a,q.data_q,DATE '0001-01-01')::date AS sort
 FROM public.hram_talk q
 LEFT JOIN web.talk_translation t ON t.talk_id=q.id AND t.locale= $1
   AND ROW(t.source_name,t.source_question,t.source_answer)=ROW(q.name,q.question,q.answer)
-WHERE q.id= $2 AND q.flag=1
+WHERE q.id= $2 AND q.flag=1 AND btrim(q.answer)<>''
 `
 
 type GetPublishedQuestionParams struct {
@@ -497,7 +497,7 @@ SELECT q.id,q.data_q,COALESCE(q.data_a,q.data_q,DATE '0001-01-01')::date AS sort
 FROM public.hram_talk q
 LEFT JOIN web.talk_translation t ON t.talk_id=q.id AND t.locale= $1
   AND ROW(t.source_name,t.source_question,t.source_answer)=ROW(q.name,q.question,q.answer)
-WHERE q.flag=1
+WHERE q.flag=1 AND btrim(q.answer)<>''
   AND ($2::integer=0 OR (COALESCE(q.data_a,q.data_q,DATE '0001-01-01'),q.id) < ($3::date,$2::integer))
 ORDER BY COALESCE(q.data_a,q.data_q,DATE '0001-01-01') DESC,q.id DESC
 LIMIT $4::integer

@@ -66,11 +66,15 @@ type HramMusSubsection struct {
 }
 
 type HramNews struct {
-	ID      int32
-	Data    pgtype.Date
-	News    string
-	Url     string
-	Chapter pgtype.Text
+	ID        int32
+	Data      pgtype.Date
+	News      string
+	Url       string
+	Chapter   pgtype.Text
+	Published bool
+	Revision  int64
+	UpdatedAt time.Time
+	UpdatedBy pgtype.UUID
 }
 
 type HramNewsNew struct {
@@ -82,14 +86,17 @@ type HramNewsNew struct {
 }
 
 type HramTalk struct {
-	ID       int32
-	DataQ    pgtype.Date
-	Name     string
-	Email    string
-	Question string
-	Answer   string
-	DataA    pgtype.Date
-	Flag     pgtype.Int4
+	ID        int32
+	DataQ     pgtype.Date
+	Name      string
+	Email     string
+	Question  string
+	Answer    string
+	DataA     pgtype.Date
+	Flag      pgtype.Int4
+	Revision  int64
+	UpdatedAt time.Time
+	UpdatedBy pgtype.UUID
 }
 
 type HramTalkNew struct {
@@ -131,6 +138,21 @@ type User struct {
 	Name     string
 	Fullname string
 	Hash     string
+}
+
+type WebArchivePage struct {
+	Path         string
+	SourcePath   string
+	SourceSha256 string
+	Title        string
+	Body         string
+	Locale       string
+}
+
+type WebArchiveRecording struct {
+	SourcePath string
+	Url        string
+	Video      bool
 }
 
 type WebGalleryCategory struct {
@@ -271,11 +293,57 @@ type WebMenuItem struct {
 	Role      pgtype.Text
 }
 
+type WebMusicItem struct {
+	ID           int32
+	SubsectionID int32
+	Position     int32
+	Title        []byte
+	Kind         string
+	FileUrl      string
+	Format       string
+	Size         int64
+	Pages        []byte
+	Midi         []byte
+	Description  []byte
+	SourcePath   string
+	SourceSha256 string
+}
+
+type WebMusicSection struct {
+	ID         int32
+	Position   int32
+	Title      []byte
+	LibraryUrl string
+}
+
+type WebMusicSubsection struct {
+	ID        int32
+	SectionID int32
+	Position  int32
+	Title     []byte
+	Body      string
+}
+
 type WebNewsTranslation struct {
 	NewsID     int32
 	Locale     string
 	SourceNews string
 	Body       string
+}
+
+type WebNewsTranslationJob struct {
+	NewsID     int32
+	Locale     string
+	SourceNews string
+	Status     string
+	Model      string
+	Usage      []byte
+	Attempts   int32
+	LastError  string
+	RetryAt    time.Time
+	Lease      pgtype.UUID
+	LeaseUntil pgtype.Timestamptz
+	UpdatedAt  time.Time
 }
 
 type WebPrayerEntry struct {
@@ -298,11 +366,48 @@ type WebPrayerList struct {
 	SourceSha256 string
 }
 
+type WebScheduleDocument struct {
+	ID         int64
+	Kind       string
+	Day        pgtype.Date
+	Title      string
+	Notes      string
+	Services   []byte
+	Published  bool
+	Revision   int64
+	SourceHash string
+	UpdatedBy  pgtype.UUID
+	UpdatedAt  time.Time
+}
+
+type WebScheduleTranslation struct {
+	DocumentID int64
+	Locale     string
+	SourceHash string
+	Status     string
+	Body       []byte
+	Model      string
+	Usage      []byte
+	Attempts   int32
+	LastError  string
+	RetryAt    time.Time
+	Lease      pgtype.UUID
+	LeaseUntil pgtype.Timestamptz
+	UpdatedAt  time.Time
+}
+
 type WebSession struct {
 	ID        string
 	UserID    pgtype.UUID
 	ExpiresAt time.Time
 	CreatedAt time.Time
+}
+
+type WebTalkSubmission struct {
+	RequestID   pgtype.UUID
+	TalkID      int32
+	SenderHash  string
+	SubmittedAt time.Time
 }
 
 type WebTalkTranslation struct {
@@ -314,6 +419,23 @@ type WebTalkTranslation struct {
 	Name           string
 	Question       string
 	Answer         string
+}
+
+type WebTalkTranslationJob struct {
+	TalkID         int32
+	Locale         string
+	SourceName     string
+	SourceQuestion string
+	SourceAnswer   string
+	Status         string
+	Model          string
+	Usage          []byte
+	Attempts       int32
+	LastError      string
+	RetryAt        time.Time
+	Lease          pgtype.UUID
+	LeaseUntil     pgtype.Timestamptz
+	UpdatedAt      time.Time
 }
 
 type WebTranslation struct {

@@ -58,7 +58,8 @@ been deployed.
 
 ## Remaining cutover work
 
-Keep the old site available until public question submission/moderation and the
-remaining editorial screens are ready. Before changing the domain, compare live
+Public question submission and moderation are added separately in migration 33;
+see `internal/talks/README.md`. Keep the old site available until the remaining
+editorial screens are ready. Before changing the domain, compare live
 MySQL/PostgreSQL counts again, capture new content added during migration, verify
 DNS/TLS/media and search ownership, and retain a restorable old-site backup.
