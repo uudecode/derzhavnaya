@@ -1,6 +1,6 @@
 -- name: GetUserByEmail :one
 SELECT * FROM web.users
-WHERE email = $1 LIMIT 1;
+WHERE lower(btrim(email)) = lower(btrim($1::text)) AND is_active LIMIT 1;
 
 -- name: ListNews :many
 SELECT n.id, n.data, n.url, COALESCE(n.chapter, '')::text AS chapter,
@@ -23,21 +23,27 @@ ORDER BY year DESC;
 SELECT source_path, code FROM web.gallery_category WHERE source_path IS NOT NULL;
 
 -- name: CreateSession :one
+WITH valid_user AS (
+    SELECT id FROM web.users
+    WHERE id = @user_id::uuid AND is_active
+      AND password = @expected_password::text AND revision = @expected_revision::bigint
+    FOR SHARE
+)
 INSERT INTO web.sessions (id, user_id, expires_at)
-VALUES ($1, $2, $3)
-    RETURNING *;
+SELECT @id::text, valid_user.id, @expires_at::timestamptz FROM valid_user
+RETURNING *;
 
 -- name: GetUserBySessionID :one
 SELECT u.*
   FROM web.users u
        JOIN web.sessions s
          ON s.user_id = u.id
-WHERE s.id = $1 AND s.expires_at > NOW();
+WHERE s.id = $1 AND s.expires_at > NOW() AND u.is_active;
 
 -- name: CreateAdminIfNotExist :exec
 INSERT INTO web.users (email, password, role, full_name)
 VALUES ($1, $2, 'admin', 'System Administrator')
-    ON CONFLICT (email) DO NOTHING;
+    ON CONFLICT DO NOTHING;
 
 -- name: GetActiveMenuItems :many
 SELECT * FROM web.menu_item

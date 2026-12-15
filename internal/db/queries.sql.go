@@ -15,7 +15,7 @@ import (
 const createAdminIfNotExist = `-- name: CreateAdminIfNotExist :exec
 INSERT INTO web.users (email, password, role, full_name)
 VALUES ($1, $2, 'admin', 'System Administrator')
-    ON CONFLICT (email) DO NOTHING
+    ON CONFLICT DO NOTHING
 `
 
 type CreateAdminIfNotExistParams struct {
@@ -29,19 +29,33 @@ func (q *Queries) CreateAdminIfNotExist(ctx context.Context, arg CreateAdminIfNo
 }
 
 const createSession = `-- name: CreateSession :one
+WITH valid_user AS (
+    SELECT id FROM web.users
+    WHERE id = $3::uuid AND is_active
+      AND password = $4::text AND revision = $5::bigint
+    FOR SHARE
+)
 INSERT INTO web.sessions (id, user_id, expires_at)
-VALUES ($1, $2, $3)
-    RETURNING id, user_id, expires_at, created_at
+SELECT $1::text, valid_user.id, $2::timestamptz FROM valid_user
+RETURNING id, user_id, expires_at, created_at
 `
 
 type CreateSessionParams struct {
-	ID        string
-	UserID    pgtype.UUID
-	ExpiresAt time.Time
+	ID               string
+	ExpiresAt        time.Time
+	UserID           pgtype.UUID
+	ExpectedPassword string
+	ExpectedRevision int64
 }
 
 func (q *Queries) CreateSession(ctx context.Context, arg CreateSessionParams) (WebSession, error) {
-	row := q.db.QueryRow(ctx, createSession, arg.ID, arg.UserID, arg.ExpiresAt)
+	row := q.db.QueryRow(ctx, createSession,
+		arg.ID,
+		arg.ExpiresAt,
+		arg.UserID,
+		arg.ExpectedPassword,
+		arg.ExpectedRevision,
+	)
 	var i WebSession
 	err := row.Scan(
 		&i.ID,
@@ -448,12 +462,12 @@ func (q *Queries) GetTranslation(ctx context.Context, arg GetTranslationParams) 
 }
 
 const getUserByEmail = `-- name: GetUserByEmail :one
-SELECT id, email, password, full_name, role, created_at FROM web.users
-WHERE email = $1 LIMIT 1
+SELECT id, email, password, full_name, role, created_at, is_active, must_change_password, revision FROM web.users
+WHERE lower(btrim(email)) = lower(btrim($1::text)) AND is_active LIMIT 1
 `
 
-func (q *Queries) GetUserByEmail(ctx context.Context, email string) (WebUser, error) {
-	row := q.db.QueryRow(ctx, getUserByEmail, email)
+func (q *Queries) GetUserByEmail(ctx context.Context, dollar_1 string) (WebUser, error) {
+	row := q.db.QueryRow(ctx, getUserByEmail, dollar_1)
 	var i WebUser
 	err := row.Scan(
 		&i.ID,
@@ -462,16 +476,19 @@ func (q *Queries) GetUserByEmail(ctx context.Context, email string) (WebUser, er
 		&i.FullName,
 		&i.Role,
 		&i.CreatedAt,
+		&i.IsActive,
+		&i.MustChangePassword,
+		&i.Revision,
 	)
 	return i, err
 }
 
 const getUserBySessionID = `-- name: GetUserBySessionID :one
-SELECT u.id, u.email, u.password, u.full_name, u.role, u.created_at
+SELECT u.id, u.email, u.password, u.full_name, u.role, u.created_at, u.is_active, u.must_change_password, u.revision
   FROM web.users u
        JOIN web.sessions s
          ON s.user_id = u.id
-WHERE s.id = $1 AND s.expires_at > NOW()
+WHERE s.id = $1 AND s.expires_at > NOW() AND u.is_active
 `
 
 func (q *Queries) GetUserBySessionID(ctx context.Context, id string) (WebUser, error) {
@@ -484,6 +501,9 @@ func (q *Queries) GetUserBySessionID(ctx context.Context, id string) (WebUser, e
 		&i.FullName,
 		&i.Role,
 		&i.CreatedAt,
+		&i.IsActive,
+		&i.MustChangePassword,
+		&i.Revision,
 	)
 	return i, err
 }

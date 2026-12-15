@@ -19,6 +19,9 @@ type BaseHandler struct {
 }
 
 func (h *BaseHandler) RenderPage(w http.ResponseWriter, r *http.Request, templateName string, pageVM any) {
+	h.RenderPageStatus(w, r, templateName, pageVM, http.StatusOK)
+}
+func (h *BaseHandler) RenderPageStatus(w http.ResponseWriter, r *http.Request, templateName string, pageVM any, status int) {
 	user, _ := GetUserFromContext(r)
 	menu, _ := GetMenuFromContext(r)
 	lang := GetLangFromCtx(r)
@@ -40,7 +43,7 @@ func (h *BaseHandler) RenderPage(w http.ResponseWriter, r *http.Request, templat
 		Page: pageVM,
 	}
 
-	h.Renderer.Render(w, templateName, data)
+	h.Renderer.RenderStatus(w, templateName, data, status)
 }
 
 func (h *BaseHandler) T(r *http.Request, key string) string {

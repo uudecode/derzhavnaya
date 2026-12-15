@@ -71,7 +71,7 @@ func requireScheduleAdmin(next http.Handler) http.Handler {
 			}
 			return
 		}
-		if user.Role != "admin" {
+		if user.Role != "admin" || user.MustChangePassword {
 			http.Error(w, "Forbidden", 403)
 			return
 		}

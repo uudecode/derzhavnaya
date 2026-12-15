@@ -15,6 +15,9 @@ func CSRF(next http.Handler) http.Handler {
 	h := nosurf.New(next)
 	h.SetBaseCookie(http.Cookie{Path: "/", Secure: true, HttpOnly: true, SameSite: http.SameSiteLaxMode, MaxAge: nosurf.MaxAge})
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if strings.HasPrefix(r.URL.Path, "/admin/users") || r.URL.Path == "/account/password" || r.URL.Path == "/login" {
+			r.Body = http.MaxBytesReader(w, r.Body, 64<<10)
+		}
 		if strings.HasPrefix(r.URL.Path, "/admin/news") {
 			r.Body = http.MaxBytesReader(w, r.Body, 12<<20)
 		}
@@ -46,4 +49,22 @@ func LoadUser(queries *db.Queries) func(http.Handler) http.Handler {
 			next.ServeHTTP(w, r.WithContext(ctx))
 		})
 	}
+}
+
+// Initial passwords are only usable to sign in and choose a personal password.
+func RequirePasswordChange(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		u, _ := r.Context().Value(types.UserKey).(models.User)
+		path := r.URL.Path
+		if u.MustChangePassword && path != "/account/password" && path != "/logout" && !strings.HasPrefix(path, "/static/") && !strings.HasPrefix(path, "/set-lang/") && path != "/favicon.ico" {
+			w.Header().Set("Cache-Control", "no-store")
+			if r.Method == http.MethodGet || r.Method == http.MethodHead {
+				http.Redirect(w, r, "/account/password", http.StatusSeeOther)
+			} else {
+				http.Error(w, "Change your initial password first", http.StatusForbidden)
+			}
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
 }

@@ -472,10 +472,13 @@ type WebTranslation struct {
 }
 
 type WebUser struct {
-	ID        pgtype.UUID
-	Email     string
-	Password  string
-	FullName  pgtype.Text
-	Role      string
-	CreatedAt time.Time
+	ID                 pgtype.UUID
+	Email              string
+	Password           string
+	FullName           pgtype.Text
+	Role               string
+	CreatedAt          time.Time
+	IsActive           bool
+	MustChangePassword bool
+	Revision           int64
 }

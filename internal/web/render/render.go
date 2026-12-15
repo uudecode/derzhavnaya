@@ -51,6 +51,10 @@ func NewEngine(trans *translator.Translator) *Engine {
 }
 
 func (e *Engine) Render(w http.ResponseWriter, name string, data viewmodel.PageContainer) {
+	e.RenderStatus(w, name, data, http.StatusOK)
+}
+
+func (e *Engine) RenderStatus(w http.ResponseWriter, name string, data viewmodel.PageContainer, status int) {
 
 	t, ok := e.templates[name]
 	if !ok {
@@ -67,5 +71,6 @@ func (e *Engine) Render(w http.ResponseWriter, name string, data viewmodel.PageC
 		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
 		return
 	}
+	w.WriteHeader(status)
 	_, _ = io.WriteString(w, legacy.RewriteHTML(output.String()))
 }

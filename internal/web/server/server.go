@@ -47,6 +47,7 @@ func NewServer(p ServerParams) *Server {
 	r.Use(middleware.Recoverer)
 	r.Use(legacy.Redirect)
 	r.Use(auth.LoadUser(p.DB))
+	r.Use(auth.RequirePasswordChange)
 	r.Use(handlers.LanguageMiddleware)
 
 	r.Use(auth.CSRF)

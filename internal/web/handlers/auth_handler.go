@@ -39,18 +39,25 @@ func (h *AuthHandler) Register(r chi.Router) {
 	r.Post("/logout", h.LogoutPost)
 }
 func (h *AuthHandler) LoginGet(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Cache-Control", "no-store")
+	notice := ""
+	if r.URL.Query().Get("password") == "changed" {
+		notice = h.T(r, "account.changed")
+	}
 	h.RenderPage(w, r, "login.html", viewmodel.AuthView{
+		Notice:  notice,
 		BackURL: backURL(r),
 	})
 }
 
 func (h *AuthHandler) LoginPost(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Cache-Control", "no-store")
 	renderError := func(msg string, code int, emailAddr string) {
-		h.RenderPage(w, r, "login.html", viewmodel.AuthView{
+		h.RenderPageStatus(w, r, "login.html", viewmodel.AuthView{
 			BackURL: backURL(r),
 			Error:   msg,
 			Email:   emailAddr,
-		})
+		}, code)
 	}
 	ip := auth.GetIP(r)
 	if !h.Limiter.Allow(ip) {
@@ -58,8 +65,8 @@ func (h *AuthHandler) LoginPost(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	email := r.FormValue("email")
-	password := r.FormValue("password")
+	email := r.PostFormValue("email")
+	password := r.PostFormValue("password")
 
 	user, err := h.DB.GetUserByEmail(r.Context(), email)
 	if err != nil {
@@ -77,9 +84,11 @@ func (h *AuthHandler) LoginPost(w http.ResponseWriter, r *http.Request) {
 	expiresAt := time.Now().Add(24 * time.Hour)
 
 	_, err = h.DB.CreateSession(r.Context(), db.CreateSessionParams{
-		ID:        sessionID,
-		UserID:    user.ID,
-		ExpiresAt: expiresAt,
+		ID:               sessionID,
+		ExpectedPassword: user.Password,
+		ExpectedRevision: user.Revision,
+		UserID:           user.ID,
+		ExpiresAt:        expiresAt,
 	})
 	if err != nil {
 		http.Error(w, h.T(r, "error.server_error"), http.StatusInternalServerError)
@@ -96,7 +105,11 @@ func (h *AuthHandler) LoginPost(w http.ResponseWriter, r *http.Request) {
 		SameSite: http.SameSiteLaxMode,
 	})
 
-	http.Redirect(w, r, "/", http.StatusSeeOther)
+	destination := "/"
+	if user.MustChangePassword {
+		destination = "/account/password"
+	}
+	http.Redirect(w, r, destination, http.StatusSeeOther)
 }
 
 func (h *AuthHandler) LogoutPost(w http.ResponseWriter, r *http.Request) {
