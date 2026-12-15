@@ -59,12 +59,20 @@ func (h *PrayersHandler) Page(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 		if published {
+			hiddenGroup := false
 			for _, row := range rows {
 				if row.ListKind != kind {
 					continue
 				}
 				if row.EntryType == "heading" {
+					hiddenGroup = !row.Published
+					if hiddenGroup {
+						continue
+					}
 					section.Groups = append(section.Groups, viewmodel.PrayerGroup{Heading: row.Text, Lang: row.TextLang})
+					continue
+				}
+				if !row.Published || hiddenGroup {
 					continue
 				}
 				if len(section.Groups) == 0 {

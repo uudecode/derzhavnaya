@@ -994,12 +994,12 @@ func (q *Queries) ListNewsYears(ctx context.Context) ([]int32, error) {
 }
 
 const listPrayerEntries = `-- name: ListPrayerEntries :many
-SELECT e.code,e.list_kind,e.source_line,e.entry_type,e.original_text,
+SELECT e.code,e.list_kind,e.source_line,e.entry_type,e.original_text,e.published,
        coalesce(t.text,e.original_text)::text AS text,
        CASE WHEN t.entry_code IS NOT NULL THEN $1::text ELSE 'ru' END::text AS text_lang
 FROM web.prayer_entry e
 LEFT JOIN web.prayer_entry_translation t ON t.entry_code=e.code AND t.locale= $1
-ORDER BY CASE e.list_kind WHEN 'living' THEN 0 ELSE 1 END,e.source_line
+ORDER BY CASE e.list_kind WHEN 'living' THEN 0 ELSE 1 END,e.position,e.code
 `
 
 type ListPrayerEntriesRow struct {
@@ -1008,6 +1008,7 @@ type ListPrayerEntriesRow struct {
 	SourceLine   int32
 	EntryType    string
 	OriginalText string
+	Published    bool
 	Text         string
 	TextLang     string
 }
@@ -1027,6 +1028,7 @@ func (q *Queries) ListPrayerEntries(ctx context.Context, locale string) ([]ListP
 			&i.SourceLine,
 			&i.EntryType,
 			&i.OriginalText,
+			&i.Published,
 			&i.Text,
 			&i.TextLang,
 		); err != nil {

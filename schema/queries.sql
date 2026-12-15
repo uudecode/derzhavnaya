@@ -213,9 +213,9 @@ LEFT JOIN web.information_page_translation t ON t.page_path=p.path AND t.locale=
 WHERE p.path= @path;
 
 -- name: ListPrayerEntries :many
-SELECT e.code,e.list_kind,e.source_line,e.entry_type,e.original_text,
+SELECT e.code,e.list_kind,e.source_line,e.entry_type,e.original_text,e.published,
        coalesce(t.text,e.original_text)::text AS text,
        CASE WHEN t.entry_code IS NOT NULL THEN @locale::text ELSE 'ru' END::text AS text_lang
 FROM web.prayer_entry e
 LEFT JOIN web.prayer_entry_translation t ON t.entry_code=e.code AND t.locale= @locale
-ORDER BY CASE e.list_kind WHEN 'living' THEN 0 ELSE 1 END,e.source_line;
+ORDER BY CASE e.list_kind WHEN 'living' THEN 0 ELSE 1 END,e.position,e.code;

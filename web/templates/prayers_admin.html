@@ -1,0 +1,9 @@
+{{define "title"}}{{.Page.Title}}{{end}}{{define "content"}}
+<link rel="stylesheet" href="/static/css/news_editor.css"><link rel="stylesheet" href="/static/css/prayers_editor.css">
+<div class="max-w-[1440px] mx-auto px-4 py-8"><div class="flex flex-col md:flex-row gap-12 items-start"><aside class="relative md:sticky md:top-24 w-full md:w-64 shrink-0 z-20">{{template "menu" .}}</aside><section class="news-editor-main" lang="ru">
+<h1>Молитвенные списки</h1>{{if .Page.Saved}}<p class="editor-notice" role="status">Изменения сохранены.</p>{{end}}
+<nav class="editor-actions" aria-label="Выбор списка"><a href="/admin/prayers?kind=living" {{if eq .Page.Kind "living"}}aria-current="page" class="editor-primary"{{end}}>О здравии</a><a href="/admin/prayers?kind=departed" {{if eq .Page.Kind "departed"}}aria-current="page" class="editor-primary"{{end}}>О упокоении</a></nav>
+<div class="editor-actions"><a class="editor-primary" href="/admin/prayers/new?kind={{.Page.Kind}}">Добавить запись</a><a href="/prayers">Посмотреть на сайте</a></div>
+<p>Имена показаны в порядке публикации. Подзаголовок объединяет следующие за ним имена до следующего подзаголовка. Скрытие подзаголовка скрывает всю его группу.</p>
+<ol class="prayer-editor-list">{{range .Page.Entries}}<li class="{{if eq .Type "heading"}}prayer-editor-heading{{end}}"><div><a href="/admin/prayers/{{.Code}}">{{.Text}}</a><span>{{if eq .Type "heading"}}Подзаголовок{{else}}Имя / просьба{{end}} · Порядок: {{.Position}} · {{if .Published}}Показывается{{else}}Скрыто{{end}}</span></div><a href="/admin/prayers/{{.Code}}" aria-label="Редактировать: {{.Text}}">Изменить</a></li>{{else}}<li>В этом списке пока нет записей.</li>{{end}}</ol>
+</section></div></div>{{end}}

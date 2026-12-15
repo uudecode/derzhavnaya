@@ -75,7 +75,7 @@ func prayerTestRouter(t *testing.T) (*chi.Mux, *prayerFixture) {
 			if strings.HasSuffix(text, ":") {
 				entryType = "heading"
 			}
-			f.rows = append(f.rows, db.ListPrayerEntriesRow{ListKind: kind, SourceLine: int32(i + 1), EntryType: entryType, OriginalText: text})
+			f.rows = append(f.rows, db.ListPrayerEntriesRow{ListKind: kind, SourceLine: int32(i + 1), EntryType: entryType, OriginalText: text, Published: true})
 		}
 	}
 	dictionary := newsArchiveDictionary{}
@@ -144,7 +144,7 @@ func TestPrayersArchiveAndLanguages(t *testing.T) {
 
 func TestPrayersFallbackEscapingErrorsAndAliases(t *testing.T) {
 	r, f := prayerTestRouter(t)
-	f.rows = []db.ListPrayerEntriesRow{{ListKind: "living", EntryType: "name", OriginalText: `Имя<script>alert(1)</script>`}}
+	f.rows = []db.ListPrayerEntriesRow{{ListKind: "living", EntryType: "name", OriginalText: `Имя<script>alert(1)</script>`, Published: true}}
 	req := httptest.NewRequest("GET", "/prayers", nil)
 	req.Header.Set("Cookie", "lang=fr")
 	w := httptest.NewRecorder()
@@ -177,6 +177,31 @@ func TestPrayersFallbackEscapingErrorsAndAliases(t *testing.T) {
 		r.ServeHTTP(w, httptest.NewRequest("GET", path, nil))
 		if w.Code != 308 || w.Header().Get("Location") != "/prayers" {
 			t.Fatal("Bad legacy redirect")
+		}
+	}
+}
+
+func TestPrayersHiddenGroup(t *testing.T) {
+	r, f := prayerTestRouter(t)
+	f.rows = []db.ListPrayerEntriesRow{
+		{ListKind: "living", EntryType: "name", OriginalText: "Visible before", Published: true},
+		{ListKind: "living", EntryType: "heading", OriginalText: "Hidden group", Published: false},
+		{ListKind: "living", EntryType: "name", OriginalText: "Private name", Published: true},
+		{ListKind: "living", EntryType: "heading", OriginalText: "Visible group", Published: true},
+		{ListKind: "living", EntryType: "name", OriginalText: "Visible after", Published: true},
+		{ListKind: "living", EntryType: "name", OriginalText: "Hidden individual", Published: false},
+	}
+	w := httptest.NewRecorder()
+	r.ServeHTTP(w, httptest.NewRequest("GET", "/prayers", nil))
+	b := w.Body.String()
+	for _, text := range []string{"Hidden group", "Private name", "Hidden individual"} {
+		if strings.Contains(b, text) {
+			t.Fatal("hidden prayer leaked", text)
+		}
+	}
+	for _, text := range []string{"Visible before", "Visible group", "Visible after"} {
+		if !strings.Contains(b, text) {
+			t.Fatal("visible prayer missing", text)
 		}
 	}
 }

@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"Derzhavnaya/internal/accounts"
+	"Derzhavnaya/internal/prayers"
 	"github.com/go-chi/chi/v5"
 	"go.uber.org/fx"
 )
@@ -12,6 +13,8 @@ type Handler interface {
 
 var Module = fx.Options(
 	fx.Provide(
+		prayers.NewStore,
+		fx.Annotate(NewPrayerEditor, fx.As(new(Handler)), fx.ResultTags(`group:"handlers"`)),
 		fx.Annotate(NewGalleryEditor, fx.As(new(Handler)), fx.ResultTags(`group:"handlers"`)),
 		accounts.NewStore,
 		fx.Annotate(NewAccountsHandler, fx.As(new(Handler)), fx.ResultTags(`group:"handlers"`)),

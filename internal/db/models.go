@@ -382,6 +382,9 @@ type WebPrayerEntry struct {
 	SourceLine   int32
 	EntryType    string
 	OriginalText string
+	Position     int32
+	Published    bool
+	Revision     int64
 }
 
 type WebPrayerEntryTranslation struct {
