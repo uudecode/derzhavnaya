@@ -73,7 +73,7 @@ func (s archiveDB) Get(ctx context.Context, path string) (archivePage, error) {
 func (s archiveDB) Sitemap(ctx context.Context) ([]string, error) {
 	rows, e := s.pool.Query(ctx, `SELECT '/news/'||id FROM public.hram_news WHERE published
  UNION SELECT '/talks/'||id FROM public.hram_talk WHERE flag=1 AND COALESCE(answer,'')<>''
- UNION SELECT '/gallery/'||code FROM web.gallery_category
+ UNION SELECT '/gallery/'||code FROM web.gallery_visible_category
  UNION SELECT '/lib/read/'||code FROM web.library_document
  UNION SELECT path FROM web.information_page
  UNION SELECT path FROM web.archive_page

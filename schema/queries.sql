@@ -91,18 +91,18 @@ SELECT c.id, c.parent_id, c.code,
 FROM web.gallery_category c
 LEFT JOIN web.gallery_category_translation t ON t.category_id=c.id AND t.locale= @locale
 LEFT JOIN web.gallery_category_translation ru ON ru.category_id=c.id AND ru.locale='ru'
-WHERE c.code= @code;
+WHERE c.code= @code AND EXISTS(SELECT 1 FROM web.gallery_visible_category v WHERE v.id=c.id);
 
 -- name: ListGalleryCategories :many
 SELECT c.id, c.code,
        COALESCE(NULLIF(t.title, ''), ru.title, c.code)::text AS title,
        CASE WHEN NULLIF(t.title, '') IS NOT NULL THEN @locale::text ELSE 'ru' END::text AS title_lang,
        COALESCE((SELECT p.object_key
-                 FROM web.gallery_photo p WHERE p.category_id=c.id ORDER BY p.sort_order,p.id LIMIT 1),'')::text AS cover_key
+                 FROM web.gallery_photo p WHERE p.category_id=c.id AND p.published ORDER BY (p.id=c.cover_photo_id) DESC NULLS LAST,p.sort_order,p.id LIMIT 1),'')::text AS cover_key
 FROM web.gallery_category c
 LEFT JOIN web.gallery_category_translation t ON t.category_id=c.id AND t.locale= @locale
 LEFT JOIN web.gallery_category_translation ru ON ru.category_id=c.id AND ru.locale='ru'
-WHERE c.parent_id IS NOT DISTINCT FROM sqlc.narg(parent_id)::integer
+WHERE c.parent_id IS NOT DISTINCT FROM sqlc.narg(parent_id)::integer AND EXISTS(SELECT 1 FROM web.gallery_visible_category v WHERE v.id=c.id)
 ORDER BY c.sort_order, c.id;
 
 -- name: ListGalleryPhotos :many
@@ -114,7 +114,7 @@ SELECT p.id, p.object_key, p.thumbnail_object_key, p.width, p.height,
 FROM web.gallery_photo p
 LEFT JOIN web.gallery_photo_translation t ON t.photo_id=p.id AND t.locale= @locale
 LEFT JOIN web.gallery_photo_translation ru ON ru.photo_id=p.id AND ru.locale='ru'
-WHERE p.category_id= @category_id
+WHERE p.category_id= @category_id AND p.published AND EXISTS(SELECT 1 FROM web.gallery_visible_category v WHERE v.id=p.category_id)
 ORDER BY p.sort_order,p.id
 LIMIT @page_limit::integer OFFSET @page_offset::integer;
 

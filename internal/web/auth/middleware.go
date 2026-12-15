@@ -18,7 +18,7 @@ func CSRF(next http.Handler) http.Handler {
 		if strings.HasPrefix(r.URL.Path, "/admin/users") || r.URL.Path == "/account/password" || r.URL.Path == "/login" {
 			r.Body = http.MaxBytesReader(w, r.Body, 64<<10)
 		}
-		if strings.HasPrefix(r.URL.Path, "/admin/news") {
+		if strings.HasPrefix(r.URL.Path, "/admin/news") || strings.HasPrefix(r.URL.Path, "/admin/gallery") {
 			r.Body = http.MaxBytesReader(w, r.Body, 12<<20)
 		}
 		if strings.HasPrefix(r.URL.Path, "/admin/talks") {

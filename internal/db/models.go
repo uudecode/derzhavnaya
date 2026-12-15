@@ -156,11 +156,14 @@ type WebArchiveRecording struct {
 }
 
 type WebGalleryCategory struct {
-	ID         int32
-	ParentID   pgtype.Int4
-	Code       string
-	SourcePath pgtype.Text
-	SortOrder  int32
+	ID           int32
+	ParentID     pgtype.Int4
+	Code         string
+	SourcePath   pgtype.Text
+	SortOrder    int32
+	Published    bool
+	Revision     int64
+	CoverPhotoID pgtype.Int4
 }
 
 type WebGalleryCategoryTranslation struct {
@@ -180,6 +183,8 @@ type WebGalleryPhoto struct {
 	Width              int32
 	Height             int32
 	SourceIndex        pgtype.Int4
+	Published          bool
+	Revision           int64
 }
 
 type WebGalleryPhotoTranslation struct {
@@ -187,6 +192,31 @@ type WebGalleryPhotoTranslation struct {
 	Locale  string
 	Caption pgtype.Text
 	Alt     string
+}
+
+type WebGalleryTranslationJob struct {
+	Kind       string
+	EntityID   int32
+	CategoryID int32
+	PhotoID    pgtype.Int4
+	Locale     string
+	Source     string
+	Status     string
+	Attempts   int32
+	LastError  string
+	RetryAt    time.Time
+	Lease      pgtype.UUID
+	LeaseUntil pgtype.Timestamptz
+	Model      string
+	Usage      []byte
+}
+
+type WebGalleryVisibleCategory struct {
+	ID           int32
+	ParentID     pgtype.Int4
+	Code         string
+	SortOrder    int32
+	CoverPhotoID pgtype.Int4
 }
 
 type WebGlossary struct {

@@ -98,6 +98,12 @@ func (c *Client) Translate(ctx context.Context, body, locale string) (Result, er
 
 // TranslateTalk uses the same text-node transport and review as news while
 // preserving the distinct voices of the reader and the priest.
+func (c *Client) TranslateGallery(ctx context.Context, body, locale string) (Result, error) {
+	p := strings.Replace(prompt, "Translate news for an Eastern Orthodox parish", "Translate photo album titles, descriptions and photograph captions for an Eastern Orthodox parish", 1)
+	p += " The four outer divs contain the album title, album description, photograph caption and accessibility description. Preserve empty fields. Do not infer anything about the photograph or add people, locations or events absent from the text."
+	return c.translate(ctx, body, locale, p)
+}
+
 func (c *Client) TranslateTalk(ctx context.Context, body, locale string) (Result, error) {
 	p := strings.Replace(prompt, "Translate news for an Eastern Orthodox parish", "Translate a reader's name, question, and a priest's answer for an Eastern Orthodox parish", 1)
 	p += " The three outer divs contain, in order, the reader's name, the reader's question and the priest's answer. Transliterate the name; preserve who says what, the personal pastoral tone and theological meaning. Do not answer the question yourself, improve the priest's advice, insert warnings, censor, or invent context."

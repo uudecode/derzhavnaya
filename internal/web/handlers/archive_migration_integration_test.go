@@ -74,27 +74,31 @@ func TestArchiveMigration(t *testing.T) {
 		if len(recordings) != 9 {
 			t.Fatal("recording count", len(recordings))
 		}
-		paths, e := store.Sitemap(context.Background())
-		must(e)
-		if len(paths) < 100 {
-			t.Fatal("sitemap unexpectedly small", len(paths))
-		}
-		all := "\n" + strings.Join(paths, "\n") + "\n"
-		for _, path := range []string{"/news/1", "/talks/1"} {
-			if !strings.Contains(all, "\n"+path+"\n") {
-				t.Fatal("published record absent", path)
+		version, err := goose.GetDBVersion(conn)
+		must(err)
+		if version >= 36 {
+			paths, e := store.Sitemap(context.Background())
+			must(e)
+			if len(paths) < 100 {
+				t.Fatal("sitemap unexpectedly small", len(paths))
 			}
-		}
-		for _, path := range []string{"/news/2", "/talks/2", "/talks/3", "/talks/4"} {
-			if strings.Contains(all, "\n"+path+"\n") {
-				t.Fatal("private record exposed", path)
+			all := "\n" + strings.Join(paths, "\n") + "\n"
+			for _, path := range []string{"/news/1", "/talks/1"} {
+				if !strings.Contains(all, "\n"+path+"\n") {
+					t.Fatal("published record absent", path)
+				}
 			}
-		}
-		h := &ArchiveHandler{Store: store}
-		w := httptest.NewRecorder()
-		h.Sitemap(w, httptest.NewRequest("GET", "https://v2.derzhavnaya.spb.ru/sitemap.xml", nil))
-		if w.Code != 200 || !strings.Contains(w.Body.String(), "https://v2.derzhavnaya.spb.ru/archive/") {
-			t.Fatal("sitemap failed")
+			for _, path := range []string{"/news/2", "/talks/2", "/talks/3", "/talks/4"} {
+				if strings.Contains(all, "\n"+path+"\n") {
+					t.Fatal("private record exposed", path)
+				}
+			}
+			h := &ArchiveHandler{Store: store}
+			w := httptest.NewRecorder()
+			h.Sitemap(w, httptest.NewRequest("GET", "https://v2.derzhavnaya.spb.ru/sitemap.xml", nil))
+			if w.Code != 200 || !strings.Contains(w.Body.String(), "https://v2.derzhavnaya.spb.ru/archive/") {
+				t.Fatal("sitemap failed")
+			}
 		}
 		if checksum() != before {
 			t.Fatal("existing content changed")
@@ -138,5 +142,7 @@ func TestArchiveMigration(t *testing.T) {
 	must(goose.UpTo(conn, "migrations", 34))
 	verify()
 	must(goose.DownTo(conn, "migrations", 32))
+	verify()
+	must(goose.UpTo(conn, "migrations", 36))
 	verify()
 }

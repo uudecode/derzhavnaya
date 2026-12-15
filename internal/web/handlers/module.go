@@ -12,6 +12,7 @@ type Handler interface {
 
 var Module = fx.Options(
 	fx.Provide(
+		fx.Annotate(NewGalleryEditor, fx.As(new(Handler)), fx.ResultTags(`group:"handlers"`)),
 		accounts.NewStore,
 		fx.Annotate(NewAccountsHandler, fx.As(new(Handler)), fx.ResultTags(`group:"handlers"`)),
 		fx.Annotate(NewTalksEditor, fx.As(new(Handler)), fx.ResultTags(`group:"handlers"`)),

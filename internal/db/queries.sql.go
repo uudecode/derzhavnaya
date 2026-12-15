@@ -231,7 +231,7 @@ SELECT c.id, c.parent_id, c.code,
 FROM web.gallery_category c
 LEFT JOIN web.gallery_category_translation t ON t.category_id=c.id AND t.locale= $1
 LEFT JOIN web.gallery_category_translation ru ON ru.category_id=c.id AND ru.locale='ru'
-WHERE c.code= $2
+WHERE c.code= $2 AND EXISTS(SELECT 1 FROM web.gallery_visible_category v WHERE v.id=c.id)
 `
 
 type GetGalleryCategoryParams struct {
@@ -579,11 +579,11 @@ SELECT c.id, c.code,
        COALESCE(NULLIF(t.title, ''), ru.title, c.code)::text AS title,
        CASE WHEN NULLIF(t.title, '') IS NOT NULL THEN $1::text ELSE 'ru' END::text AS title_lang,
        COALESCE((SELECT p.object_key
-                 FROM web.gallery_photo p WHERE p.category_id=c.id ORDER BY p.sort_order,p.id LIMIT 1),'')::text AS cover_key
+                 FROM web.gallery_photo p WHERE p.category_id=c.id AND p.published ORDER BY (p.id=c.cover_photo_id) DESC NULLS LAST,p.sort_order,p.id LIMIT 1),'')::text AS cover_key
 FROM web.gallery_category c
 LEFT JOIN web.gallery_category_translation t ON t.category_id=c.id AND t.locale= $1
 LEFT JOIN web.gallery_category_translation ru ON ru.category_id=c.id AND ru.locale='ru'
-WHERE c.parent_id IS NOT DISTINCT FROM $2::integer
+WHERE c.parent_id IS NOT DISTINCT FROM $2::integer AND EXISTS(SELECT 1 FROM web.gallery_visible_category v WHERE v.id=c.id)
 ORDER BY c.sort_order, c.id
 `
 
@@ -664,7 +664,7 @@ SELECT p.id, p.object_key, p.thumbnail_object_key, p.width, p.height,
 FROM web.gallery_photo p
 LEFT JOIN web.gallery_photo_translation t ON t.photo_id=p.id AND t.locale= $1
 LEFT JOIN web.gallery_photo_translation ru ON ru.photo_id=p.id AND ru.locale='ru'
-WHERE p.category_id= $2
+WHERE p.category_id= $2 AND p.published AND EXISTS(SELECT 1 FROM web.gallery_visible_category v WHERE v.id=p.category_id)
 ORDER BY p.sort_order,p.id
 LIMIT $4::integer OFFSET $3::integer
 `

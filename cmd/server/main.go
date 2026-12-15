@@ -3,6 +3,7 @@ package main
 import (
 	"Derzhavnaya/internal/config"
 	"Derzhavnaya/internal/db"
+	"Derzhavnaya/internal/gallery"
 	"Derzhavnaya/internal/health"
 	"Derzhavnaya/internal/logger"
 	"Derzhavnaya/internal/news"
@@ -43,6 +44,7 @@ func main() {
 		translation.Module,
 		schedule.Module,
 		news.Module,
+		gallery.Module,
 		talks.Module,
 	)
 

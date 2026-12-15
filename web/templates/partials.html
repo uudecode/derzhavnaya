@@ -1,3 +1,6 @@
+{{define "gallery_editor_translations"}}
+{{range .Page.Translations}}<details><summary>{{.Locale}} — {{if eq .Status "ready"}}готов{{else if eq .Status "pending"}}в очереди{{else if eq .Status "working"}}переводится{{else if eq .Status "error"}}не удалось перевести{{else}}отсутствует{{end}}</summary>{{if eq .Status "ready"}}<div lang="{{.Locale}}">{{if .Title}}<h3>{{.Title}}</h3>{{end}}{{.HTML}}{{if .Caption}}<p>{{.Caption}}</p>{{end}}{{if .Alt}}<p>{{.Alt}}</p>{{end}}</div>{{else}}<p>Попыток: {{.Attempts}}. {{if eq .Status "error"}}Можно повторить перевод кнопкой ниже.{{else}}Обновите страницу позже.{{end}}</p>{{end}}</details>{{end}}
+{{end}}
 {{define "header"}}
 <header class="min-h-16 py-3 gap-4 border-b border-church-gold/20 flex items-center justify-between px-4 md:px-8 bg-church-wine backdrop-blur-sm sticky top-0 z-50 font-sans text-white">
     <div class="text-xs sm:text-sm font-bold uppercase tracking-[0.3em] text-white">
