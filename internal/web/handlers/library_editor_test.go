@@ -149,7 +149,7 @@ func TestLibraryEditor(t *testing.T) {
 		t.Fatal("confirmed translation", status)
 	}
 }
-func libraryEditorRouter(f *libraryEditorFixture, role string) http.Handler {
+func libraryEditorRouter(f *libraryEditorFixture, role string, pages ...*InformationEditor) http.Handler {
 	tr := translator.NewTranslator(nil)
 	dictionary := newsArchiveDictionary{}
 	tuple := regexp.MustCompile(`\('([^']+)',\s*'(ru|en|fr)',\s*'((?:[^']|'')*)'\)`)
@@ -171,10 +171,18 @@ func libraryEditorRouter(f *libraryEditorFixture, role string) http.Handler {
 			if role != "" {
 				ctx = context.WithValue(ctx, types.UserKey, models.User{ID: "actor", Role: role})
 			}
-			ctx = context.WithValue(ctx, types.MenuKey, []models.MenuItem{{Label: "menu.item.admin_library", Url: "/admin/library"}})
+			menu := models.MenuItem{Label: "menu.item.admin_library", Url: "/admin/library"}
+			if len(pages) > 0 {
+				menu = models.MenuItem{Label: "menu.item.admin_pages", Url: "/admin/pages"}
+			}
+			ctx = context.WithValue(ctx, types.MenuKey, []models.MenuItem{menu})
 			next.ServeHTTP(w, r.WithContext(ctx))
 		})
 	})
 	h.Register(r)
+	for _, page := range pages {
+		page.BaseHandler = h.BaseHandler
+		page.Register(r)
+	}
 	return r
 }

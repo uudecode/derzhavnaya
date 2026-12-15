@@ -117,6 +117,22 @@ func (c *Client) TranslateLibrary(ctx context.Context, body, locale string) (Res
 	return c.translate(ctx, body, locale, p)
 }
 
+// Information pages include contact and payment details as well as historical texts.
+func (c *Client) TranslateInformation(ctx context.Context, body, locale string) (Result, error) {
+	p := strings.Replace(prompt, "Translate news for an Eastern Orthodox parish", "Translate a permanent information page for an Eastern Orthodox parish: contacts, pilgrimage information, history, relics or historical legal publications", 1)
+	p += " Preserve email addresses, account and wallet identifiers exactly, including letter prefixes. Translate labels, not identifiers. Do not update historical facts, laws, dates, addresses, transport routes or bank details. Preserve the author's voice and the distinction between past and present; do not add legal advice."
+	result, err := c.translate(ctx, body, locale, p)
+	if err != nil {
+		return result, err
+	}
+	if !slices.Equal(informationIdentifiers.FindAllString(body, -1), informationIdentifiers.FindAllString(result.Body, -1)) {
+		return result, errors.New("translation changed contact or payment identifiers")
+	}
+	return result, nil
+}
+
+var informationIdentifiers = regexp.MustCompile(`[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}|\b[A-Z][0-9]{8,}\b`)
+
 func (c *Client) TranslateTalk(ctx context.Context, body, locale string) (Result, error) {
 	p := strings.Replace(prompt, "Translate news for an Eastern Orthodox parish", "Translate a reader's name, question, and a priest's answer for an Eastern Orthodox parish", 1)
 	p += " The three outer divs contain, in order, the reader's name, the reader's question and the priest's answer. Transliterate the name; preserve who says what, the personal pastoral tone and theological meaning. Do not answer the question yourself, improve the priest's advice, insert warnings, censor, or invent context."

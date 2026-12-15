@@ -1,0 +1,6 @@
+.information-preview{width:min(950px,calc(100% - 2rem));max-height:90vh;overflow:auto;border:1px solid #dbc68e;border-radius:12px;padding:clamp(1rem,4vw,2.5rem);background:#faf8f1;color:#24354a}
+.information-preview::backdrop{background:rgb(0 0 0 / .6)}
+.information-preview>button{float:right;padding:.5rem 1rem;border:1px solid #cbb77a;border-radius:8px;background:#fff;cursor:pointer}
+.information-preview>p{clear:both;padding-top:1rem;font-size:.9rem;color:#596374}
+.information-preview>h1{font-size:1.8rem;margin:1rem 0;color:#741b10;overflow-wrap:anywhere}
+.information-preview .library-body{overflow-wrap:anywhere}

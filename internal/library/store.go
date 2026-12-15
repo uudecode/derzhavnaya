@@ -45,6 +45,8 @@ func Table(kind string) (string, string, string) {
 		return "web.library_entry", "id", "entry_id"
 	case "document":
 		return "web.library_document", "code", "document_code"
+	case "information":
+		return "web.information_page", "path", "page_path"
 	}
 	return "", "", ""
 }
@@ -88,7 +90,10 @@ func (r *Record) Validate() error {
 	if (r.Kind == "entry" || r.Kind == "subsection") && r.ParentID < 1 {
 		return errors.New("Выберите родительский раздел.")
 	}
-	if r.Kind != "document" {
+	if r.Kind == "information" && (r.Key == "" || !strings.HasPrefix(r.Key, "/") || r.Revision < 1) {
+		return errors.New("Выберите существующую страницу сайта.")
+	}
+	if r.Kind != "document" && r.Kind != "information" {
 		r.Body = ""
 	}
 	if r.Kind != "subsection" {
@@ -98,7 +103,7 @@ func (r *Record) Validate() error {
 	r.Body = Clean(r.Body)
 	r.Header = Clean(r.Header)
 	r.Footer = Clean(r.Footer)
-	if r.Kind == "document" && r.Published && strings.TrimSpace(r.Body) == "" {
+	if ((r.Kind == "document" && r.Published) || r.Kind == "information") && strings.TrimSpace(r.Body) == "" {
 		return errors.New("Опубликованная статья не может быть пустой.")
 	}
 	if r.Kind == "entry" {
@@ -159,6 +164,9 @@ func read(ctx context.Context, q queryer, kind, key string, lock bool) (Record, 
 	r.Size = row.Size
 	r.Revision = row.Revision
 	r.Published = row.Published
+	if kind == "information" {
+		r.Published = true // Fixed public pages have no draft or delete action.
+	}
 	r.Position = row.Position
 	r.SearchText = row.SearchText
 	if row.DocumentCode != nil {
@@ -187,10 +195,14 @@ func (s *Store) List(ctx context.Context, kind, search string, offset, limit int
 	if kind == "entry" {
 		parent = "subsection_id"
 	}
-	if kind != "document" {
+	if kind != "document" && kind != "information" {
 		pos = "sort_order"
 	}
-	rows, err := s.Pool.Query(ctx, fmt.Sprintf("SELECT %s::text,title,published,revision,%s,%s FROM %s WHERE $1='' OR strpos(lower(title),lower($1))>0 ORDER BY %s DESC,lower(title),%s LIMIT $2 OFFSET $3", col, parent, pos, t, pos, col), search, limit, offset)
+	published := "published"
+	if kind == "information" {
+		published = "true"
+	}
+	rows, err := s.Pool.Query(ctx, fmt.Sprintf("SELECT %s::text,title,%s,revision,%s,%s FROM %s WHERE $1='' OR strpos(lower(title),lower($1))>0 ORDER BY 6 DESC,lower(title),%s LIMIT $2 OFFSET $3", col, published, parent, pos, t, col), search, limit, offset)
 	if err != nil {
 		return nil, err
 	}
@@ -255,6 +267,15 @@ func (s *Store) Save(ctx context.Context, r *Record) error {
 	}
 	isNew := next.Key == ""
 	switch next.Kind {
+	case "information":
+		// The route and original source path are immutable. Only a changed source
+		// gets a new fingerprint; opening/saving an old page preserves it exactly.
+		if changed {
+			hash := sha256.Sum256([]byte(next.Source()))
+			err = tx.QueryRow(ctx, `UPDATE web.information_page SET title=$2,body=$3,source_sha256=$4,revision=revision+1 WHERE path=$1 RETURNING revision`, next.Key, next.Title, next.Body, hex.EncodeToString(hash[:])).Scan(&next.Revision)
+		} else {
+			err = tx.QueryRow(ctx, `UPDATE web.information_page SET revision=revision+1 WHERE path=$1 RETURNING revision`, next.Key).Scan(&next.Revision)
+		}
 	case "section":
 		if isNew {
 			err = tx.QueryRow(ctx, `INSERT INTO web.library_section(title,sort_order,url,published) VALUES($1,$2,$3,$4) RETURNING id::text,revision`, next.Title, next.Position, next.URL, next.Published).Scan(&next.Key, &next.Revision)
@@ -321,7 +342,7 @@ func (s *Store) Save(ctx context.Context, r *Record) error {
 	return err
 }
 func (s *Store) Delete(ctx context.Context, kind, key string, revision int64) error {
-	if kind == "document" {
+	if kind == "document" || kind == "information" {
 		return ErrNotEmpty
 	}
 	tx, err := s.Pool.Begin(ctx)

@@ -71,7 +71,10 @@ func (h *LibraryEditor) Register(r chi.Router) {
 func libraryAdminURL(kind, key string) string {
 	return "/admin/library/" + kind + "/" + url.PathEscape(key)
 }
-func libraryKind(kind string) bool { t, _, _ := library.Table(kind); return t != "" }
+func libraryKind(kind string) bool {
+	t, _, _ := library.Table(kind)
+	return t != "" && kind != "information"
+}
 func (h *LibraryEditor) fail(w http.ResponseWriter, r *http.Request, err error) {
 	if errors.Is(err, library.ErrNoText) {
 		http.Error(w, err.Error(), 400)

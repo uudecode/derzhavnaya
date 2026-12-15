@@ -1,7 +1,7 @@
 (() => {
   const form = document.querySelector('[data-library-form]');
   if (!form) return;
-  let dirty = false, submitting = false, uploading = false, active = null;
+  let dirty = form.dataset.unsaved === 'yes', submitting = false, uploading = false, active = null;
   const editors = [];
   form.addEventListener('input', () => { dirty = true; });
   for (const box of form.querySelectorAll('[data-library-editor]')) {
@@ -34,6 +34,30 @@
     submitting = true;
   });
   window.addEventListener('beforeunload', e => { if ((dirty || uploading) && !submitting) { e.preventDefault(); e.returnValue = ''; } });
+  const preview = form.querySelector('[data-preview-button]');
+  if (preview && form.dataset.previewUrl) {
+    const dialog = document.querySelector('[data-preview-dialog]'), status = form.querySelector('[data-preview-status]');
+    preview.hidden = false;
+    dialog.querySelector('[data-preview-close]').addEventListener('click', () => dialog.close());
+    dialog.querySelector('[data-preview-body]').addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); });
+    preview.addEventListener('click', async () => {
+      if (uploading) { status.textContent = 'Дождитесь завершения загрузки.'; return; }
+      preview.disabled = true; status.textContent = 'Подготовка предпросмотра…';
+      try {
+        for (const editor of editors) if (editor.changed) editor.source.value = editor.rich.innerHTML;
+        const data = new URLSearchParams();
+        for (const [key, value] of new FormData(form)) if (typeof value === 'string') data.append(key, value);
+        const response = await fetch(form.dataset.previewUrl, {method:'POST',credentials:'same-origin',headers:{'X-CSRF-Token':form.elements.csrf_token.value},body:data});
+        if (!response.ok) throw Error(await response.text());
+        const page = await response.json();
+        dialog.querySelector('[data-preview-title]').textContent = page.title;
+        // This HTML is sanitized and rendered by the same server pipeline as the public page.
+        dialog.querySelector('[data-preview-body]').innerHTML = page.body;
+        dialog.showModal(); status.textContent = '';
+      } catch (error) { status.textContent = error.message || 'Не удалось открыть предпросмотр.'; }
+      finally { preview.disabled = false; }
+    });
+  }
   const panel = form.querySelector('[data-library-upload]'); if (!panel) return;
   panel.hidden = false;
   const input = panel.querySelector('[data-upload-file]'), button = panel.querySelector('[data-upload-button]'), status = panel.querySelector('[data-upload-status]'), output = panel.querySelector('[data-upload-result]');
@@ -43,7 +67,7 @@
     uploading = true; input.disabled = button.disabled = true; status.textContent = 'Загрузка…';
     try {
       const data = new FormData(); data.append('file', file);
-      const response = await fetch('/admin/library/upload', {method:'POST', credentials:'same-origin', headers:{'X-CSRF-Token':form.elements.csrf_token.value}, body:data});
+      const response = await fetch(form.dataset.uploadUrl || '/admin/library/upload', {method:'POST', credentials:'same-origin', headers:{'X-CSRF-Token':form.elements.csrf_token.value}, body:data});
       if (!response.ok) throw Error(await response.text());
       const asset = await response.json();
       const url = new URL(asset.url); if (url.protocol !== 'https:' || url.username || url.password) throw Error('Некорректная ссылка хранилища.');

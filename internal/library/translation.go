@@ -147,14 +147,18 @@ func (p Plan) Result(translated []string) ([]string, error) {
 	}
 	return out, nil
 }
-func translateChunk(ctx context.Context, c *news.Client, source []string, locale string) ([]string, news.Result, error) {
+func translateChunk(ctx context.Context, c *news.Client, source []string, locale string, information ...bool) ([]string, news.Result, error) {
 	var b strings.Builder
 	for _, s := range source {
 		b.WriteString("<div>")
 		b.WriteString(html.EscapeString(s))
 		b.WriteString("</div>")
 	}
-	result, err := c.TranslateLibrary(ctx, b.String(), locale)
+	translate := c.TranslateLibrary
+	if len(information) > 0 && information[0] {
+		translate = c.TranslateInformation
+	}
+	result, err := translate(ctx, b.String(), locale)
 	if err != nil {
 		return nil, result, err
 	}
@@ -221,7 +225,7 @@ func (s *Store) Queue(ctx context.Context, kind, key, locale string, revision in
 	if r.Revision != revision {
 		return ErrConflict
 	}
-	if kind == "document" && Plain(r.Body) == "" {
+	if (kind == "document" || kind == "information") && Plain(r.Body) == "" {
 		return ErrNoText
 	}
 	_, err = tx.Exec(ctx, `INSERT INTO web.library_translation_job(kind,entity_key,locale,source) VALUES($1,$2,$3,$4) ON CONFLICT(kind,entity_key,locale) DO UPDATE SET source=excluded.source,status='pending',translated=CASE WHEN web.library_translation_job.source=excluded.source AND web.library_translation_job.status IN ('error','cancelled') THEN web.library_translation_job.translated ELSE '[]'::jsonb END,attempts=0,last_error='',retry_at=now(),lease=NULL,lease_until=NULL WHERE web.library_translation_job.status NOT IN ('pending','working')`, kind, key, locale, r.Source())
@@ -296,6 +300,8 @@ func (s *Store) finish(ctx context.Context, j job, p Plan, chunk []string, resul
 		}
 		title, body, header, footer := fields[0], fields[1], fields[2], fields[3]
 		switch j.Kind {
+		case "information":
+			_, err = tx.Exec(ctx, `INSERT INTO web.information_page_translation(page_path,locale,source_sha256,title,body) SELECT path,$2,source_sha256,$3,$4 FROM web.information_page WHERE path=$1 ON CONFLICT(page_path,locale) DO UPDATE SET source_sha256=excluded.source_sha256,title=excluded.title,body=excluded.body`, j.Key, j.Locale, title, Clean(body))
 		case "section":
 			_, err = tx.Exec(ctx, `INSERT INTO web.library_section_translation(section_id,locale,title) VALUES($1::integer,$2,$3) ON CONFLICT(section_id,locale) DO UPDATE SET title=excluded.title`, ID(j.Key), j.Locale, title)
 		case "subsection":
@@ -343,7 +349,7 @@ func StartWorker(lc fx.Lifecycle, s *Store, c *news.Client) {
 					var result news.Result
 					if err == nil && len(j.Translated) < len(p.Fragments) {
 						jobCtx, stop := context.WithTimeout(ctx, 5*time.Minute)
-						chunk, result, err = translateChunk(jobCtx, c, p.Chunk(len(j.Translated)), j.Locale)
+						chunk, result, err = translateChunk(jobCtx, c, p.Chunk(len(j.Translated)), j.Locale, j.Kind == "information")
 						stop()
 					}
 					if err == nil && len(j.Translated) > len(p.Fragments) {

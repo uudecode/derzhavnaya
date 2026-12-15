@@ -36,7 +36,7 @@ func dictionaryFromMigrations(t *testing.T) *interfaceDictionary {
 	t.Helper()
 	d := &interfaceDictionary{values: map[string]string{}}
 	tuple := regexp.MustCompile(`\('([^']+)',\s*'(ru|en|fr)',\s*'((?:[^']|'')*)'\)`)
-	for _, name := range []string{"00010_common_translations.sql", "00011_menu_translations.sql", "00012_more_translations.sql", "00014_interface_localization.sql", "00015_gallery.sql", "00016_gallery_lightbox.sql", "00017_news.sql", "00018_library.sql", "00031_footer_credit.sql", "00032_remaining_archive.sql", "00033_question_editor.sql", "00034_question_screening.sql", "00035_user_management.sql", "00036_gallery_editor.sql", "00037_prayer_editor.sql", "00038_music_editor.sql", "00039_library_editor.sql"} {
+	for _, name := range []string{"00010_common_translations.sql", "00011_menu_translations.sql", "00012_more_translations.sql", "00014_interface_localization.sql", "00015_gallery.sql", "00016_gallery_lightbox.sql", "00017_news.sql", "00018_library.sql", "00031_footer_credit.sql", "00032_remaining_archive.sql", "00033_question_editor.sql", "00034_question_screening.sql", "00035_user_management.sql", "00036_gallery_editor.sql", "00037_prayer_editor.sql", "00038_music_editor.sql", "00039_library_editor.sql", "00040_information_editor.sql"} {
 		content, err := schema.MigrationsFS.ReadFile("migrations/" + name)
 		if err != nil {
 			t.Fatal(err)

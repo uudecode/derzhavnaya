@@ -42,7 +42,7 @@ func TestArchiveMigration(t *testing.T) {
 	must(e)
 	checksum := func() string {
 		var s string
-		must(conn.QueryRow(`SELECT md5(string_agg(to_jsonb(p)::text,'' ORDER BY path)) FROM web.information_page p`).Scan(&s))
+		must(conn.QueryRow(`SELECT md5(string_agg((to_jsonb(p)-'revision')::text,'' ORDER BY path)) FROM web.information_page p`).Scan(&s))
 		return s
 	}
 	before := checksum()
@@ -143,6 +143,6 @@ func TestArchiveMigration(t *testing.T) {
 	verify()
 	must(goose.DownTo(conn, "migrations", 32))
 	verify()
-	must(goose.UpTo(conn, "migrations", 39))
+	must(goose.UpTo(conn, "migrations", 40))
 	verify()
 }

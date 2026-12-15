@@ -1,5 +1,44 @@
 # Pilgrims and lawyer archive
 
+## Administration
+
+`/admin/pages` edits all existing information pages (contacts, Helios, history,
+ruined churches, relics, pilgrims and lawyer pages). Routes, sections and original
+source paths stay fixed. There is no page creation, deletion or hiding action:
+these addresses are linked by navigation and historical redirects.
+
+Migration 40 adds an optimistic revision counter and enables information-page
+jobs in the shared resumable translation queue. It does not alter existing text,
+source hashes or translations and does not queue the archive. Saving unchanged
+HTML preserves its exact original bytes and source hash. A changed title/body gets
+a new source fingerprint, invalidates previous translations and cancels stale
+jobs. Until a replacement is complete, readers see Russian. Concurrent stale
+saves return 409 and keep the submitted text in the form.
+
+The visual editor supports links, basic formatting and image alt text. Preview
+uses the public sanitizer/link rendering pipeline without saving or calling an
+LLM. Uploads reuse the library media pipeline and immutable `library/` objects
+(30 MB limit, supported book/document/image/audio formats). Images are inserted
+at the cursor, other files as download links. Saving publishes immediately;
+uploaded objects are public even before the page is saved.
+
+EN/FR translation is an explicit paid action per language through
+`derzhavnaya-translator`, with review and resumable fragment progress. The
+information-page prompt preserves historical context and contact/payment data;
+deterministic checks protect digits, URLs, email addresses and wallet prefixes.
+Links, tables and image URLs remain local. Cancelling prevents publication by an
+in-flight job, but a provider may still charge for an already submitted request.
+
+Run `go test ./...` and `go vet ./...`. For migration and preservation checks, set
+`INFORMATION_EDITOR_TEST_DSN` to an **isolated** database named
+`information_editor_test` (the test resets its schemas), then run
+`go test ./internal/library -run TestInformationEditorStore -count=1`.
+The test audits every seeded page/translation, unchanged saves, edits through the
+sanitizer, stale saves/workers, hash matching, explicit translation and rollback.
+`TestInformationEditor` covers access, CSRF, preview, upload and paid opt-in with
+fixtures; no paid API is needed. Back up the two information tables before
+deployment and compare their content checksums (excluding `revision`) afterwards.
+
 Five public pages from the old site are preserved in `data/information/source.json`, including their original encoding and SHA-256. `snapshot.py` reads only these files over SSH from `root@app-00:/mnt/BIG/apps/derzhavnaya.spb.ru/data`.
 
 `prepare.py` uses HTML5 parsing because the SSI templates have an unclosed `head`. An independent streaming HTML parser checks that every word in each legal publication survives removal of repeated headings and presentation markup. The original snapshot preserves punctuation, whitespace and comments as well. A regression test deliberately deletes a quotation and verifies that the independent audit rejects it.
