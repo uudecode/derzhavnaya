@@ -13,6 +13,7 @@ type Handler interface {
 
 var Module = fx.Options(
 	fx.Provide(
+		fx.Annotate(NewLibraryEditor, fx.As(new(Handler)), fx.ResultTags(`group:"handlers"`)),
 		fx.Annotate(NewMusicEditor, fx.As(new(Handler)), fx.ResultTags(`group:"handlers"`)),
 		prayers.NewStore,
 		fx.Annotate(NewPrayerEditor, fx.As(new(Handler)), fx.ResultTags(`group:"handlers"`)),

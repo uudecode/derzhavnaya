@@ -309,7 +309,7 @@ SELECT d.code,d.source_path,d.source_sha256,coalesce(t.title,d.title)::text AS t
        CASE WHEN t.document_code IS NOT NULL THEN $1::text ELSE 'ru' END::text AS content_lang
 FROM web.library_document d
 LEFT JOIN web.library_document_translation t ON t.document_code=d.code AND t.locale= $1
-WHERE d.code= $2
+WHERE d.code= $2 AND EXISTS(SELECT 1 FROM web.library_visible_document visible WHERE visible.code=d.code)
 `
 
 type GetLibraryDocumentParams struct {
@@ -349,7 +349,7 @@ SELECT DISTINCT s.id AS section_id,coalesce(st.title,s.title)::text AS section_t
        c.id AS subsection_id,coalesce(ct.title,c.title)::text AS subsection_title,
        CASE WHEN st.section_id IS NOT NULL THEN $1::text ELSE 'ru' END::text AS section_lang,
        CASE WHEN ct.subsection_id IS NOT NULL THEN $1::text ELSE 'ru' END::text AS subsection_lang
-FROM web.library_entry e JOIN web.library_subsection c ON c.id=e.subsection_id JOIN web.library_section s ON s.id=c.section_id
+FROM web.library_entry e JOIN web.library_visible_entry visible ON visible.id=e.id JOIN web.library_subsection c ON c.id=e.subsection_id JOIN web.library_section s ON s.id=c.section_id
 LEFT JOIN web.library_section_translation st ON st.section_id=s.id AND st.locale= $1
 LEFT JOIN web.library_subsection_translation ct ON ct.subsection_id=c.id AND ct.locale= $1
 WHERE e.document_code= $2 ORDER BY s.id,c.id
@@ -729,7 +729,7 @@ SELECT e.id,coalesce(t.title,e.title)::text AS title,e.kind,e.url,e.format,e.siz
        left(coalesce(t.search_text,e.search_text),240)::text AS excerpt,
        CASE WHEN t.entry_id IS NOT NULL THEN $1::text ELSE 'ru' END::text AS content_lang,
        CASE WHEN st.subsection_id IS NOT NULL THEN $1::text ELSE 'ru' END::text AS subsection_lang
-FROM web.library_entry e JOIN web.library_subsection s ON s.id=e.subsection_id
+FROM web.library_entry e JOIN web.library_visible_entry visible ON visible.id=e.id JOIN web.library_subsection s ON s.id=e.subsection_id
 LEFT JOIN web.library_entry_translation t ON t.entry_id=e.id AND t.locale= $1
 LEFT JOIN web.library_subsection_translation st ON st.subsection_id=s.id AND st.locale= $1
 WHERE ($2::integer=0 OR s.section_id= $2)
@@ -739,7 +739,7 @@ WHERE ($2::integer=0 OR s.section_id= $2)
        OR strpos(lower(e.title),lower($4::text))>0
        OR to_tsvector('simple',t.title || ' ' || t.search_text) @@ websearch_to_tsquery('simple', $4::text)
        OR strpos(lower(t.title),lower($4::text))>0)
-ORDER BY lower(coalesce(t.title,e.title)),e.id
+ORDER BY e.sort_order DESC,lower(coalesce(t.title,e.title)),e.id
 LIMIT $6::integer OFFSET $5::integer
 `
 
@@ -810,10 +810,10 @@ func (q *Queries) ListLibraryEntries(ctx context.Context, arg ListLibraryEntries
 const listLibrarySections = `-- name: ListLibrarySections :many
 SELECT s.id,coalesce(t.title,s.title)::text AS title,s.url,
        CASE WHEN t.section_id IS NOT NULL THEN $1::text ELSE 'ru' END::text AS title_lang,
-       (SELECT count(*) FROM web.library_entry e JOIN web.library_subsection c ON c.id=e.subsection_id WHERE c.section_id=s.id)::integer AS item_count
+       (SELECT count(*) FROM web.library_entry e JOIN web.library_visible_entry visible ON visible.id=e.id JOIN web.library_subsection c ON c.id=e.subsection_id WHERE c.section_id=s.id)::integer AS item_count
 FROM web.library_section s
 LEFT JOIN web.library_section_translation t ON t.section_id=s.id AND t.locale= $1
-ORDER BY s.sort_order DESC,lower(coalesce(t.title,s.title)),s.id
+WHERE s.published ORDER BY s.sort_order DESC,lower(coalesce(t.title,s.title)),s.id
 `
 
 type ListLibrarySectionsRow struct {
@@ -853,10 +853,10 @@ func (q *Queries) ListLibrarySections(ctx context.Context, locale string) ([]Lis
 const listLibrarySubsections = `-- name: ListLibrarySubsections :many
 SELECT s.id,s.section_id,coalesce(t.title,s.title)::text AS title,coalesce(t.header,s.header)::text AS header,coalesce(t.footer,s.footer)::text AS footer,
        CASE WHEN t.subsection_id IS NOT NULL THEN $1::text ELSE 'ru' END::text AS title_lang,
-       (SELECT count(*) FROM web.library_entry e WHERE e.subsection_id=s.id)::integer AS item_count
+       (SELECT count(*) FROM web.library_entry e JOIN web.library_visible_entry visible ON visible.id=e.id WHERE e.subsection_id=s.id)::integer AS item_count
 FROM web.library_subsection s
 LEFT JOIN web.library_subsection_translation t ON t.subsection_id=s.id AND t.locale= $1
-WHERE s.section_id= $2 ORDER BY s.sort_order DESC,lower(coalesce(t.title,s.title)),s.id
+WHERE s.section_id= $2 AND s.published AND EXISTS(SELECT 1 FROM web.library_section sec WHERE sec.id=s.section_id AND sec.published) ORDER BY s.sort_order DESC,lower(coalesce(t.title,s.title)),s.id
 `
 
 type ListLibrarySubsectionsParams struct {

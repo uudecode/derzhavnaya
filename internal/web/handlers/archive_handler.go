@@ -74,7 +74,7 @@ func (s archiveDB) Sitemap(ctx context.Context) ([]string, error) {
 	rows, e := s.pool.Query(ctx, `SELECT '/news/'||id FROM public.hram_news WHERE published
  UNION SELECT '/talks/'||id FROM public.hram_talk WHERE flag=1 AND COALESCE(answer,'')<>''
  UNION SELECT '/gallery/'||code FROM web.gallery_visible_category
- UNION SELECT '/lib/read/'||code FROM web.library_document
+ UNION SELECT '/lib/read/'||code FROM web.library_visible_document
  UNION SELECT path FROM web.information_page
  UNION SELECT path FROM web.archive_page
  UNION SELECT '/music/item/'||i.id FROM web.music_item i JOIN web.music_visible_item v ON v.id=i.id WHERE i.kind='score'`)

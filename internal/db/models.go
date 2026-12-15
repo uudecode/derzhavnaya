@@ -251,6 +251,8 @@ type WebLibraryDocument struct {
 	Title        string
 	Body         string
 	SearchText   string
+	Published    bool
+	Revision     int64
 }
 
 type WebLibraryDocumentTranslation struct {
@@ -273,6 +275,9 @@ type WebLibraryEntry struct {
 	Format       string
 	Size         int64
 	SourceUrl    string
+	Published    bool
+	Revision     int64
+	SortOrder    int32
 }
 
 type WebLibraryEntryTranslation struct {
@@ -287,6 +292,8 @@ type WebLibrarySection struct {
 	Title     string
 	SortOrder int32
 	Url       string
+	Published bool
+	Revision  int64
 }
 
 type WebLibrarySectionTranslation struct {
@@ -302,6 +309,8 @@ type WebLibrarySubsection struct {
 	SortOrder int32
 	Header    string
 	Footer    string
+	Published bool
+	Revision  int64
 }
 
 type WebLibrarySubsectionTranslation struct {
@@ -310,6 +319,30 @@ type WebLibrarySubsectionTranslation struct {
 	Title        string
 	Header       string
 	Footer       string
+}
+
+type WebLibraryTranslationJob struct {
+	Kind       string
+	EntityKey  string
+	Locale     string
+	Source     string
+	Status     string
+	Translated []byte
+	Attempts   int32
+	LastError  string
+	RetryAt    time.Time
+	Lease      pgtype.UUID
+	LeaseUntil pgtype.Timestamptz
+	Model      string
+	Usage      []byte
+}
+
+type WebLibraryVisibleDocument struct {
+	Code string
+}
+
+type WebLibraryVisibleEntry struct {
+	ID int32
 }
 
 type WebMenuItem struct {

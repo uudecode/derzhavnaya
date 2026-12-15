@@ -5,6 +5,7 @@ import (
 	"Derzhavnaya/internal/db"
 	"Derzhavnaya/internal/gallery"
 	"Derzhavnaya/internal/health"
+	"Derzhavnaya/internal/library"
 	"Derzhavnaya/internal/logger"
 	"Derzhavnaya/internal/music"
 	"Derzhavnaya/internal/news"
@@ -47,6 +48,7 @@ func main() {
 		news.Module,
 		gallery.Module,
 		music.EditorModule,
+		library.Module,
 		talks.Module,
 	)
 
