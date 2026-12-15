@@ -104,6 +104,12 @@ func (c *Client) TranslateGallery(ctx context.Context, body, locale string) (Res
 	return c.translate(ctx, body, locale, p)
 }
 
+func (c *Client) TranslateMusic(ctx context.Context, body, locale string) (Result, error) {
+	p := strings.Replace(prompt, "Translate news for an Eastern Orthodox parish", "Translate a church sheet-music catalogue: titles, composer names, descriptions and introductory articles", 1)
+	p += " The two outer divs contain title and description. Preserve empty fields. Use established English/French names of composers and liturgical chants. Do not invent authorship, musical notation, dates or arrangements."
+	return c.translate(ctx, body, locale, p)
+}
+
 func (c *Client) TranslateTalk(ctx context.Context, body, locale string) (Result, error) {
 	p := strings.Replace(prompt, "Translate news for an Eastern Orthodox parish", "Translate a reader's name, question, and a priest's answer for an Eastern Orthodox parish", 1)
 	p += " The three outer divs contain, in order, the reader's name, the reader's question and the priest's answer. Transliterate the name; preserve who says what, the personal pastoral tone and theological meaning. Do not answer the question yourself, improve the priest's advice, insert warnings, censor, or invent context."

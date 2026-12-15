@@ -11,12 +11,14 @@ type MusicItem struct {
 	SectionTitle, SectionURL                                            string
 	Pages                                                               []music.Page
 	MIDI                                                                []music.File
+	Audio                                                               []music.File
 }
 type MusicGroup struct {
-	ID    int
-	Title string
-	Body  template.HTML
-	Items []MusicItem
+	ID       int
+	Title    string
+	BodyLang string
+	Body     template.HTML
+	Items    []MusicItem
 }
 type MusicView struct {
 	Title, Search, SearchAction, LibraryURL string

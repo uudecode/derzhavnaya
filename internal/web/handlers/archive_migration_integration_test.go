@@ -76,7 +76,7 @@ func TestArchiveMigration(t *testing.T) {
 		}
 		version, err := goose.GetDBVersion(conn)
 		must(err)
-		if version >= 36 {
+		if version >= 38 {
 			paths, e := store.Sitemap(context.Background())
 			must(e)
 			if len(paths) < 100 {
@@ -143,6 +143,6 @@ func TestArchiveMigration(t *testing.T) {
 	verify()
 	must(goose.DownTo(conn, "migrations", 32))
 	verify()
-	must(goose.UpTo(conn, "migrations", 36))
+	must(goose.UpTo(conn, "migrations", 38))
 	verify()
 }

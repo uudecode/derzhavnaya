@@ -337,6 +337,9 @@ type WebMusicItem struct {
 	Description  []byte
 	SourcePath   string
 	SourceSha256 string
+	Published    bool
+	Revision     int64
+	Audio        []byte
 }
 
 type WebMusicSection struct {
@@ -344,14 +347,38 @@ type WebMusicSection struct {
 	Position   int32
 	Title      []byte
 	LibraryUrl string
+	Published  bool
+	Revision   int64
 }
 
 type WebMusicSubsection struct {
-	ID        int32
-	SectionID int32
-	Position  int32
-	Title     []byte
-	Body      string
+	ID               int32
+	SectionID        int32
+	Position         int32
+	Title            []byte
+	Body             string
+	Published        bool
+	Revision         int64
+	BodyTranslations []byte
+}
+
+type WebMusicTranslationJob struct {
+	Kind       string
+	EntityID   int32
+	Locale     string
+	Source     string
+	Status     string
+	Attempts   int32
+	LastError  string
+	RetryAt    time.Time
+	Lease      pgtype.UUID
+	LeaseUntil pgtype.Timestamptz
+	Model      string
+	Usage      []byte
+}
+
+type WebMusicVisibleItem struct {
+	ID int32
 }
 
 type WebNewsTranslation struct {

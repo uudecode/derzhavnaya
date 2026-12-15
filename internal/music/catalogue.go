@@ -22,10 +22,11 @@ type Section struct {
 	LibraryURL string `json:"library_url"`
 }
 type Subsection struct {
-	ID        int    `json:"id"`
-	SectionID int    `json:"section_id"`
-	Title     Text   `json:"title"`
-	Body      string `json:"body"`
+	ID               int    `json:"id"`
+	SectionID        int    `json:"section_id"`
+	Title            Text   `json:"title"`
+	Body             string `json:"body"`
+	BodyTranslations Text   `json:"body_translations,omitempty"`
 }
 type Page struct {
 	URL    string `json:"url"`
@@ -46,6 +47,7 @@ type Item struct {
 	Size         int64  `json:"size"`
 	Pages        []Page `json:"pages"`
 	MIDI         []File `json:"midi"`
+	Audio        []File `json:"audio,omitempty"`
 	Description  Text   `json:"description"`
 }
 type Catalogue struct {
@@ -58,13 +60,25 @@ type Store struct{ Pool *pgxpool.Pool }
 func (s Store) Load(ctx context.Context) (Catalogue, error) {
 	var raw []byte
 	err := s.Pool.QueryRow(ctx, `SELECT jsonb_build_object(
-        'sections',(SELECT coalesce(jsonb_agg(s ORDER BY position DESC,id),'[]') FROM web.music_section s),
-        'subsections',(SELECT coalesce(jsonb_agg(s ORDER BY position DESC,id),'[]') FROM web.music_subsection s),
-        'items',(SELECT coalesce(jsonb_agg(i ORDER BY position DESC,id),'[]') FROM web.music_item i))`).Scan(&raw)
+        'sections',(SELECT coalesce(jsonb_agg(s ORDER BY position DESC,id),'[]') FROM web.music_section s WHERE s.published),
+        'subsections',(SELECT coalesce(jsonb_agg(s ORDER BY position DESC,id),'[]') FROM web.music_subsection s WHERE s.published AND EXISTS(SELECT 1 FROM web.music_section sec WHERE sec.id=s.section_id AND sec.published)),
+        'items',(SELECT coalesce(jsonb_agg(i ORDER BY position DESC,id),'[]') FROM web.music_item i WHERE EXISTS(SELECT 1 FROM web.music_visible_item v WHERE v.id=i.id)))`).Scan(&raw)
 	var c Catalogue
 	if err != nil {
 		return c, err
 	}
 	err = json.Unmarshal(raw, &c)
+	if err == nil {
+		for i := range c.Subsections {
+			if len(c.Subsections[i].BodyTranslations) == 0 {
+				c.Subsections[i].BodyTranslations = nil
+			}
+		}
+		for i := range c.Items {
+			if len(c.Items[i].Audio) == 0 {
+				c.Items[i].Audio = nil
+			}
+		}
+	}
 	return c, err
 }

@@ -77,7 +77,7 @@ func (s archiveDB) Sitemap(ctx context.Context) ([]string, error) {
  UNION SELECT '/lib/read/'||code FROM web.library_document
  UNION SELECT path FROM web.information_page
  UNION SELECT path FROM web.archive_page
- UNION SELECT '/music/item/'||id FROM web.music_item`)
+ UNION SELECT '/music/item/'||i.id FROM web.music_item i JOIN web.music_visible_item v ON v.id=i.id WHERE i.kind='score'`)
 	if e != nil {
 		return nil, e
 	}

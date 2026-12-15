@@ -127,7 +127,7 @@ func (h *MusicHandler) Page(w http.ResponseWriter, r *http.Request) {
 		if item.Kind == "score" {
 			u = musicURL("item", item.ID)
 		}
-		return viewmodel.MusicItem{ID: item.ID, Title: item.Title.In(lang), OriginalTitle: item.Title.In("ru"), URL: u, FileURL: item.FileURL, Kind: item.Kind, Format: item.Format, Size: musicSize(item.Size), Description: item.Description.In(lang), Pages: item.Pages, MIDI: item.MIDI, SectionTitle: section.Title.In(lang), SectionURL: musicURL("section", section.ID)}
+		return viewmodel.MusicItem{ID: item.ID, Title: item.Title.In(lang), OriginalTitle: item.Title.In("ru"), URL: u, FileURL: item.FileURL, Kind: item.Kind, Format: item.Format, Size: musicSize(item.Size), Description: item.Description.In(lang), Pages: item.Pages, MIDI: item.MIDI, Audio: item.Audio, SectionTitle: section.Title.In(lang), SectionURL: musicURL("section", section.ID)}
 	}
 	if itemID != 0 {
 		for _, item := range c.Items {
@@ -161,8 +161,12 @@ func (h *MusicHandler) Page(w http.ResponseWriter, r *http.Request) {
 			if sectionID != 0 && sub.SectionID != sectionID {
 				continue
 			}
-			group := viewmodel.MusicGroup{ID: sub.ID, Title: sub.Title.In(lang), Body: template.HTML(render.LibraryPolicy.Sanitize(sub.Body))}
-			if search != "" && sub.Body != "" && musicMatches(musicProse(sub.Body), search) {
+			bodyLang := "ru"
+			if sub.BodyTranslations[lang] != "" {
+				bodyLang = lang
+			}
+			group := viewmodel.MusicGroup{BodyLang: bodyLang, ID: sub.ID, Title: sub.Title.In(lang), Body: template.HTML(render.LibraryPolicy.Sanitize(musicBody(sub, lang)))}
+			if search != "" && sub.Body != "" && musicMatches(musicProse(sub.Body+" "+musicBody(sub, lang)), search) {
 				s := sections[sub.SectionID]
 				v.Results = append(v.Results, viewmodel.MusicItem{Title: sub.Title.In(lang), OriginalTitle: sub.Title.In("ru"), Kind: "article", URL: musicURL("section", s.ID) + fmt.Sprintf("#_subsection%d", sub.ID), SectionTitle: s.Title.In(lang), SectionURL: musicURL("section", s.ID)})
 			}
@@ -186,4 +190,11 @@ func (h *MusicHandler) Page(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	h.RenderPage(w, r, "music.html", v)
+}
+
+func musicBody(sub music.Subsection, lang string) string {
+	if body := sub.BodyTranslations[lang]; body != "" {
+		return body
+	}
+	return sub.Body
 }

@@ -20,11 +20,12 @@
           {{if .Description}}<p>{{.Description}}</p>{{end}}
           <div class="music-actions">
             <a class="music-download" href="{{.FileURL}}">{{if eq .Format "JPG"}}{{T $ "gallery.open"}}{{else}}{{T $ "music.download"}}{{end}} <span>{{.Format}} · {{.Size}}</span></a>
-            <button type="button" data-music-print data-loading="{{T $ "music.print_loading"}}" data-error="{{T $ "music.print_error"}}">{{T $ "music.print"}}</button>
+            {{if .Pages}}<button type="button" data-music-print data-loading="{{T $ "music.print_loading"}}" data-error="{{T $ "music.print_error"}}">{{T $ "music.print"}}</button>{{end}}
           </div>
-          <p class="library-language">{{T $ "music.preview_note"}} {{T $ "music.pages"}}: {{len .Pages}}.</p>
+          {{if .Pages}}<p class="library-language">{{T $ "music.preview_note"}} {{T $ "music.pages"}}: {{len .Pages}}.</p>{{end}}
           <p data-print-status role="status" aria-live="polite"></p>
           {{if .MIDI}}<div class="music-midi">{{range .MIDI}}<a href="{{.URL}}">{{T $ "music.midi"}}</a>{{end}}<p class="library-language">{{T $ "music.midi_note"}}</p></div>{{end}}
+          {{if .Audio}}<section class="music-audio"><h2>{{T $ "music.audio"}}</h2>{{range .Audio}}<audio controls preload="none" src="{{.URL}}" style="max-width:100%"><a href="{{.URL}}">{{T $ "music.audio"}}</a></audio>{{end}}</section>{{end}}
           <div class="music-score" lang="ru">
             {{range $index,$page := .Pages}}<figure><a href="{{.URL}}" data-gallery-photo><img src="{{.URL}}" alt="{{$.Page.Item.OriginalTitle}} — {{T $ "music.page"}} {{add $index 1}}" width="{{.Width}}" height="{{.Height}}" {{if $index}}loading="lazy"{{else}}loading="eager"{{end}} decoding="async"></a><figcaption>{{T $ "music.page"}} {{add $index 1}} / {{len $.Page.Item.Pages}}</figcaption></figure>{{end}}
           </div>
@@ -45,7 +46,7 @@
           {{if gt (len .Page.Groups) 1}}<nav class="music-subnav" aria-label="{{T . "library.subsections"}}">{{range .Page.Groups}}<a href="#_subsection{{.ID}}">{{.Title}}</a>{{end}}</nav>{{end}}
           {{range .Page.Groups}}<section class="music-group" id="_subsection{{.ID}}">
             <h2 class="music-heading">{{.Title}}</h2>
-            {{if .Body}}<div class="library-body music-original" lang="ru">{{.Body}}</div>{{end}}
+            {{if .Body}}<div class="library-body music-original" lang="{{.BodyLang}}">{{.Body}}</div>{{end}}
             <div class="music-list">{{range .Items}}{{template "music-entry" (dict "Entry" . "Context" $)}}{{end}}</div>
           </section>{{end}}
           <a class="library-back" href="/music">← {{T . "music.browse"}}</a>

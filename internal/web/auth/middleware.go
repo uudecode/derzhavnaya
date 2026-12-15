@@ -15,11 +15,14 @@ func CSRF(next http.Handler) http.Handler {
 	h := nosurf.New(next)
 	h.SetBaseCookie(http.Cookie{Path: "/", Secure: true, HttpOnly: true, SameSite: http.SameSiteLaxMode, MaxAge: nosurf.MaxAge})
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if strings.HasPrefix(r.URL.Path, "/admin/users") || r.URL.Path == "/account/password" || r.URL.Path == "/login" {
+		if strings.HasPrefix(r.URL.Path, "/admin/users") || strings.HasPrefix(r.URL.Path, "/admin/prayers") || r.URL.Path == "/account/password" || r.URL.Path == "/login" {
 			r.Body = http.MaxBytesReader(w, r.Body, 64<<10)
 		}
 		if strings.HasPrefix(r.URL.Path, "/admin/news") || strings.HasPrefix(r.URL.Path, "/admin/gallery") {
 			r.Body = http.MaxBytesReader(w, r.Body, 12<<20)
+		}
+		if strings.HasPrefix(r.URL.Path, "/admin/music") {
+			r.Body = http.MaxBytesReader(w, r.Body, 32<<20)
 		}
 		if strings.HasPrefix(r.URL.Path, "/admin/talks") {
 			r.Body = http.MaxBytesReader(w, r.Body, 2<<20)
