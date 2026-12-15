@@ -237,4 +237,23 @@ func TestAccountsIntegration(t *testing.T) {
 		t.Fatal("rollback removed accounts")
 	}
 	must(goose.UpTo(conn, "migrations", 35))
+	// Restarting with stale bootstrap credentials must never recreate an account
+	// after the administrator renamed its email in the management interface.
+	must(q.CreateAdminIfNotExist(ctx, db.CreateAdminIfNotExistParams{Email: "stale-bootstrap@example.org", Password: string(hash)}))
+	must(pool.QueryRow(ctx, `SELECT count(*) FROM web.users`).Scan(&accountsCount))
+	if accountsCount != 3 {
+		t.Fatal("bootstrap recreated an account")
+	}
+	tx, e = pool.Begin(ctx)
+	must(e)
+	defer tx.Rollback(ctx)
+	_, e = tx.Exec(ctx, `DELETE FROM web.users`)
+	must(e)
+	seed := q.WithTx(tx)
+	must(seed.CreateAdminIfNotExist(ctx, db.CreateAdminIfNotExistParams{Email: "initial@example.org", Password: string(hash)}))
+	must(seed.CreateAdminIfNotExist(ctx, db.CreateAdminIfNotExistParams{Email: "changed-config@example.org", Password: string(hash)}))
+	must(tx.QueryRow(ctx, `SELECT count(*) FROM web.users WHERE role='admin'`).Scan(&count))
+	if count != 1 {
+		t.Fatal("bootstrap must initialize exactly one account")
+	}
 }

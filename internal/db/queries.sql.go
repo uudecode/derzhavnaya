@@ -14,8 +14,9 @@ import (
 
 const createAdminIfNotExist = `-- name: CreateAdminIfNotExist :exec
 INSERT INTO web.users (email, password, role, full_name)
-VALUES ($1, $2, 'admin', 'System Administrator')
-    ON CONFLICT DO NOTHING
+SELECT $1::text, $2::text, 'admin', 'System Administrator'
+WHERE NOT EXISTS (SELECT 1 FROM web.users)
+ON CONFLICT DO NOTHING
 `
 
 type CreateAdminIfNotExistParams struct {
