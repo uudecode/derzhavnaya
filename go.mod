@@ -1,6 +1,6 @@
 module Derzhavnaya
 
-go 1.26.11
+go 1.26.12
 
 require (
 	github.com/aws/aws-sdk-go-v2 v1.48.2
@@ -16,9 +16,9 @@ require (
 	github.com/rs/zerolog v1.35.1
 	github.com/spf13/viper v1.21.0
 	go.uber.org/fx v1.24.0
-	golang.org/x/crypto v0.59.0
+	golang.org/x/crypto v0.60.0
 	golang.org/x/image v0.49.0
-	golang.org/x/net v0.63.0
+	golang.org/x/net v0.64.0
 )
 
 require (

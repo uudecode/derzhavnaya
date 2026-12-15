@@ -13,6 +13,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+
+      - name: Test and check Go vulnerabilities
+        env:
+          CGO_ENABLED: "0"
+        run: |
+          go test ./...
+          go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+
       # 1. Сборка Tailwind CSS (обязательно ДО сборки Docker образа)
       - name: Build Tailwind CSS
         run: |
