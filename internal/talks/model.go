@@ -23,7 +23,30 @@ type Document struct {
 	ID, Revision                                       int64
 	Name, Email, Question, Answer, DateQ, DateA, State string
 	Translations                                       []Translation
+	ScreeningStatus, ScreeningVerdict, ScreeningReason string
 }
+
+func (d Document) ScreeningLabel() string {
+	switch d.ScreeningStatus {
+	case "pending", "working":
+		return "Проверка на спам ожидается"
+	case "error":
+		return "Проверка на спам не удалась — проверьте вручную"
+	case "stale":
+		return "Текст изменён — прежняя оценка ИИ не применяется"
+	case "ready":
+		switch d.ScreeningVerdict {
+		case "suspicious":
+			return "Подозрительный вопрос · оценка ИИ"
+		case "clear":
+			return "Признаков спама не найдено · оценка ИИ"
+		default:
+			return "ИИ затрудняется оценить — проверьте вручную"
+		}
+	}
+	return ""
+}
+
 type Translation struct {
 	Locale, Status, Name, Question, Answer, Error string
 	Attempts                                      int

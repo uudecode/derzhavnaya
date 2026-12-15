@@ -15,6 +15,7 @@ import (
 	"regexp"
 	"strings"
 	"testing"
+	"time"
 
 	"Derzhavnaya/internal/models"
 	"Derzhavnaya/internal/talks"
@@ -31,6 +32,7 @@ type talksFixture struct {
 	doc            talks.Document
 	submits, saves int
 	submitError    error
+	now            time.Time
 }
 
 func (f *talksFixture) List(context.Context, string, string, int) ([]talks.Document, error) {
@@ -65,7 +67,8 @@ func talksEditorRouter(f *talksFixture, role string) http.Handler {
 		}
 	}
 	tr.DB = dictionary
-	h := &TalksEditor{BaseHandler: BaseHandler{Translator: tr, Renderer: render.NewEngine(tr)}, Store: f}
+	f.now = time.Now()
+	h := &TalksEditor{BaseHandler: BaseHandler{Translator: tr, Renderer: render.NewEngine(tr)}, Store: f, Tokens: talks.NewFormTokenSigner([]byte(strings.Repeat("test-only-key", 4))), Now: func() time.Time { return f.now }}
 	r := chi.NewRouter()
 	r.Use(auth.CSRF)
 	r.Use(LanguageMiddleware)
@@ -82,7 +85,7 @@ func talksEditorRouter(f *talksFixture, role string) http.Handler {
 	return r
 }
 func TestQuestionsPublicFormAndModeration(t *testing.T) {
-	f := &talksFixture{doc: talks.Document{ID: 42, Revision: 1, Name: "Имя", Email: "private@example.test", Question: "<p>Вопрос</p><script>bad()</script>", Answer: "", State: "pending"}}
+	f := &talksFixture{doc: talks.Document{ID: 42, Revision: 1, Name: "Имя", Email: "private@example.test", Question: "<p>Вопрос</p><script>bad()</script>", Answer: "", State: "pending", ScreeningStatus: "ready", ScreeningVerdict: "suspicious", ScreeningReason: "<script>assessment()</script>"}}
 	for _, role := range []string{"", "reader", "admin"} {
 		t.Run(role, func(t *testing.T) {
 			ts := httptest.NewTLSServer(talksEditorRouter(f, role))
@@ -130,7 +133,19 @@ func TestQuestionsPublicFormAndModeration(t *testing.T) {
 				os.WriteFile(filepath.Join(dir, "ask.html"), []byte(body), 0600)
 			}
 			data := url.Values{"csrf_token": {input(body, "csrf_token")}, "request_id": {input(body, "request_id")}, "name": {"Анна"}, "email": {""}, "question": {"Можно ли прийти?"}, "consent": {"yes"}}
+			data.Set("form_token", input(body, "form_token"))
 			before := f.submits
+			status, fastBody := post("/talks/ask", data)
+			if status != 200 || f.submits != before || !strings.Contains(fastBody, "Можно ли прийти?") {
+				t.Fatal("fast submission accepted or text lost")
+			}
+			f.now = f.now.Add(4 * time.Second)
+			missing := maps.Clone(data)
+			missing.Del("form_token")
+			status, _ = post("/talks/ask", missing)
+			if status != 200 || f.submits != before {
+				t.Fatal("missing token accepted")
+			}
 			bad := maps.Clone(data)
 			bad.Del("csrf_token")
 			status, _ = post("/talks/ask", bad)
@@ -155,6 +170,14 @@ func TestQuestionsPublicFormAndModeration(t *testing.T) {
 				t.Fatal("lost question on storage error")
 			}
 			f.submitError = nil
+			// An expired form is refreshed without losing text or idempotency ID.
+			f.now = f.now.Add(25 * time.Hour)
+			status, body = post("/talks/ask", data)
+			if status != 200 || !strings.Contains(body, "Можно ли прийти?") || input(body, "request_id") != data.Get("request_id") {
+				t.Fatal("expired form recovery failed")
+			}
+			data.Set("form_token", input(body, "form_token"))
+			f.now = f.now.Add(4 * time.Second)
 			status, _ = post("/talks/ask", data)
 			if status != 303 {
 				t.Fatal("valid submission rejected", status)
@@ -173,6 +196,9 @@ func TestQuestionsPublicFormAndModeration(t *testing.T) {
 				}
 				if status != 200 {
 					t.Fatal("admin page failed", status, body)
+				}
+				if !strings.Contains(body, "Подозрительный вопрос") || strings.Contains(body, "<script>assessment()") {
+					t.Fatal("missing or unsafe assessment")
 				}
 				if dir := os.Getenv("TALKS_PREVIEW_DIR"); dir != "" {
 					os.WriteFile(filepath.Join(dir, strings.ReplaceAll(path, "/", "_")+".html"), []byte(body), 0600)

@@ -42,7 +42,7 @@ func TestQuestionLifecycle(t *testing.T) {
  INSERT INTO public.hram_talk VALUES(8461,'2020-01-01','Иван','private@example.test','<p>Вопрос</p>','<p>Ответ</p>',NULL,1);
  INSERT INTO public.hram_talk VALUES(8460,'2020-01-01','Имя','','Вопрос','',NULL,1);`)
 	must(e)
-	for _, name := range []string{"00021_talk_translations.sql", "00033_question_editor.sql"} {
+	for _, name := range []string{"00021_talk_translations.sql", "00033_question_editor.sql", "00034_question_screening.sql"} {
 		b, e := schema.MigrationsFS.ReadFile("migrations/" + name)
 		must(e)
 		_, e = p.Exec(ctx, strings.Split(string(b), "-- +goose Down")[0])
@@ -51,6 +51,10 @@ func TestQuestionLifecycle(t *testing.T) {
 	_, e = p.Exec(ctx, `INSERT INTO web.talk_translation VALUES(8461,'en','Иван','<p>Вопрос</p>','<p>Ответ</p>','Ivan','<p>Question</p>','<p>Answer</p>'),(8461,'fr','Иван','<p>Вопрос</p>','<p>Ответ</p>','Ivan','<p>Question</p>','<p>Réponse</p>');`)
 	must(e)
 	s := NewStore(p)
+	_, e = s.ClaimScreening(ctx)
+	if !errors.Is(e, pgx.ErrNoRows) {
+		t.Fatal("archive queued for screening", e)
+	}
 	queries := db.New(p)
 	actor := "00000000-0000-0000-0000-000000000001"
 	old, e := s.Get(ctx, 8461)
@@ -92,6 +96,31 @@ func TestQuestionLifecycle(t *testing.T) {
 	must(e)
 	if d.State != "pending" || strings.Contains(d.Question, "<b>") || !strings.Contains(d.Question, "&lt;b&gt;") {
 		t.Fatal("new question is not private plain text", d)
+	}
+	check, e := s.ClaimScreening(ctx)
+	must(e)
+	if check.ID != id || check.Question != d.Question {
+		t.Fatal("wrong screening source")
+	}
+	_, e = s.ClaimScreening(ctx)
+	if !errors.Is(e, pgx.ErrNoRows) {
+		t.Fatal("screening claimed twice")
+	}
+	must(s.FinishScreening(ctx, check, ScreeningResult{}, errors.New("service unavailable")))
+	_, e = s.ClaimScreening(ctx)
+	if !errors.Is(e, pgx.ErrNoRows) {
+		t.Fatal("failure retried without delay")
+	}
+	_, e = p.Exec(ctx, `UPDATE web.talk_screening SET retry_at=now()-interval '1 second' WHERE talk_id=$1`, id)
+	must(e)
+	check2, e := s.ClaimScreening(ctx)
+	must(e)
+	must(s.FinishScreening(ctx, check, ScreeningResult{Verdict: "clear", Reason: "Old lease"}, nil))
+	must(s.FinishScreening(ctx, check2, ScreeningResult{Verdict: "suspicious", Reason: "Посторонняя реклама"}, nil))
+	d, e = s.Get(ctx, id)
+	must(e)
+	if d.State != "pending" || d.ScreeningVerdict != "suspicious" || d.ScreeningStatus != "ready" {
+		t.Fatal("screening changed moderation or lost verdict")
 	}
 	_, e = queries.GetPublishedQuestion(ctx, db.GetPublishedQuestionParams{ID: int32(id), Locale: "en"})
 	if !errors.Is(e, pgx.ErrNoRows) {
@@ -149,6 +178,43 @@ func TestQuestionLifecycle(t *testing.T) {
 	}
 	must(s.Submit(ctx, uuid.NewString(), "browser-one", "Мария", "", "Второй вопрос"))
 	must(s.Submit(ctx, uuid.NewString(), "browser-one", "Мария", "", "Третий вопрос"))
+	_, e = p.Exec(ctx, `UPDATE web.talk_screening_budget SET attempts=30 WHERE hour=date_trunc('hour',now())`)
+	must(e)
+	_, e = s.ClaimScreening(ctx)
+	if !errors.Is(e, pgx.ErrNoRows) {
+		t.Fatal("screening budget bypass")
+	}
+	_, e = p.Exec(ctx, `UPDATE web.talk_screening_budget SET attempts=0 WHERE hour=date_trunc('hour',now())`)
+	must(e)
+	check, e = s.ClaimScreening(ctx)
+	must(e)
+	changed, e := s.Get(ctx, check.ID)
+	must(e)
+	changed.Question = "Исправленный вопрос"
+	must(s.Save(ctx, &changed, actor))
+	must(s.FinishScreening(ctx, check, ScreeningResult{Verdict: "suspicious", Reason: "Old text"}, nil))
+	changed, e = s.Get(ctx, check.ID)
+	must(e)
+	if changed.ScreeningStatus != "stale" || changed.ScreeningReason != "" {
+		t.Fatal("stale assessment shown")
+	}
+	check, e = s.ClaimScreening(ctx)
+	must(e)
+	must(s.FinishScreening(ctx, check, ScreeningResult{}, errors.New("offline")))
+	_, e = p.Exec(ctx, `UPDATE web.talk_screening SET retry_at=now()-interval '1 second' WHERE talk_id=$1`, check.ID)
+	must(e)
+	check, e = s.ClaimScreening(ctx)
+	must(e)
+	must(s.FinishScreening(ctx, check, ScreeningResult{}, errors.New("still offline")))
+	failed, e := s.Get(ctx, check.ID)
+	must(e)
+	if failed.ScreeningStatus != "error" || failed.ScreeningVerdict != "" || failed.State != "pending" {
+		t.Fatal("failed check did not remain unassessed")
+	}
+	_, e = s.ClaimScreening(ctx)
+	if !errors.Is(e, pgx.ErrNoRows) {
+		t.Fatal("third paid attempt allowed")
+	}
 	if !errors.Is(s.Submit(ctx, uuid.NewString(), "browser-one", "Мария", "", "Четвёртый вопрос"), ErrRate) {
 		t.Fatal("rate limit missing")
 	}
@@ -159,6 +225,10 @@ func TestQuestionLifecycle(t *testing.T) {
 		return h
 	}
 	before := hash()
+	b34, e := schema.MigrationsFS.ReadFile("migrations/00034_question_screening.sql")
+	must(e)
+	_, e = p.Exec(ctx, strings.Split(string(b34), "-- +goose Down")[1])
+	must(e)
 	b, e := schema.MigrationsFS.ReadFile("migrations/00033_question_editor.sql")
 	must(e)
 	parts := strings.Split(string(b), "-- +goose Down")

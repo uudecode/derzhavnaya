@@ -119,6 +119,24 @@ func TestArchiveMigration(t *testing.T) {
 	if jobs != 0 {
 		t.Fatal("archive translation queued by migration")
 	}
+	must(goose.UpTo(conn, "migrations", 34))
+	verify()
+	must(conn.QueryRow(`SELECT count(*) FROM web.talk_screening`).Scan(&jobs))
+	if jobs != 0 {
+		t.Fatal("archive queued for screening")
+	}
+	var signingKey string
+	must(conn.QueryRow(`SELECT secret FROM web.question_form_key WHERE singleton`).Scan(&signingKey))
+	must(goose.UpTo(conn, "migrations", 34))
+	var afterKey string
+	must(conn.QueryRow(`SELECT secret FROM web.question_form_key WHERE singleton`).Scan(&afterKey))
+	if len(signingKey) < 32 || signingKey != afterKey {
+		t.Fatal("form signing key missing or changed on startup")
+	}
+	must(goose.DownTo(conn, "migrations", 33))
+	verify()
+	must(goose.UpTo(conn, "migrations", 34))
+	verify()
 	must(goose.DownTo(conn, "migrations", 32))
 	verify()
 }

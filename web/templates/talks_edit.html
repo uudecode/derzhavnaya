@@ -5,6 +5,7 @@
 <main class="max-w-[1440px] mx-auto px-4 py-8"><div class="flex flex-col md:flex-row gap-12 items-start"><aside class="relative md:sticky md:top-24 w-full md:w-64 shrink-0">{{template "menu" .}}</aside>
 <section class="news-editor-main" lang="ru"><a href="/admin/talks">← Обработка вопросов</a><h1>Вопрос № {{.Page.Doc.ID}}</h1>
 {{if .Page.Error}}<p class="editor-error" role="alert">{{.Page.Error}}</p>{{end}}{{if .Page.Saved}}<p class="editor-notice" role="status">Сохранено. Для опубликованного вопроса недостающие переводы готовятся в фоне.</p>{{end}}
+{{if .Page.Doc.ScreeningLabel}}<p class="editor-notice"><strong>{{.Page.Doc.ScreeningLabel}}</strong>{{if .Page.Doc.ScreeningReason}} — {{.Page.Doc.ScreeningReason}}{{end}}. Это подсказка: решение остаётся за вами.</p>{{end}}
 <form method="post" action="/admin/talks/save" class="news-editor-form" data-talk-form>
 <input type="hidden" name="csrf_token" value="{{.Base.CSRFToken}}"><input type="hidden" name="id" value="{{.Page.Doc.ID}}"><input type="hidden" name="revision" value="{{.Page.Doc.Revision}}">
 <div class="editor-columns"><label>Имя для публикации<input name="name" maxlength="255" value="{{.Page.Doc.Name}}"></label><label>Почта — только для администратора<input name="email" inputmode="email" maxlength="255" value="{{.Page.Doc.Email}}"></label></div>

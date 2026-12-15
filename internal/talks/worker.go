@@ -145,4 +145,4 @@ func StartWorker(lc fx.Lifecycle, s *Store, c *news.Client) {
 	}})
 }
 
-var Module = fx.Options(fx.Provide(NewStore), fx.Invoke(StartWorker))
+var Module = fx.Options(fx.Provide(NewStore, NewFormTokens), fx.Invoke(StartWorker, StartScreeningWorker))

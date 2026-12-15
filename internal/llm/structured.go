@@ -14,11 +14,16 @@ import (
 const Model = "derzhavnaya-translator"
 
 func Complete(ctx context.Context, client *http.Client, endpoint, key, prompt string, input any, outputSchema map[string]any) (string, json.RawMessage, error) {
+	return CompleteLimited(ctx, client, endpoint, key, prompt, input, outputSchema, 8192)
+}
+
+// CompleteLimited bounds output costs for short classification responses.
+func CompleteLimited(ctx context.Context, client *http.Client, endpoint, key, prompt string, input any, outputSchema map[string]any, maxTokens int) (string, json.RawMessage, error) {
 	data, err := json.Marshal(input)
 	if err != nil {
 		return "", nil, err
 	}
-	payload := map[string]any{"model": Model, "messages": []map[string]string{{"role": "system", "content": prompt}, {"role": "user", "content": string(data)}}, "max_completion_tokens": 8192, "reasoning_effort": "low", "service_tier": "default", "response_format": map[string]any{"type": "json_schema", "json_schema": map[string]any{"name": "content_translation", "strict": true, "schema": outputSchema}}}
+	payload := map[string]any{"model": Model, "messages": []map[string]string{{"role": "system", "content": prompt}, {"role": "user", "content": string(data)}}, "max_completion_tokens": maxTokens, "reasoning_effort": "low", "service_tier": "default", "response_format": map[string]any{"type": "json_schema", "json_schema": map[string]any{"name": "content_translation", "strict": true, "schema": outputSchema}}}
 	body, err := json.Marshal(payload)
 	if err != nil {
 		return "", nil, err

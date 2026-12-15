@@ -10,6 +10,7 @@ import (
 	"net/url"
 	"strconv"
 	"strings"
+	"time"
 
 	"Derzhavnaya/internal/config"
 	"Derzhavnaya/internal/db"
@@ -31,15 +32,18 @@ type talksEditorStore interface {
 }
 type TalksEditor struct {
 	BaseHandler
-	Store talksEditorStore
+	Store  talksEditorStore
+	Tokens *talks.FormTokens
+	Now    func() time.Time
 }
 
-func NewTalksEditor(q *db.Queries, c *config.Config, r *render.Engine, t *translator.Translator, s *talks.Store) *TalksEditor {
-	return &TalksEditor{BaseHandler: BaseHandler{DB: q, Cfg: c, Renderer: r, Translator: t}, Store: s}
+func NewTalksEditor(q *db.Queries, c *config.Config, r *render.Engine, t *translator.Translator, s *talks.Store, tokens *talks.FormTokens) *TalksEditor {
+	return &TalksEditor{BaseHandler: BaseHandler{DB: q, Cfg: c, Renderer: r, Translator: t}, Store: s, Tokens: tokens, Now: time.Now}
 }
 
 type questionForm struct {
 	Title, Name, Email, Question, Request, Error string
+	Token                                        string
 	Sent, Consent                                bool
 }
 
@@ -74,9 +78,11 @@ func (h *TalksEditor) Ask(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store")
 	cookie, e := r.Cookie("question_sender")
 	if e != nil || !validUUID(cookie.Value) {
-		http.SetCookie(w, &http.Cookie{Name: "question_sender", Value: uuid.NewString(), Path: "/talks/ask", Secure: true, HttpOnly: true, SameSite: http.SameSiteLaxMode, MaxAge: 86400})
+		cookie = &http.Cookie{Name: "question_sender", Value: uuid.NewString(), Path: "/talks/ask", Secure: true, HttpOnly: true, SameSite: http.SameSiteLaxMode, MaxAge: 86400}
+		http.SetCookie(w, cookie)
 	}
-	h.RenderPage(w, r, "question_form.html", questionForm{Title: h.T(r, "talks.ask"), Request: uuid.NewString(), Sent: r.URL.Query().Get("sent") == "1"})
+	id := uuid.NewString()
+	h.RenderPage(w, r, "question_form.html", questionForm{Title: h.T(r, "talks.ask"), Request: id, Token: h.Tokens.Issue(cookie.Value, id, h.Now()), Sent: r.URL.Query().Get("sent") == "1"})
 }
 func validUUID(s string) bool { _, e := uuid.Parse(s); return e == nil && len(s) == 36 }
 func (h *TalksEditor) Submit(w http.ResponseWriter, r *http.Request) {
@@ -86,6 +92,7 @@ func (h *TalksEditor) Submit(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	v := questionForm{Title: h.T(r, "talks.ask"), Name: strings.TrimSpace(r.PostForm.Get("name")), Email: strings.TrimSpace(r.PostForm.Get("email")), Question: strings.TrimSpace(strings.ReplaceAll(r.PostForm.Get("question"), "\r\n", "\n")), Request: r.PostForm.Get("request_id"), Consent: r.PostForm.Get("consent") == "yes"}
+	v.Token = r.PostForm.Get("form_token")
 	fail := func(key string) { v.Error = h.T(r, key); h.RenderPage(w, r, "question_form.html", v) }
 	cookie, e := r.Cookie("question_sender")
 	if e != nil || !validUUID(cookie.Value) || !validUUID(v.Request) {
@@ -94,6 +101,11 @@ func (h *TalksEditor) Submit(w http.ResponseWriter, r *http.Request) {
 	}
 	if r.PostForm.Get("website") != "" {
 		http.Redirect(w, r, "/talks/ask?sent=1", 303)
+		return
+	}
+	if !h.Tokens.Valid(v.Token, cookie.Value, v.Request, h.Now()) {
+		v.Token = h.Tokens.Issue(cookie.Value, v.Request, h.Now())
+		fail("talks.ask_token")
 		return
 	}
 	if !v.Consent || !talks.ValidSubmission(v.Name, v.Email, v.Question) {

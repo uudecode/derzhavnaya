@@ -366,6 +366,11 @@ type WebPrayerList struct {
 	SourceSha256 string
 }
 
+type WebQuestionFormKey struct {
+	Singleton bool
+	Secret    string
+}
+
 type WebScheduleDocument struct {
 	ID         int64
 	Kind       string
@@ -401,6 +406,27 @@ type WebSession struct {
 	UserID    pgtype.UUID
 	ExpiresAt time.Time
 	CreatedAt time.Time
+}
+
+type WebTalkScreening struct {
+	TalkID         int32
+	SourceQuestion string
+	Status         string
+	Verdict        string
+	Reason         string
+	Model          string
+	Usage          []byte
+	Attempts       int32
+	LastError      string
+	RetryAt        time.Time
+	AttemptedAt    pgtype.Timestamptz
+	Lease          pgtype.UUID
+	LeaseUntil     pgtype.Timestamptz
+}
+
+type WebTalkScreeningBudget struct {
+	Hour     time.Time
+	Attempts int32
 }
 
 type WebTalkSubmission struct {

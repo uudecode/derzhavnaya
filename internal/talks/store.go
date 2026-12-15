@@ -14,11 +14,14 @@ type Store struct{ Pool *pgxpool.Pool }
 
 func NewStore(p *pgxpool.Pool) *Store { return &Store{p} }
 
-const columns = `id,revision,name,email,question,answer,COALESCE(data_q::text,''),COALESCE(data_a::text,''),CASE WHEN flag=1 THEN 'published' WHEN flag=0 THEN 'hidden' ELSE 'pending' END`
+const columns = `id,revision,name,email,question,answer,COALESCE(data_q::text,''),COALESCE(data_a::text,''),CASE WHEN flag=1 THEN 'published' WHEN flag=0 THEN 'hidden' ELSE 'pending' END,
+ COALESCE((SELECT CASE WHEN source_question=hram_talk.question THEN status ELSE 'stale' END FROM web.talk_screening WHERE talk_id=hram_talk.id),''),
+ COALESCE((SELECT verdict FROM web.talk_screening WHERE talk_id=hram_talk.id AND source_question=hram_talk.question),''),
+ COALESCE((SELECT reason FROM web.talk_screening WHERE talk_id=hram_talk.id AND source_question=hram_talk.question),'')`
 
 func scan(r pgx.Row) (Document, error) {
 	var d Document
-	e := r.Scan(&d.ID, &d.Revision, &d.Name, &d.Email, &d.Question, &d.Answer, &d.DateQ, &d.DateA, &d.State)
+	e := r.Scan(&d.ID, &d.Revision, &d.Name, &d.Email, &d.Question, &d.Answer, &d.DateQ, &d.DateA, &d.State, &d.ScreeningStatus, &d.ScreeningVerdict, &d.ScreeningReason)
 	return d, e
 }
 func (s *Store) List(ctx context.Context, search, state string, offset int) ([]Document, error) {
@@ -174,6 +177,10 @@ func (s *Store) Submit(ctx context.Context, request, sender, name, email, questi
 		return e
 	}
 	_, e = tx.Exec(ctx, `INSERT INTO web.talk_submission(request_id,talk_id,sender_hash) VALUES($1::uuid,$2,$3)`, request, id, sender)
+	if e != nil {
+		return e
+	}
+	_, e = tx.Exec(ctx, `INSERT INTO web.talk_screening(talk_id,source_question) VALUES($1,$2)`, id, html.EscapeString(question))
 	if e != nil {
 		return e
 	}
